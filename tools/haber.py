@@ -7,6 +7,7 @@ Kullanım:  python3 tools/haber.py bulten.json --cikti /tmp/haber
 bulten.json biçimi için tools/HABER.md dosyasına bakın.
 Gerekenler: ffmpeg, pip: edge-tts numpy opencv-python-headless pillow
 """
+ETIKET = 'SON DAKİKA'  # bülten JSON'undaki 'etiket' alanıyla değişir (ör. 'GÜNDEM')
 import argparse, asyncio, json, math, os, subprocess, sys, wave
 import numpy as np
 import cv2
@@ -149,12 +150,12 @@ class Chrome:
         d.rectangle((0, 96, W, 190), fill=NAVY_D + (245,))
         d.text((CX, 48), manset, font=F(fit(manset, 50, 1000), 'Black'), fill=NAVY_D, anchor='mm')
         self.lt = to_np(im)
-        txt = '   ' + '  •  '.join(['SON DAKİKA'] + ticker + ['İkizce Hizmet Merkezi']) + '  •  '
+        txt = '   ' + '  •  '.join([ETIKET] + ticker + ['İkizce Hizmet Merkezi']) + '  •  '
         f = F(38, 'SemiBold'); l, t, r, b = f.getbbox(txt)
         im = rgba(r - l, 94); ImageDraw.Draw(im).text((-l, 47), txt, font=f, fill=WHITE, anchor='lm')
         a = to_np(im); self.tick_w = a.shape[1]; self.tick = np.concatenate([a, a, a], 1)
         tag = rrect(250, 94, 0, RED + (255,))
-        ImageDraw.Draw(tag).text((125, 47), 'SON DAKİKA', font=F(34, 'Black'), fill=WHITE, anchor='mm')
+        ImageDraw.Draw(tag).text((125, 47), ETIKET, font=F(fit(ETIKET, 34, 220), 'Black'), fill=WHITE, anchor='mm')
         self.tag = to_np(tag)
 
     def draw(self, fr, gt):
@@ -227,7 +228,7 @@ def sc_giris(S, lead, vd, dur):
     line = to_np(rrect(700, 10, 5, RED + (255,)))
     sub = text_sprite('HABER BÜLTENİ', 92, 'Black', GOLD)
     pill = rrect(400, 84, 42, RED + (255,))
-    ImageDraw.Draw(pill).text((215, 42), 'SON DAKİKA', font=F(44, 'Black'), fill=WHITE, anchor='mm')
+    ImageDraw.Draw(pill).text((215, 42), ETIKET, font=F(fit(ETIKET, 44, 340), 'Black'), fill=WHITE, anchor='mm')
     pill = to_np(pill)
 
     def draw(fr, t, gt):
@@ -595,6 +596,7 @@ def main():
     assert sc[0]['tur'] == 'giris' and sc[-1]['tur'] == 'kapanis', 'ilk sahne giris, son sahne kapanis olmalı'
     items = [(s['say'], os.path.join(out, 'ses', f'{i:02d}.mp3')) for i, s in enumerate(sc)]
     tts([it for it in items if not os.path.exists(it[1])], out)
+    global ETIKET; ETIKET = B.get('etiket', 'SON DAKİKA')
     chrome = Chrome(B.get('tarih', ''), B['manset'], B.get('ticker', []))
     plan, g = [], 0.0
     for i, s in enumerate(sc):
