@@ -1,0 +1,124 @@
+{
+ "tarih": "20 ARALIK 2026 • PAZAR",
+ "manset": "VAN'DA 5,7 BÜYÜKLÜĞÜNDE DEPREM",
+ "ticker": [
+  "Van Muradiye'de 5,7 büyüklüğünde deprem",
+  "AFAD: 39 artçı sarsıntı kaydedildi",
+  "Vali Balcı: Can kaybı yok",
+  "Hasarlı binalara girmeyin"
+ ],
+ "sahneler": [
+  {
+   "tur": "giris",
+   "say": "İkizce Haber Bülteni sunar.",
+   "sub": "İkizce Haber Bülteni sunar!"
+  },
+  {
+   "tur": "manset",
+   "ust": "SON DAKİKA",
+   "satir1": "VAN'DA",
+   "buyuk": "5,7",
+   "satir2": "BÜYÜKLÜĞÜNDE DEPREM",
+   "bilgi": "MURADİYE / VAN  •  SAAT 00.36",
+   "say": "Son dakika. Van'ın Muradiye ilçesinde bu gece saat sıfır sıfır otuz altıda beş nokta yedi büyüklüğünde bir deprem meydana geldi.",
+   "sub": "Son dakika! Van'ın Muradiye ilçesinde bu gece saat 00.36'da 5,7 büyüklüğünde deprem meydana geldi!"
+  },
+  {
+   "tur": "kartlar",
+   "baslik": "DEPREMİN AYRINTILARI",
+   "kartlar": [
+    {
+     "etiket": "BÜYÜKLÜK • AFAD",
+     "deger": "5,7",
+     "birim": "Mw"
+    },
+    {
+     "etiket": "DERİNLİK • AFAD",
+     "deger": "10,16",
+     "birim": "km"
+    },
+    {
+     "etiket": "BÜYÜKLÜK • KANDİLLİ",
+     "deger": "5,8",
+     "birim": ""
+    }
+   ],
+   "say": "AFAD verilerine göre deprem, yerin yaklaşık on kilometre derinliğinde gerçekleşti. Kandilli Rasathanesi ise büyüklüğü beş nokta sekiz olarak ölçtü.",
+   "sub": "AFAD verilerine göre deprem yerin yaklaşık 10 kilometre derinliğinde gerçekleşti. Kandilli Rasathanesi ise büyüklüğü 5,8 olarak ölçtü."
+  },
+  {
+   "tur": "etiketler",
+   "baslik": "HİSSEDİLEN İLLER",
+   "etiketler": [
+    "VAN",
+    "AĞRI",
+    "IĞDIR",
+    "HAKKARİ",
+    "BİTLİS"
+   ],
+   "sayac": {
+    "deger": 39,
+    "etiket": "ARTÇI SARSINTI",
+    "kaynak": "Kaynak: AFAD"
+   },
+   "say": "Sarsıntı Van'ın yanı sıra Ağrı, Iğdır, Hakkari ve Bitlis'te de hissedildi. AFAD, otuz dokuz artçı sarsıntı kaydedildiğini açıkladı.",
+   "sub": "Sarsıntı Van'ın yanı sıra Ağrı, Iğdır, Hakkari ve Bitlis'te de hissedildi. AFAD, 39 artçı sarsıntı kaydedildiğini açıkladı."
+  },
+  {
+   "tur": "liste",
+   "baslik": "SON DURUM",
+   "kisi": {
+    "unvan": "VAN VALİSİ",
+    "ad": "OZAN BALCI"
+   },
+   "satirlar": [
+    {
+     "ikon": "!",
+     "metin": "Zincirli mezrasında bazı evlerde kısmi göçük"
+    },
+    {
+     "ikon": "ok",
+     "metin": "Valinin açıklamasına göre can kaybı yok"
+    },
+    {
+     "ikon": "re",
+     "metin": "Saha taramaları sürüyor"
+    }
+   ],
+   "say": "Van Valisi Ozan Balcı, Uluşar köyüne bağlı Zincirli mezrasında bazı evlerde kısmi göçükler oluştuğunu söyledi. Valinin açıklamasına göre can kaybı yok. Saha taramaları sürüyor.",
+   "sub": "Van Valisi Ozan Balcı, Uluşar köyüne bağlı Zincirli mezrasında bazı evlerde kısmi göçükler oluştuğunu söyledi. Valinin açıklamasına göre can kaybı yok. Saha taramaları sürüyor."
+  },
+  {
+   "tur": "kutular",
+   "baslik": "EKİPLER BÖLGEDE",
+   "kutular": [
+    "AFAD",
+    "EMNİYET",
+    "JANDARMA",
+    "112 ACİL",
+    "KIZILAY",
+    "BELEDİYE"
+   ],
+   "alt": "BÖLGEYE SEVK EDİLDİ",
+   "say": "AFAD, Emniyet, Jandarma, yüz on iki, Kızılay ve belediye ekipleri bölgeye sevk edildi.",
+   "sub": "AFAD, Emniyet, Jandarma, 112, Kızılay ve belediye ekipleri bölgeye sevk edildi."
+  },
+  {
+   "tur": "uyari",
+   "baslik": "DİKKAT!",
+   "satirlar": [
+    "Artçılar sürebilir",
+    "Hasarlı binalara girmeyin",
+    "Resmî açıklamalara itibar edin"
+   ],
+   "say": "Unutmayın, artçılar sürebilir. Hasarlı binalara girmeyin ve yalnızca resmi açıklamalara itibar edin.",
+   "sub": "Unutmayın, artçılar sürebilir. Hasarlı binalara girmeyin ve yalnızca resmî açıklamalara itibar edin."
+  },
+  {
+   "tur": "kapanis",
+   "baslik": "GEÇMİŞ OLSUN VAN",
+   "say": "Van'daki kardeşlerimize geçmiş olsun diyoruz. Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın. İkizce Haber Bülteni'ni izlediniz.",
+   "sub": "Van'daki kardeşlerimize geçmiş olsun diyoruz. Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın. İkizce Haber Bülteni'ni izlediniz."
+  }
+ ]
+}
