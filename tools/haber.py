@@ -278,7 +278,8 @@ def sc_manset(S, lead, vd, dur):
         xs = np.arange(60, 960)
         env = np.exp(-((((xs + t * 240) % 1400) - 500) / 90.0) ** 2) * 55 + 6
         ys = 1205 + noise[(xs + int(t * 240)) % 4000] * env * 0.5
-        cv2.polylines(fr, [np.stack([xs, ys], 1).astype(np.int32)], False, (255, 120, 120), 3, cv2.LINE_AA)
+        if S.get('sismograf', True):
+            cv2.polylines(fr, [np.stack([xs, ys], 1).astype(np.int32)], False, (255, 120, 120), 3, cv2.LINE_AA)
         if t < 0.3:  # red flash
             a = (0.3 - t) / 0.3 * 0.55
             fr[:] = (fr * (1 - a) + np.array(RED) * a).astype(np.uint8)
