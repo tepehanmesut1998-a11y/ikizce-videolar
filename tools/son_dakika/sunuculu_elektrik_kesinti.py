@@ -63,7 +63,7 @@ def textlayer(txt,font,fill,maxw=W-120,spacing=10,stroke=0):
 
 HEAD=[headlayer("İKİZCE'DE",120,WHITE),
       headlayer('ELEKTRİKLER KESİLDİ',120,WHITE),
-      headlayer('ARIZA KAYDI OLUŞTURULDU',120,YEL)]
+      headlayer('ARIZA KAYDINI SAYFAMIZ OLUŞTURDU',120,YEL)]
 #DESC=textlayer("İkizce Hizmet Merkezi olarak gerekli görüşmeler sağlandı:",F(IM,40),(215,225,245))
 
 PHOTO=Image.open('/mnt/user-data/uploads/568476c5-image.jpg').convert('RGB')
@@ -87,7 +87,7 @@ def card(name,quote,thumb=False):
     lines.append(cur)
     for i,l in enumerate(lines[:2]): dd.text((92,64+i*44),l,font=f,fill=NAVY)
     return to_np(im)
-CARDS=[card('186 ELEKTRİK ARIZA HATTI','İkizce için arıza kaydı oluşturuldu.',thumb=True),
+CARDS=[card('186 ELEKTRİK ARIZA HATTI','Arıza kaydını sayfamız İkizce Hizmet Merkezi oluşturdu.',thumb=True),
        card('EDİNİLEN BİLGİ','Kesinti arıza kaynaklı, ekipler çalışmalarını sürdürüyor.'),
        card('ENERJİ NE ZAMAN GELECEK?','En kısa zamanda yeniden enerji verilmesi planlanıyor.')]
 INFO=textlayer('Yer: İkizce  •  Saat: 21.31  •  Kaynak: 186 Elektrik Arıza Hattı',F(IB,30),(170,190,230))
@@ -128,8 +128,8 @@ for si,sc in enumerate(PLAN):
     SENT.append(row); t+=0.3
 DUR=t+0.4
 def ease(x): x=min(1,max(0,x)); return 1-(1-x)**3
-T_BAND=SC[1]; T_HEAD=[SC[1]+0.6,SC[1]+1.0,SENT[1][0][0]+1.6]; T_UL=SENT[1][0][0]+2.0
-T_CARD=[SENT[1][0][0]+2.0,SENT[2][0][0],SENT[2][1][0]]
+T_BAND=SC[1]; T_HEAD=[SC[1]+0.6,SC[1]+1.0,SENT[1][1][0]]; T_UL=SENT[1][1][0]+0.4
+T_CARD=[SENT[1][1][0]+1.5,SENT[2][0][0],SENT[2][1][0]]
 T_K0=0.0; T_K1=SC[1]; T_INFO=SC[3]; T_WARN=SENT[3][0][0]; T_STAMP=SENT[0][2][0]+2.5
 hits=SC
 # kanit full frame
@@ -149,7 +149,7 @@ yy=590+phh+40+30
 kd.text((W//2,yy+30),'21.31  •  186 Elektrik Arıza Hattı  •  Süre 00:44',font=F(IB,32),fill=WHITE,anchor='mm')
 KBASE=cv2.cvtColor(np.array(kb),cv2.COLOR_RGB2BGR)
 st=layer(W,110); sd=ImageDraw.Draw(st)
-sd.rounded_rectangle([W//2-200,10,W//2+200,90],16,outline=YEL,width=5); sd.text((W//2,50),'KAYIT ALINDI',font=F(ANTON,52),fill=YEL,anchor='mm')
+sd.rounded_rectangle([60,10,W-60,95],16,fill=RED,outline=YEL,width=5); sd.text((W//2,52),'KAYDI İKİZCE HİZMET MERKEZİ OLUŞTURDU',font=F(ANTON,50),fill=WHITE,anchor='mm')
 STAMP=to_np(st); STAMP_Y=yy+70
 # subtitles
 SUBF=F(IB,40)
