@@ -2,13 +2,11 @@ import asyncio, ssl, os, json, subprocess, aiohttp, edge_tts
 # scene -> list of (say, sub)
 SCENES = [
  [("İkizce Haber Bülteni sunar.","İkizce Haber Bülteni sunar."),
-  ("Son dakika. İkizce'de elektrikler kesildi.","Son dakika: İkizce'de elektrikler kesildi."),
-  ("Arıza kaydı oluşturuldu.","Arıza kaydı oluşturuldu.")],
- [("İkizce Hizmet Merkezi olarak gerekli görüşmeler sağlandı.","İkizce Hizmet Merkezi olarak gerekli görüşmeler sağlandı."),
-  ("Yüz seksen altı Elektrik Arıza Hattı aranarak, İkizce için arıza kaydı oluşturuldu.","186 Elektrik Arıza Hattı aranarak İkizce için arıza kaydı oluşturuldu."),
-  ("Alınan bilgiye göre kesinti arızadan kaynaklanıyor, ekipler çalışmaya başladı.","Alınan bilgiye göre kesinti arızadan kaynaklanıyor, ekipler çalışmaya başladı."),
-  ("Elektriğin kısa süre içinde yeniden verilmesi bekleniyor.","Elektriğin kısa süre içinde yeniden verilmesi bekleniyor.")],
- [("Görüşme, saat yirmi bir otuz birde yapıldı ve kayıt alındı.","Görüşme saat 21.31'de yapıldı ve kayıt alındı.")],
+  ("Son dakika.","Son dakika!"),
+  ("İkizce Hizmet Merkezi olarak, oluşan elektrik kesintisi için yüz seksen altı ile görüşme sağlayıp arıza kaydı oluşturduk.","İkizce Hizmet Merkezi olarak oluşan elektrik kesintisi için 186 ile görüşme sağlayıp arıza kaydı oluşturduk.")],
+ [("İkizce'de elektrikler kesildi, arıza kaydı oluşturuldu.","İkizce'de elektrikler kesildi, arıza kaydı oluşturuldu.")],
+ [("Edinilen bilgiye göre, kesinti arıza kaynaklı olup ekipler çalışmalarını sürdürüyor.","Edinilen bilgiye göre kesinti arıza kaynaklı olup ekipler çalışmalarını sürdürüyor."),
+  ("En kısa zamanda yeniden enerji verilmesi planlanıyor.","En kısa zamanda yeniden enerji verilmesi planlanıyor.")],
  [("Elektrik gelmeden önce hassas cihazlarınızın fişini çekin.","Elektrik gelmeden önce hassas cihazlarınızın fişini çekin."),
   ("Kesinti uzarsa siz de yüz seksen altıyı arayabilirsiniz.","Kesinti uzarsa siz de 186'yı arayabilirsiniz."),
   ("Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın.","Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın."),

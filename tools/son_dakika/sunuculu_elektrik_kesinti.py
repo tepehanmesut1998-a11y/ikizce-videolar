@@ -88,8 +88,8 @@ def card(name,quote,thumb=False):
     for i,l in enumerate(lines[:2]): dd.text((92,64+i*44),l,font=f,fill=NAVY)
     return to_np(im)
 CARDS=[card('186 ELEKTRİK ARIZA HATTI','İkizce için arıza kaydı oluşturuldu.',thumb=True),
-       card('EKİPLER ÇALIŞMAYA BAŞLADI','Kesinti arızadan kaynaklanıyor, ekipler çalışmaları başlattı.'),
-       card('ENERJİ NE ZAMAN GELECEK?','Elektriğin kısa süre içinde yeniden verileceği bilgisi alındı.')]
+       card('EDİNİLEN BİLGİ','Kesinti arıza kaynaklı, ekipler çalışmalarını sürdürüyor.'),
+       card('ENERJİ NE ZAMAN GELECEK?','En kısa zamanda yeniden enerji verilmesi planlanıyor.')]
 INFO=textlayer('Yer: İkizce  •  Saat: 21.31  •  Kaynak: 186 Elektrik Arıza Hattı',F(IB,30),(170,190,230))
 WARN=textlayer('Elektrik gelmeden önce hassas cihazlarınızın fişini çekin.',F(IXB,36),YEL)
 
@@ -128,24 +128,25 @@ for si,sc in enumerate(PLAN):
     SENT.append(row); t+=0.3
 DUR=t+0.4
 def ease(x): x=min(1,max(0,x)); return 1-(1-x)**3
-T_BAND=SC[0]; T_HEAD=[SENT[0][1][0],SENT[0][1][0]+0.4,SENT[0][2][0]]; T_UL=SENT[0][2][0]+0.4
-T_CARD=[SENT[1][1][0],SENT[1][2][0],SENT[1][3][0]]
-T_K0=SC[2]; T_K1=SC[3]; T_INFO=SC[3]; T_WARN=SENT[3][0][0]
+T_BAND=SC[1]; T_HEAD=[SC[1]+0.6,SC[1]+1.0,SENT[1][0][0]+1.6]; T_UL=SENT[1][0][0]+2.0
+T_CARD=[SENT[1][0][0]+2.0,SENT[2][0][0],SENT[2][1][0]]
+T_K0=0.0; T_K1=SC[1]; T_INFO=SC[3]; T_WARN=SENT[3][0][0]; T_STAMP=SENT[0][2][0]+2.5
 hits=SC
 # kanit full frame
 from PIL import ImageFile
 kb=Image.new('RGB',(W,H),NAVY); kd=ImageDraw.Draw(kb)
 kb=Image.fromarray(cv2.cvtColor(BG,cv2.COLOR_BGR2RGB)); kd=ImageDraw.Draw(kb)
-kd.rectangle([0,225,W,470],fill=NAVY)
-for x in range(0,W,60): kd.line([(x,225),(x,470)],fill=(28,48,90))
-kd.polygon([(0,225),(780,225),(730,375),(0,375)],fill=RED); kd.text((60,300),'GÖRÜŞME KAYDI',font=F(ANTON,96),fill=WHITE,anchor='mm' if False else 'lm')
-kd.text((60,425),'186 Elektrik Arıza Hattı ile yapılan görüşme',font=F(IB,40),fill=YEL)
+kd.rectangle([0,225,W,600],fill=NAVY)
+for x in range(0,W,60): kd.line([(x,225),(x,600)],fill=(28,48,90))
+for y_ in range(240,601,60): kd.line([(0,y_),(W,y_)],fill=(28,48,90))
+kd.polygon([(0,225),(780,225),(730,375),(0,375)],fill=RED); kd.text((60,300),'ARIZA KAYDI',font=F(ANTON,96),fill=WHITE,anchor='lm')
+kd.multiline_text((60,400),'İkizce Hizmet Merkezi olarak oluşan elektrik\nkesintisi için 186 ile görüşme sağlayıp\narıza kaydı oluşturduk.',font=F(IXB,40),fill=YEL,spacing=12)
 ph=PHOTO.crop((0,0,1080,760)); pw=940; phh=int(760*pw/1080); ph=ph.resize((pw,phh))
-kd.rounded_rectangle([(W-pw)//2-20,520,(W+pw)//2+19,520+phh+39],36,fill=(20,20,24))
+kd.rounded_rectangle([(W-pw)//2-20,590,(W+pw)//2+19,590+phh+39],36,fill=(20,20,24))
 m=Image.new('L',(pw,phh),0); ImageDraw.Draw(m).rounded_rectangle([0,0,pw-1,phh-1],24,fill=255)
-kb.paste(ph,((W-pw)//2,540),m)
-yy=520+phh+40+30
-kd.text((W//2,yy+30),'21.31  •  Süre 00:44  •  İkizce için arıza kaydı oluşturuldu',font=F(IB,32),fill=WHITE,anchor='mm')
+kb.paste(ph,((W-pw)//2,610),m)
+yy=590+phh+40+30
+kd.text((W//2,yy+30),'21.31  •  186 Elektrik Arıza Hattı  •  Süre 00:44',font=F(IB,32),fill=WHITE,anchor='mm')
 KBASE=cv2.cvtColor(np.array(kb),cv2.COLOR_RGB2BGR)
 st=layer(W,110); sd=ImageDraw.Draw(st)
 sd.rounded_rectangle([W//2-200,10,W//2+200,90],16,outline=YEL,width=5); sd.text((W//2,50),'KAYIT ALINDI',font=F(ANTON,52),fill=YEL,anchor='mm')
@@ -191,10 +192,10 @@ for fi in frames:
     if t>=T_WARN: p=ease((t-T_WARN)/0.4); blit(fr,WARN,0,y,p)
     # kanit overlay
     ka=0
-    if T_K0<=t<T_K1: ka=min(ease((t-T_K0)/0.35),1-ease((t-(T_K1-0.35))/0.35)) if t>T_K1-0.35 else ease((t-T_K0)/0.35)
+    if T_K0<=t<T_K1: ka=1-ease((t-(T_K1-0.35))/0.35) if t>T_K1-0.35 else 1.0
     if ka>0:
         kf=KBASE.copy()
-        if t>=T_K0+1.0: blit(kf,STAMP,0,STAMP_Y,ease((t-T_K0-1.0)/0.3))
+        if t>=T_STAMP: blit(kf,STAMP,0,STAMP_Y,ease((t-T_STAMP)/0.3))
         fr=cv2.addWeighted(kf,ka,fr,1-ka,0)
     for a_,b_,S in SUBS:
         if a_-0.05<=t<b_+0.3: blit(fr,S,0,1795-S.shape[0]-16)
