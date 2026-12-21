@@ -139,7 +139,7 @@ def capspr(s):
     d.rounded_rectangle([0,0,w_-1,h_-1],radius=22,fill=(0,0,0,175))
     d.text((px-l,py-t_),s,font=f,fill=(255,255,255)); return im
 CAPS=[]
-SONCH=[('Videoyu beğenin,',0),('paylaşın',2),('ve sayfamızı takip edin.',3),('İkizce Hizmet Merkezi:',7),('duyurular, nöbetçi eczane',10),('ve usta hizmetleri tek sayfada.',13)]
+SONCH=[('Videoyu beğenin,',0),('paylaşın',2),('ve sayfamızı takip edin.',3),('İkizce Hizmet Merkezi:',7),('duyurular, hava durumu,',10),('nöbetçi eczane',13),('ve usta hizmetleri tek sayfada.',15)]
 for i,ch in enumerate(CH):
     ws=KW[i]
     for j,(txt_,wi) in enumerate(ch):
@@ -189,7 +189,7 @@ def button(label,bg,fg,check=False):
     im=im.resize((w_,h_),Image.LANCZOS); ImageDraw.Draw(im).text((px+extra-l,(h_-(b-t_))/2-t_),label,font=f,fill=fg); return im
 BT0=button('TAKİP ET',RED+(255,),(255,255,255)); BT1=button('TAKİP EDİLİYOR',(60,70,95,255),(255,255,255),True)
 NAME=txt('İKİZCE HİZMET MERKEZİ',66,'Black'); HANDLE=TX['handle']
-SERV=[txt('DUYURULAR',40,'ExtraBold',GOLD),txt('NÖBETÇİ ECZANE',40,'ExtraBold',GOLD),txt('NOTER',40,'ExtraBold',GOLD),txt('USTA HİZMETLERİ',40,'ExtraBold',GOLD)]
+SERV=[txt('DUYURULAR',40,'ExtraBold',GOLD),txt('HAVA DURUMU',40,'ExtraBold',GOLD),txt('NÖBETÇİ ECZANE',40,'ExtraBold',GOLD),txt('NOTER',40,'ExtraBold',GOLD),txt('USTA HİZMETLERİ',40,'ExtraBold',GOLD)]
 def ripple(fr,x,y,lt):
     if not (0<=lt<0.6): return
     d=ImageDraw.Draw(fr); r=30+110*eout(lt/0.6); a=int(220*(1-lt/0.6))
@@ -241,8 +241,8 @@ def endcard(fr,t):
     if 0.5<e<0.9: flashx=1
     # hizmetler (2x2)
     for i,sp in enumerate(SERV):
-        x=W/2+(-220 if i%2==0 else 220); y=870+(i//2)*70
-        pop(fr,sp,x,y,t,tw(10)+i*0.25)
+        x=W/2+((-220 if i%2==0 else 220) if i<4 else 0); y=850+(i//2)*62
+        pop(fr,sp,x,y,t,tw(10)+i*0.22)
     # ikonlar
     xs=[200,413,626,839]; yI=1120
     keys=[('h0','h'),('c','c'),('s0','s'),('b','b')]

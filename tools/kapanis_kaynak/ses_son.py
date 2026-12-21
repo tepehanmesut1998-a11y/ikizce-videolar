@@ -1,7 +1,7 @@
 import asyncio, os, certifi, json, subprocess
 ca=os.path.expanduser('~/.ccr/ca-bundle.crt'); certifi.where=lambda: ca
 import edge_tts
-t="Videoyu beğenin, paylaşın ve sayfamızı takip edin. İkizce Hizmet Merkezi: duyurular, nöbetçi eczane ve usta hizmetleri tek sayfada."
+t="Videoyu beğenin, paylaşın ve sayfamızı takip edin. İkizce Hizmet Merkezi: duyurular, hava durumu, nöbetçi eczane ve usta hizmetleri tek sayfada."
 async def main():
     c=edge_tts.Communicate(t,'tr-TR-AhmetNeural',rate='+8%',boundary='WordBoundary'); w=[]
     with open('s5.mp3','wb') as f:
