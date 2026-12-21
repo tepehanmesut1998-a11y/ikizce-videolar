@@ -328,7 +328,8 @@ class Renderer:
         c.set_source_rgb(*RED2); c.rectangle(0, y, 760, 104); c.fill(); c.set_source_rgb(1, 1, 1); c.rectangle(760, y, 26, 104); c.fill()
         text(c, title, 60, y+72, fit(c, title, 60, 680), WHITE); c.restore()
         e2 = ease((lt-0.25)/0.45); c.save(); c.translate((1-e2)*-900, 0)
-        c.set_source_rgb(*PAPER); c.rectangle(0, y+104, 620, 56); c.fill(); text(c, sub, 60, y+142, 30, DARK); c.restore()
+        fs = fit(c, sub, 30, W-120); c.set_font_size(fs); bw = min(W, max(620, c.text_extents(sub)[4] + 120))
+        c.set_source_rgb(*PAPER); c.rectangle(0, y+104, bw, 56); c.fill(); text(c, sub, 60, y+142, fs, DARK); c.restore()
     def city(s, c, lt, t, name, sub, d):
         s.header(c, name, sub, lt); e = ease((lt-0.4)/0.55)
         c.save(); c.translate(0, (1-e)*120)
