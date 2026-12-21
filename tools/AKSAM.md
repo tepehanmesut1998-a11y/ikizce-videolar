@@ -3,7 +3,8 @@
 Kullanıcı isteği (21 Aralık 2026): hava durumu bundan sonra her gün bu saatte, bu biçimde hazırlanıp
 Telegram onayına gönderilir. Biçim: "bu gece → yarın gün boyu", tek sürekli gökyüzü + akan saat,
 TV hava durumu sunucusu tonunda Ahmet sesi ("İyi akşamlar, İkizce Hizmet Merkezi hava durumuna hoş geldiniz!"),
-sonunda reklam kartı (tools/kapanis.mp4). Yarın sabah / öğle / akşam diye BÖLÜNMEZ; yarın tek bir
+sonunda reklam kartı: "HAVA DURUMU" kırmızı elips + "BU PAYLAŞIM" rozetiyle animasyonlu işaretli sürüm
+(tools/kapanis_hava.mp4; yoksa `python3 tools/eczane/kart_isaret.py tools/kapanis_hava.mp4 hava` ile üretilir, aksam_hava.py bunu kendisi yapar). Yarın sabah / öğle / akşam diye BÖLÜNMEZ; yarın tek bir
 "gün boyu" analizidir (kullanıcı böyle istedi).
 
 1. Kurulum: `pip install --break-system-packages cairocffi edge-tts soundfile numpy pillow` (ffmpeg + DejaVu gerekli).

@@ -497,7 +497,12 @@ def main():
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", WORK / "list.txt", "-c", "copy", WORK / "v.mp4"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", WORK / "v.mp4", "-i", WORK / "mix.wav", "-map", "0:v", "-map", "1:a",
                     "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", str(OUT / "video.mp4")], check=True)
-    subprocess.run([sys.executable, str(Path(__file__).with_name("kapanis_ekle.py")), str(OUT / "video.mp4")], check=True)
+    # reklam kartı: "HAVA DURUMU" animasyonlu işaretli sürüm (kullanıcı isteği, 21 Aralık 2026)
+    import kapanis_ekle as K
+    kh = Path(__file__).with_name("kapanis_hava.mp4")
+    if not kh.exists():
+        subprocess.run([sys.executable, str(Path(__file__).parent / "eczane" / "kart_isaret.py"), str(kh), "hava"], check=True)
+    K.KAPANIS = str(kh); K.ekle(str(OUT / "video.mp4"))
     print(json.dumps(dict(video=str(OUT / "video.mp4"), sure=round(sum(durs) + 12.8, 1)), ensure_ascii=False))
 
 if __name__ == "__main__":

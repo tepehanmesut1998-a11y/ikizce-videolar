@@ -1,4 +1,5 @@
-"""Reklam kartı (kapanis.mp4) üstüne 'NÖBETÇİ ECZANE' için animasyonlu işaret + 4:5 kırpma."""
+"""Reklam kartı (kapanis.mp4) üstünde tanıtılan hizmete animasyonlu işaret.
+Kullanım: python3 kart_isaret.py CIKIS.mp4 [eczane|hava]   (varsayılan: eczane)"""
 import math, subprocess, cairocffi as cairo, numpy as np, wave
 
 import os, sys
@@ -7,9 +8,17 @@ OUT = os.path.abspath(sys.argv[1])
 W, H, FPS = 1080, 1920, 30
 DUR = 12.766
 N = int(DUR * FPS) + 1
-T0 = 7.35          # işaret başlangıcı ("nöbetçi eczane" anılmadan hemen önce)
+HIZMET = sys.argv[2] if len(sys.argv) > 2 else 'eczane'
+# T0: işaret başlangıcı (hizmet seslendirmede anılmadan hemen önce); CX, CY, RX, RY: elips; BX, BY: rozet; OK: rozetten elipse ok
+AYAR = {
+    'eczane': dict(T0=7.35, CX=320, CY=911, RX=232, RY=50, BX=200, BY=1036,
+                   OK=((292, 1008), (296, 995), (300, 985), (302, 972)), UC=(302, 970)),
+    'hava':   dict(T0=6.50, CX=760, CY=849, RX=205, RY=48, BX=878, BY=1002,
+                   OK=((912, 974), (918, 952), (921, 928), (917, 905)), UC=(916, 901)),
+}[HIZMET]
+T0 = AYAR['T0']
 FADE0, FADE1 = 11.95, 12.6
-CX, CY, RX, RY = 320, 911, 232, 50
+CX, CY, RX, RY = AYAR['CX'], AYAR['CY'], AYAR['RX'], AYAR['RY']
 RED = (0.86, 0.12, 0.17)
 GOLD = (1.0, 0.81, 0.35)
 
@@ -46,7 +55,7 @@ def frame(t):
     # rozet: "✓ BU PAYLAŞIM"
     if e > 0.45:
         sc = back((e - 0.45) / 0.45)
-        bx, by = 200, 1036
+        bx, by = AYAR['BX'], AYAR['BY']
         c.save(); c.translate(bx, by); c.rotate(-0.06); c.scale(sc, sc)
         c.select_font_face('Montserrat', cairo.FONT_SLANT_NORMAL, cairo.FONT_WEIGHT_BOLD); c.set_font_size(30)
         txt = 'BU PAYLAŞIM'
@@ -64,9 +73,13 @@ def frame(t):
         # rozetten elipse küçük ok
         a2 = eout((e - 0.7) / 0.3) * fade
         if a2 > 0:
-            c.move_to(292, 1008); c.curve_to(296, 995, 300, 985, 302, 972)
+            (x0_, y0_), (x1_, y1_), (x2_, y2_), (x3_, y3_) = AYAR['OK']
+            c.move_to(x0_, y0_); c.curve_to(x1_, y1_, x2_, y2_, x3_, y3_)
             c.set_line_width(5); c.set_source_rgba(1, 1, 1, a2); c.stroke()
-            c.move_to(291, 983); c.line_to(302, 970); c.line_to(313, 983); c.stroke()
+            ux, uy = AYAR['UC']; ang = math.atan2(uy - y2_, ux - x2_)
+            for d_ in (2.5, -2.5):
+                c.move_to(ux, uy); c.line_to(ux - 14 * math.cos(ang + d_ * 0.25), uy - 14 * math.sin(ang + d_ * 0.25))
+            c.stroke()
     # yanıp sönen kıvılcımlar
     if e > 0.6:
         for i, (ox, oy) in enumerate(((CX + RX + 20, CY - 40), (CX - RX - 10, CY - 45), (CX + RX - 30, CY + 52))):
