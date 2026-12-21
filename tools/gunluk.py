@@ -427,6 +427,8 @@ def main():
     vd = voices(b["lines"], work); durs = scene_durs(vd)
     mix(durs, work, work / "mix.wav")
     render(b, durs, work, out / "video.mp4", out)
+    # Kullanıcı isteği: bütün videoların sonuna sayfa tanıtım kapanışı
+    subprocess.run([sys.executable, str(Path(__file__).with_name("kapanis_ekle.py")), str(out / "video.mp4")], check=True)
     (out / "aciklama.txt").write_text(b["caption"], encoding="utf-8")
     (out / "bulten.json").write_text(json.dumps(b, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(dict(video=str(out / "video.mp4"), sure=round(sum(durs), 1), tarih=b["date"]), ensure_ascii=False))

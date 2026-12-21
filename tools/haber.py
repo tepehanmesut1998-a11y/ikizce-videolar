@@ -653,6 +653,9 @@ def main():
     subprocess.check_call(['ffmpeg', '-y', '-v', 'error', '-i', os.path.join(out, 'sessiz.mp4'), '-i', os.path.join(out, 'mix.wav'),
                            '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-shortest',
                            '-movflags', '+faststart', os.path.join(out, 'video.mp4')])
+    # Kullanıcı isteği: bütün videoların sonuna sayfa tanıtım kapanışı
+    subprocess.check_call([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'kapanis_ekle.py'), os.path.join(out, 'video.mp4')])
+    total += 12.1
     print('video hazır:', os.path.join(out, 'video.mp4'), f'{total:.1f} sn')
 
 
