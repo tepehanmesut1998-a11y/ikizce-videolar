@@ -1,0 +1,13 @@
+{
+ "tarih_ekran": "21 ARALIK PAZARTESİ",
+ "uyari": "HEPSİ 24 SAAT AÇIK  •  GİTMEDEN ÖNCE ARAYIN",
+ "son_say": "Hepsi yirmi dört saat açık. Gitmeden önce arayıp teyit edin.",
+ "son_sub": "Hepsi 24 saat açık. Gitmeden önce arayıp teyit edin.",
+ "eczaneler": [
+  {"ad": "Samet Eczanesi", "bolge": "Merkez", "adres": "Cevherizade Mah. Özden Sok. 40/A · Aile ve Sos. Hizm. karşısı", "tel": "0422 323 44 04", "okunus": "Cevherizade Mahallesi, Aile ve Sosyal Hizmetler karşısı"},
+  {"ad": "Derman Eczanesi", "bolge": "Merkez", "adres": "Sivas Cad. No:40, Zafer Benzinlik yanı · Battalgazi", "tel": "0554 533 44 20", "okunus": "Sivas Caddesi, Zafer Benzinlik yanı"},
+  {"ad": "Özalper Eczanesi", "bolge": "Merkez", "adres": "Özalper Semt Konağı karşısı · Rabia Parkı, Gelgör AVM aşağısı", "tel": "0422 211 02 02", "okunus": "Özalper Semt Konağı karşısı"},
+  {"ad": "Dost Eczanesi", "bolge": "Merkez", "adres": "Şeyh Bayram Mah. Abacı Sok. No:3/B · muhtarlık yanı", "tel": "0501 611 90 44", "okunus": "Şeyh Bayram Mahallesi, muhtarlık yanı"},
+  {"ad": "Aksu Eczanesi", "bolge": "Eski Malatya", "adres": "Alacakapı Mah. Kırkgöz Cad. 15/B · Semt Polikliniği karşısı", "tel": "0506 443 34 44", "okunus": "Eski Malatya, Semt Polikliniği karşısı"}
+ ]
+}
