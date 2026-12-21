@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""İkizce Hizmet Merkezi — AKŞAM hava durumu Reels'i (her gün ~19.53, İstanbul).
+"""İkizce Hizmet Merkezi — AKŞAM hava durumu Reels'i (19.30 Telegram onayı; İstanbul).
 
 Biçim (kullanıcı onayı, 21 Aralık 2026): "bu gece -> yarın gün boyu", tek sürekli gökyüzü, akan saat ve
 zaman çizgisi; 4 sahne: giriş / BU GECE / UYARI (ya da GÜNÜN NOTU) / YARIN GÜN BOYU (saat saat sıcaklık

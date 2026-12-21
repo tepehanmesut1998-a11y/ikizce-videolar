@@ -1,4 +1,4 @@
-# Akşam hava durumu bülteni — çalışma talimatı (her gün 19.53, İstanbul)
+# Akşam hava durumu bülteni — çalışma talimatı (her gün 19.17 başlar, 19.30 civarı Telegram onayında; İstanbul)
 
 Kullanıcı isteği (21 Aralık 2026): hava durumu bundan sonra her gün bu saatte, bu biçimde hazırlanıp
 Telegram onayına gönderilir. Biçim: "bu gece → yarın gün boyu", tek sürekli gökyüzü + akan saat,
