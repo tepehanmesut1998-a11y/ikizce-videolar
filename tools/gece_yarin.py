@@ -14,18 +14,17 @@ OUT = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/gy"); OUT.mkdir(parents=T
 WORK = OUT / "_is"; WORK.mkdir(exist_ok=True)
 
 B = dict(date_short="21-22 ARA",
-         ticker="BU GECE AÇIK VE AYAZ  •  SABAH BUZLANMA, DON, PUS VE SİS UYARISI  •  YARIN YAĞIŞ YOK  •  "
+         ticker="BU GECE AÇIK VE AYAZ  •  GECE VE SABAH BUZLANMA, DON, PUS VE SİS UYARISI  •  YARIN SOĞUK AMA KURU, YAĞIŞ YOK  •  "
                 "İKİZCE EN YÜKSEK 6°, MALATYA MERKEZ 8°  •  ")
 
 LINES = [
     "İkizce Hizmet Merkezi hava durumu. Bu gece ve yarın akşama kadar İkizce ve Malatya'da bizi neler bekliyor?",
     "Bu gece gökyüzü açık. İkizce'de sıcaklık sıfır dereceye inecek, hissedilen eksi üç derece. Malatya merkezde de sıfır derece bekleniyor.",
-    "Sabah saatlerinde dikkat! Meteoroloji, buzlanma, don, pus ve yer yer sis uyarısı yaptı. Sürücüler yavaş ve dikkatli olsun.",
-    "Öğle saatlerinde hava parçalı bulutlu. İkizce'de en yüksek altı, Malatya merkezde sekiz derece. Yağış beklenmiyor.",
-    "Akşam saatlerinde sıcaklık yeniden bir, iki dereceye düşecek, ayaz geri dönüyor. Sıkı giyinin.",
+    "Dikkat! Meteoroloji, gece ve sabah saatleri için buzlanma, don, pus ve yer yer sis uyarısı yaptı. Sürücüler yavaş ve dikkatli olsun.",
+    "Yarın gün boyu hava soğuk ama kuru geçecek. Gökyüzü parçalı bulutlu, yağış beklenmiyor, rüzgâr hafif. İkizce'de sıcaklık sıfırdan altı dereceye kadar çıkacak, Malatya merkezde en yüksek sekiz derece. Hava kararınca ayaz yeniden etkili olacak.",
 ]
-LEAD = [1.6, 0.4, 0.4, 0.4, 0.4]
-HOURS = [(19.0, 21.0), (21.0, 30.0), (30.0, 34.0), (34.0, 40.0), (40.0, 43.5)]   # 24+ = yarın
+LEAD = [1.6, 0.4, 0.4, 0.4]
+HOURS = [(19.0, 21.0), (21.0, 28.5), (28.5, 31.5), (31.5, 43.5)]   # 24+ = yarın
 
 # ------------------------------------------------------------- gökyüzü (tek, sürekli)
 SKY = [  # saat, üst renk, alt renk
@@ -133,7 +132,7 @@ def scene_bg(c, h, t):
         c.set_source_rgba(0.88, 0.9, 0.93, 0.18 * fg); c.paint()
 
 # ------------------------------------------------------------- bağlayıcı zaman çizelgesi
-STOPS = [("BU GECE", 21.0), ("SABAH", 31.0), ("ÖĞLE", 37.0), ("AKŞAM", 42.0)]
+STOPS = [("BU GECE", 21.0), ("YARIN GÜN BOYU", 31.5)]
 def timeline(c, h, a=1):
     y = 362; x0, x1 = 80, W - 80
     def X(hh): return x0 + (hh - 20) / (43 - 20) * (x1 - x0)
@@ -196,7 +195,7 @@ def s1(c, lt, d, h, t):
     city_card(c, lt, 2.6, 900, "MALATYA MERKEZ", "0°", "Hissedilen -3°", "Açık / az bulutlu")
 
 def s2(c, lt, d, h, t):
-    header(c, "YARIN SABAH", lt)
+    header(c, "YARIN İÇİN UYARI", lt)
     e = back((lt - 0.4) / 0.6); a = ease((lt - 0.4) / 0.3)
     if a > 0:
         pulse = 0.5 + 0.5 * math.sin(t * 6)
@@ -224,49 +223,67 @@ def chip(c, x, y, w, label, val, a):
     text(c, label, x + w / 2, y + 50, 30, (0.75, 0.82, 0.95), bold=False, align="center", alpha=a)
     text(c, val, x + w / 2, y + 104, 42, WHITE, align="center", alpha=a)
 
-def s3(c, lt, d, h, t):
-    header(c, "YARIN ÖĞLE", lt)
-    city_card(c, lt, 0.5, 560, "İKİZCE", "6°", "En yüksek", "Parçalı bulutlu")
-    city_card(c, lt, 2.4, 860, "MALATYA MERKEZ", "8°", "En yüksek", "Parçalı bulutlu")
-    a = ease((lt - 3.6) / 0.4)
-    if a > 0:
-        cw = (W - 120 - 40) / 3
-        for i, (l, v) in enumerate([("Yağış", "Yok"), ("Rüzgâr", "Hafif"), ("Gökyüzü", "Parçalı")]):
-            ai = ease((lt - 3.6 - i * 0.2) / 0.4)
-            chip(c, 60 + i * (cw + 20), 1180, cw, l, v, ai)
+CURVE = [(30, 0), (33, 1), (36, 4), (39, 6), (40.5, 5), (42, 2), (45, 1)]   # İkizce, yumuşatılmış eğri
+def curve_v(h):
+    if h <= CURVE[0][0]: return CURVE[0][1]
+    for (h0, v0), (h1, v1) in zip(CURVE, CURVE[1:]):
+        if h <= h1:
+            k = (h - h0) / (h1 - h0); k = k * k * (3 - 2 * k); return v0 + (v1 - v0) * k
+    return CURVE[-1][1]
 
-def s4(c, lt, d, h, t):
-    header(c, "YARIN AKŞAM", lt)
+def s3(c, lt, d, h, t):
+    header(c, "YARIN GÜN BOYU", lt)
     a = ease((lt - 0.4) / 0.4)
     if a > 0:
-        card(c, 60, 580, W - 120, 260, a)
-        text(c, "1° – 2°", W / 2, 720, 120, WHITE, align="center", alpha=a)
-        text(c, "Ayaz geri dönüyor, sıkı giyinin", W / 2, 800, 42, GOLD, align="center", alpha=a)
-    # özet şerit: bütün sahneleri bağlar
-    items = [("GECE", "moon", "0°"), ("SABAH", "fog", "0°"), ("ÖĞLE", "sun", "6°"), ("AKŞAM", "moon", "1°")]
-    cw = (W - 120 - 60) / 4
-    for i, (n, ic, v) in enumerate(items):
-        ai = back((lt - 1.6 - i * 0.25) / 0.5); al = ease((lt - 1.6 - i * 0.25) / 0.3)
-        if al <= 0: continue
-        x = 60 + i * (cw + 20); y = 900
-        c.save(); c.translate(x + cw / 2, y + 170); c.scale(max(0.01, ai), max(0.01, ai)); c.translate(-(x + cw / 2), -(y + 170))
-        card(c, x, y, cw, 340, al)
-        text(c, n, x + cw / 2, y + 55, 32, GOLD, align="center", alpha=al)
-        cx, cy = x + cw / 2, y + 160
-        if ic == "moon":
-            c.set_source_rgba(0.97, 0.96, 0.9, al); c.arc(cx, cy, 44, 0, 2 * math.pi); c.fill()
-            c.set_source_rgba(*NAVY2, al); c.arc(cx + 22, cy - 14, 40, 0, 2 * math.pi); c.fill()
-        elif ic == "sun":
-            G.sun(c, cx - 15, cy - 10, 80, t * 0.5); cloud(c, cx + 20, cy + 18, 52, (0.92, 0.94, 0.98), al)
-        else:
-            c.set_source_rgba(0.88, 0.9, 0.95, al); c.set_line_width(12); c.set_line_cap(1)
-            for k in range(3): c.move_to(cx - 60 + k * 10, cy - 30 + k * 30); c.line_to(cx + 60 - k * 10, cy - 30 + k * 30); c.stroke()
-        text(c, v, x + cw / 2, y + 295, 64, WHITE, align="center", alpha=al)
-        c.restore()
-    a3 = ease((lt - 3.0) / 0.4)
-    text(c, "Özet: İkizce  •  Yağış beklenmiyor", W / 2, 1300, 34, WHITE, bold=False, align="center", alpha=a3)
+        c.set_source_rgba(*GOLD, a); rrect(c, 60, 555, W - 120, 84, 42); c.fill()
+        text(c, "SOĞUK AMA KURU BİR GÜN", W / 2, 612, 46, NAVY2, align="center", alpha=a)
+    # saat saat sıcaklık eğrisi (gökyüzündeki saatle birlikte çizilir)
+    a = ease((lt - 0.8) / 0.4)
+    if a > 0:
+        gx, gy, gw, gh = 60, 660, W - 120, 330
+        card(c, gx, gy, gw, gh, a)
+        text(c, "İKİZCE  •  SICAKLIK", gx + 40, gy + 55, 34, GOLD, alpha=a)
+        px0, px1, py0, py1 = gx + 70, gx + gw - 50, gy + 280, gy + 100   # 0° -> py0, 8° -> py1
+        X = lambda hh: px0 + (hh - 30) / 15 * (px1 - px0)
+        Y = lambda v: py0 + (py1 - py0) * v / 8
+        c.set_line_width(2)
+        for v in (0, 4, 8):
+            c.set_source_rgba(1, 1, 1, 0.15 * a); c.move_to(px0, Y(v)); c.line_to(px1, Y(v)); c.stroke()
+            text(c, f"{v}°", px0 - 15, Y(v) + 10, 26, (0.75, 0.8, 0.9), bold=False, align="right", alpha=a)
+        for hh, lb in [(30, "06"), (33, "09"), (36, "12"), (39, "15"), (42, "18"), (45, "21")]:
+            text(c, lb, X(hh), gy + gh - 12, 24, (0.75, 0.8, 0.9), bold=False, align="center", alpha=a)
+        hn = max(30, min(45, h))
+        g = cairo.LinearGradient(0, py1, 0, py0); g.add_color_stop_rgba(0, 1, 0.55, 0.3, 0.45 * a); g.add_color_stop_rgba(1, 0.3, 0.6, 1, 0.08 * a)
+        c.move_to(X(30), py0); hh = 30
+        while hh <= hn: c.line_to(X(hh), Y(curve_v(hh))); hh += 0.25
+        c.line_to(X(hn), Y(curve_v(hn))); c.line_to(X(hn), py0); c.close_path(); c.set_source(g); c.fill()
+        c.set_line_width(7); c.set_line_cap(1); c.set_source_rgba(1, 0.75, 0.35, a); hh = 30
+        c.move_to(X(30), Y(0))
+        while hh <= hn: c.line_to(X(hh), Y(curve_v(hh))); hh += 0.25
+        c.line_to(X(hn), Y(curve_v(hn))); c.stroke()
+        v = curve_v(hn)
+        c.set_source_rgba(1, 1, 1, a); c.arc(X(hn), Y(v), 13, 0, 2 * math.pi); c.fill()
+        c.set_source_rgba(*RED2, a); c.arc(X(hn), Y(v), 7, 0, 2 * math.pi); c.fill()
+        if hn >= 39.2:
+            text(c, "6°", X(39), Y(6) - 22, 40, WHITE, align="center", alpha=a)
+        text(c, "0°", X(30) + 30, Y(0) - 18, 34, WHITE, alpha=a)
+    cw = (W - 120 - 40) / 3
+    rows = [[("En düşük", "0°"), ("En yüksek", "6°"), ("Merkez en yük.", "8°")],
+            [("Yağış", "Yok"), ("Rüzgâr", "Hafif"), ("Gökyüzü", "Parçalı")]]
+    for r, row in enumerate(rows):
+        for i, (l, val) in enumerate(row):
+            ai = ease((lt - 3.0 - r * 2.0 - i * 0.2) / 0.4)
+            if ai > 0:
+                x, y = 60 + i * (cw + 20), 1010 + r * 140
+                card(c, x, y, cw, 122, ai)
+                text(c, l, x + cw / 2, y + 46, fit(c, l, 30, cw - 30), (0.75, 0.82, 0.95), bold=False, align="center", alpha=ai)
+                text(c, val, x + cw / 2, y + 100, 44, WHITE, align="center", alpha=ai)
+    ai = ease((lt - (d - 3.2)) / 0.5)
+    if ai > 0:
+        c.set_source_rgba(*NAVY2, 0.9 * ai); rrect(c, 60, 555, W - 120, 84, 42); c.fill()
+        text(c, "Hava kararınca ayaz geri dönüyor", W / 2, 610, 40, GOLD, align="center", alpha=ai)
 
-SCENES = [s0, s1, s2, s3, s4]
+SCENES = [s0, s1, s2, s3]
 
 def draw(c, R, i, lt, d, t):
     h0, h1 = HOURS[i]; k = lt / d; h = h0 + (h1 - h0) * (k * k * (3 - 2 * k))
@@ -281,7 +298,7 @@ def draw(c, R, i, lt, d, t):
 def main():
     G.LEAD = LEAD
     if "--kare" in sys.argv:
-        durs = [6.5, 9, 9, 9, 7.5]
+        durs = [6.5, 9, 7, 16]
     else:
         vd = G.voices(LINES, WORK)
         durs = [round((LEAD[i] + x + 0.6) * FPS) / FPS for i, x in enumerate(vd)]
