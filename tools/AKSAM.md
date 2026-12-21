@@ -1,0 +1,35 @@
+# Akşam hava durumu bülteni — çalışma talimatı (her gün 19.53, İstanbul)
+
+Kullanıcı isteği (21 Aralık 2026): hava durumu bundan sonra her gün bu saatte, bu biçimde hazırlanıp
+Telegram onayına gönderilir. Biçim: "bu gece → yarın gün boyu", tek sürekli gökyüzü + akan saat,
+TV hava durumu sunucusu tonunda Ahmet sesi ("İyi akşamlar, İkizce Hizmet Merkezi hava durumuna hoş geldiniz!"),
+sonunda reklam kartı (tools/kapanis.mp4). Yarın sabah / öğle / akşam diye BÖLÜNMEZ; yarın tek bir
+"gün boyu" analizidir (kullanıcı böyle istedi).
+
+1. Kurulum: `pip install --break-system-packages cairocffi edge-tts soundfile numpy pillow` (ffmpeg + DejaVu gerekli).
+2. Meteoroloji kontrolü (WebSearch, bugünün ve yarının tarihiyle):
+   - "Malatya hava durumu <yarının tarihi>", "Meteoroloji 13. Bölge Malatya uyarı", gerekirse "Malatya kar/buzlanma/sağanak uyarısı".
+   - Malatya merkez için MGM'nin yarınki en düşük / en yüksek değerini ve geçerli uyarıyı (buzlanma, don, sis, kar,
+     kuvvetli yağış, rüzgâr, sıcak) bul. Yalnızca MGM ya da MGM'ye dayandığını açıkça yazan haber kaynaklarını kullan
+     (AA, TRT Haber, DHA, İHA, yerel gazeteler "Meteoroloji 13. Bölge Müdürlüğü'ne göre" diyorsa).
+   - Bulduklarını `/tmp/duzelt.json` olarak yaz. Hiçbir şey bulamazsan dosya yazma; betik ECMWF verisiyle ve kendi
+     uyarı kurallarıyla çalışır.
+   ```json
+   {"malatya": {"gece_lo": 0, "yarin_hi": 8},
+    "uyari": {"b1": "BUZLANMA  •  DON", "b2": "PUS VE YER YER SİS", "tur": "buz",
+              "ses": "Meteoroloji, gece ve sabah saatleri için buzlanma, don, pus ve yer yer sis uyarısında bulundu. Sürücülerimiz, lütfen yavaş ve dikkatli olun.",
+              "kaynak": "Meteoroloji 13. Bölge Müdürlüğü"},
+    "kaynak": "Meteoroloji 13. Bölge Müdürlüğü (MGM), ECMWF"}
+   ```
+   `tur`: buz | kar | yagmur | ruzgar | sicak. `b1`/`b2` BÜYÜK HARF, kısa. MGM uyarısı yoksa `uyari` anahtarını hiç koyma.
+   İkizce için MGM ayrı değer vermez; İkizce rakamları ECMWF'den gelir, değiştirme.
+3. Önce kareler: `python3 tools/aksam_hava.py --cikti /tmp/aksam --duzelt /tmp/duzelt.json --sadece-kare`
+   → `kare0a..kare3b.png`, `veri.json`, `aciklama.txt`. Karelere Read ile bak: yazı taşması, çakışma, yanlış rakam olmamalı.
+   Seslendirme metni çıktıda yazar; MGM rakamlarıyla çelişki varsa düzelt.
+4. Video: aynı komutu `--sadece-kare` olmadan çalıştır (~3–4 dk) → `/tmp/aksam/video.mp4` (sonunda reklam kartı var).
+5. Yayın: `videolar/YYYY-MM-DD-aksam-hava-durumu.mp4` (bugünün İstanbul tarihi) olarak commit + `git -c push.negotiate=true push origin main`
+   (reddedilirse `git fetch --depth=50 origin main && git rebase origin/main` sonra tekrar push).
+   GitHub Pages linkinde `content-type: video/mp4` ve dosya boyutu yereldekiyle aynı olana kadar 20 sn arayla bekle (en fazla 15 kez).
+6. Taslak + onay: GUNLUK.md'nin 5. ve 6. adımları (Zapier Storage `ikizce_draft`, Telegram chat_id `7446510743`, HTML mesaj,
+   ilk satır video linki, `<b>🎬 ONAY BEKLİYOR — Instagram Reels (Akşam hava durumu)</b>`, aciklama.txt'nin tamamı, ✅ Onay / ❌ İptal düğmeleri).
+7. Hata olursa Telegram'a düz metin: "Bu akşamki hava durumu bülteni hazırlanamadı: <kısa neden>" ve dur.

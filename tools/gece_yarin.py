@@ -18,10 +18,10 @@ B = dict(date_short="21-22 ARA",
                 "İKİZCE EN YÜKSEK 6°, MALATYA MERKEZ 8°  •  ")
 
 LINES = [
-    "İkizce Hizmet Merkezi hava durumu. Bu gece ve yarın akşama kadar İkizce ve Malatya'da bizi neler bekliyor?",
-    "Bu gece gökyüzü açık. İkizce'de sıcaklık sıfır dereceye inecek, hissedilen eksi üç derece. Malatya merkezde de sıfır derece bekleniyor.",
-    "Dikkat! Meteoroloji, gece ve sabah saatleri için buzlanma, don, pus ve yer yer sis uyarısı yaptı. Sürücüler yavaş ve dikkatli olsun.",
-    "Yarın gün boyu hava soğuk ama kuru geçecek. Gökyüzü parçalı bulutlu, yağış beklenmiyor, rüzgâr hafif. İkizce'de sıcaklık sıfırdan altı dereceye kadar çıkacak, Malatya merkezde en yüksek sekiz derece. Hava kararınca ayaz yeniden etkili olacak.",
+    "İyi akşamlar, İkizce Hizmet Merkezi hava durumuna hoş geldiniz! Bu gece ve yarın, İkizce ve Malatya'da bizi neler bekliyor, birlikte bakalım.",
+    "Bu gece gökyüzü açık, ancak ayaz kendini iyice hissettirecek. İkizce'de termometreler sıfır dereceyi gösterecek, hissedilen sıcaklık ise eksi üç. Malatya merkezde de sıfır derece bekleniyor.",
+    "Ve önemli bir uyarı! Meteoroloji, gece ve sabah saatleri için buzlanma, don, pus ve yer yer sis uyarısında bulundu. Sürücülerimiz, lütfen yavaş ve dikkatli olun.",
+    "Yarına gelince, güzel haber: yağış yok! Gün boyu parçalı bulutlu, soğuk ama kuru bir hava bizi bekliyor, rüzgâr da hafif esecek. İkizce'de sıcaklık sıfırdan altı dereceye kadar çıkacak, Malatya merkezde en yüksek sekiz derece. Akşam saatlerinde ise ayaz yeniden geri dönüyor. Sıkı giyinmeyi unutmayın, sıcak kalın!",
 ]
 LEAD = [1.6, 0.4, 0.4, 0.4]
 HOURS = [(19.0, 21.0), (21.0, 28.5), (28.5, 31.5), (31.5, 43.5)]   # 24+ = yarın
@@ -295,8 +295,22 @@ def draw(c, R, i, lt, d, t):
     if i and lt < 0.25:
         c.set_source_rgba(1, 1, 1, 0.35 * (1 - lt / 0.25)); c.paint()
 
+async def _tts_heyecan(text, out):
+    import certifi
+    ca = "/root/.ccr/ca-bundle.crt"
+    if os.path.exists(ca): certifi.where = lambda: ca
+    import edge_tts
+    await edge_tts.Communicate(text, "tr-TR-AhmetNeural", rate="+6%", pitch="+3Hz", volume="+8%").save(out)
+
 def main():
     G.LEAD = LEAD
+    G._tts = _tts_heyecan   # kullanıcı isteği: daha heyecanlı sunucu
+    G.FX = G.FX.replace("equalizer=f=3000:t=q:w=1:g=2", "equalizer=f=3000:t=q:w=1:g=4")
+    if "--ses" in sys.argv:
+        vd = G.voices(LINES, WORK)
+        durs = [round((LEAD[i] + x + 0.6) * FPS) / FPS for i, x in enumerate(vd)]
+        durs[-1] = round((durs[-1] + 1.2) * FPS) / FPS
+        G.mix(durs, WORK, WORK / "mix.wav"); print(durs); return
     if "--kare" in sys.argv:
         durs = [6.5, 9, 7, 16]
     else:
@@ -316,6 +330,11 @@ def main():
         for f in range(int(round(d * FPS))):
             lt = f / FPS; draw(c, R, i, lt, d, acc + lt); surf.flush(); p.stdin.write(bytes(surf.get_data()))
         p.stdin.close(); assert p.wait() == 0; os.rename(tmp, fn); files.append(fn); acc += d
+    if "--ses" in sys.argv:
+        vd = G.voices(LINES, WORK)
+        durs = [round((LEAD[i] + x + 0.6) * FPS) / FPS for i, x in enumerate(vd)]
+        durs[-1] = round((durs[-1] + 1.2) * FPS) / FPS
+        G.mix(durs, WORK, WORK / "mix.wav"); print(durs); return
     if "--kare" in sys.argv: return
     (WORK / "list.txt").write_text("".join(f"file '{f}'\n" for f in files))
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", WORK / "list.txt", "-c", "copy", WORK / "v.mp4"], check=True)
