@@ -18,12 +18,18 @@ Kullanıcı isteği (21 Aralık 2026). Örnek video: `videolar/2026-12-21-nobetc
 - `son_say` / `son_sub`: kapanış cümlesi (24 saat bilgisi yalnız sayfada yazıyorsa): "Hepsi yirmi dört saat açık. Gitmeden önce arayıp teyit edin." / "Hepsi 24 saat açık. Gitmeden önce arayıp teyit edin."
 - `eczaneler`: her biri {ad, bolge, adres (ekran için kısa, ~60 karakter), tel ("0422 323 44 04" biçimi), okunus (seslendirme için kısa yer tarifi, rakamsız)}
   En fazla 8 eczane; kartlar sayıya göre otomatik küçülür.
+- `tarih_giris` (isteğe bağlı): giriş ekranındaki tarih, ör. "22 ARALIK 2026". Yazılmazsa tarih_ekran'ın ilk iki kelimesi + yıl kullanılır. GÜN ADI YAZILMAZ.
 
 ## 3. Üret ve kontrol et
 1. Kurulum: `pip install --break-system-packages edge-tts aiohttp opencv-python-headless numpy pillow cairocffi` (ffmpeg gerekli).
-2. Kareler: `python3 tools/eczane/eczane_video.py /tmp/ecz/eczaneler.json /tmp/ecz/video.mp4 --kare 3 14 30` → `/tmp/ecz/eczane_tmp/still_*.jpg` dosyalarına Read ile bak (taşan yazı, yanlış numara).
-3. Video: aynı komut `--kare` olmadan. Çıktı ~50 sn: yanıp sönen kırmızı E tabelası + DUYURU başlığı, Ahmet sesi listeyi okur,
-   okunan kart parlar, altyazı, sakin fon müziği; sonda "NÖBETÇİ ECZANE" işaretli reklam kartı (tools/kapanis.mp4 + işaret) kendiliğinden eklenir.
+2. Kareler: `python3 tools/eczane/eczane_video.py /tmp/ecz/eczaneler.json /tmp/ecz/video.mp4 --kare 3 14 30` → `/tmp/ecz/eczane_tmp/still_*.jpg` dosyalarına Read ile bak (taşan yazı, yanlış numara;
+   bölge etiketi telefonla çakışırsa kısalt, ör. "Eski Malatya" → "E. Malatya"). `still_giris_*` ve `still_sifa_*` giriş ve şifa sahnelerini gösterir.
+3. Video: aynı komut `--kare` olmadan. Çıktı ~62 sn. SIRA SABİTTİR (kullanıcı isteği, 22 Aralık 2026 — "bundan sonra bu şekil"):
+   a) GİRİŞ (`giris.py`, ~3.4 sn): büyük E tabelası yanıp söner, "NÖBETÇİ ECZANE" + "22 ARALIK 2026" + MALATYA. Gün adı YOK.
+   b) Doğrudan LİSTE: Ahmet sesi listeyi okur, okunan kart parlar, altyazı, sakin fon müziği.
+   c) ŞİFA sahnesi (`sifa.py`, ~7 sn): atan kalp + nabız çizgisi; yazı ve ses: "İkizce Hizmet Merkezi olarak tüm hastalarımıza acil şifalar diliyoruz."
+   d) En sonda "NÖBETÇİ ECZANE" işaretli reklam kartı (tools/kapanis.mp4 + işaret).
+   Hepsini eczane_video.py kendiliğinden birleştirir.
 
 ## 4. Yayınla
 `videolar/YYYY-MM-DD-nobetci-eczane-duyurusu.mp4` olarak commit et (git user "tepehanmesut1998-a11y",
@@ -32,7 +38,8 @@ Link: `https://tepehanmesut1998-a11y.github.io/ikizce-videolar/videolar/DOSYA.mp
 
 ## 5. Açıklama, taslak, Telegram onayı
 - Açıklama: `💊 NÖBETÇİ ECZANE DUYURUSU`, `📅 <Gün Ay Haftagünü> • Malatya`, boş satır, "Bu gece açık olan nöbetçi eczaneler:",
-  her eczane `📍 Ad (Bölge) – adres ☎ telefon`, `⚠️ Gitmeden önce telefonla arayıp teyit edin.`, `Kaynak: Malatya Eczacı Odası`,
+  her eczane `📍 Ad (Bölge) – adres ☎ telefon`, (hepsi 24 saat açıksa `Hepsi 24 saat açık.`), `⚠️ Gitmeden önce telefonla arayıp teyit edin.`, `Kaynak: Malatya Eczacı Odası`,
+  boş satır, `🤲 İkizce Hizmet Merkezi olarak tüm hastalarımıza acil şifalar diliyoruz.`, boş satır,
   `📌 Bu videoyu kaydedin, ihtiyacı olana gönderin.`, `📢 Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın!`,
   `İkizce Hizmet Merkezi`, `❤️ Beğen • 💬 Yorum yap • 📤 Paylaş • 🔖 Kaydet`, `#Malatya #NöbetçiEczane #İkizce #Battalgazi #Yeşilyurt`.
 - Zapier Storage set_value: key `ikizce_draft`, value JSON `{"videoUrl": "<link>", "caption": "<açıklamanın tamamı>"}`.

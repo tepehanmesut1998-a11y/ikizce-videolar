@@ -256,9 +256,23 @@ for fi in frames:
 ff.stdin.close(); ff.wait()
 print('DUR', DUR, [(round(p[0],1), round(p[1],1)) for p in PL])
 
-if not KARE:
-    # işaretli reklam kartını hazırla ve sona ekle
+# Sıra (kullanıcı isteği, 22 Aralık 2026): GİRİŞ (yanıp sönen büyük E + tarih, gün adı yok) -> doğrudan LİSTE
+# (gövdenin ilk 1.4 sn'lik tabela açılışı kesilir) -> ACİL ŞİFALAR sahnesi -> işaretli REKLAM KARTI.
+import datetime, zoneinfo
+YIL = datetime.datetime.now(zoneinfo.ZoneInfo('Europe/Istanbul')).year
+TARIH_GIRIS = CFG.get('tarih_giris') or ' '.join(CFG['tarih_ekran'].split()[:2] + [str(YIL)])
+if KARE:
+    subprocess.run(['python3', os.path.join(HERE, 'giris.py'), f'{D}/giris.mp4', TARIH_GIRIS, '--kare', '2.5'], check=True)
+    subprocess.run(['python3', os.path.join(HERE, 'sifa.py'), f'{D}/sifa.mp4', '--kare', '5.0'], check=True)
+    for f in ('giris_2.50.jpg', 'sifa_5.0.jpg'): os.replace(f'{D}/{f}', f'{D}/still_{f}')
+else:
+    subprocess.run(['python3', os.path.join(HERE, 'giris.py'), f'{D}/giris.mp4', TARIH_GIRIS], check=True)
+    subprocess.run(['python3', os.path.join(HERE, 'sifa.py'), f'{D}/sifa.mp4'], check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '1.4', '-i', f'{D}/govde.mp4', '-c:v', 'libx264', '-preset', 'veryfast',
+                    '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-af', 'afade=t=in:d=0.3', f'{D}/govde_kes.mp4'], check=True)
     kart = f'{D}/kart.mp4'
     subprocess.run(['python3', os.path.join(HERE, 'kart_isaret.py'), kart], check=True)
     sys.path.insert(0, os.path.dirname(HERE)); import kapanis_ekle as k
-    k.KAPANIS = kart; k.ekle(f'{D}/govde.mp4', OUTFILE); print('video:', OUTFILE)
+    k.KAPANIS = f'{D}/govde_kes.mp4'; k.ekle(f'{D}/giris.mp4', f'{D}/p1.mp4')
+    k.KAPANIS = f'{D}/sifa.mp4'; k.ekle(f'{D}/p1.mp4', f'{D}/p2.mp4')
+    k.KAPANIS = kart; k.ekle(f'{D}/p2.mp4', OUTFILE); print('video:', OUTFILE)
