@@ -119,7 +119,7 @@ def baskin_kosul(P):
 def derece(n):
     n = int(round(n)); return ("eksi " + sayi(-n)) if n < 0 else sayi(n)
 
-def plan(day, P):
+def plan(day, P, kisa=False):
     ik, ma = P["ikizce"], P["malatya"]
     y = day + dt.timedelta(days=1)
     gg = gok(ik["kod_gece"], ik["bulut_gece"], ik["gece_yagis_mm"], ik["kar_cm"])
@@ -193,6 +193,23 @@ def plan(day, P):
         f"İkizce'de sıcaklık {derece(ik['yarin_lo'])} dereceden {derece(hi)} dereceye kadar çıkacak, Malatya merkezde en yüksek {derece(ma['yarin_hi'])} derece. "
         f"{kuyruk[1]} {kapanis}",
     ]
+    if kisa:  # ~50 sn'lik sürüm (kapanış kartı dahil): kısa, yoğun seslendirme
+        tav = {"buz": "Sürücüler, yavaş ve dikkatli olun!", "kar": "Sürücüler, zincir ve kış lastiğini unutmayın!",
+               "yagmur": "Şemsiyenizi yanınıza alın!", "ruzgar": "Çatı ve tabelalara dikkat!", "sicak": "Öğle güneşinden kaçının!"}
+        if u:
+            par = [G.tr_lower(x.strip()) for x in u["b1"].split("•")]
+            if u.get("b2"): ad = ", ".join(par) + (", " if " VE " in u["b2"] else " ve ") + G.tr_lower(u["b2"])
+            else: ad = ", ".join(par[:-1]) + " ve " + par[-1] if len(par) > 1 else par[0]
+        gk = {"acik": "açık", "parcali": "parçalı bulutlu", "kapali": "bulutlu", "sisli": "sisli", "yagmurlu": "yağmurlu", "karli": "karlı"}
+        lines = [
+            f"İyi akşamlar! Bu gece {day.day} {AYLAR[day.month-1]} {GUNLER[day.weekday()]}, yarın {y.day} {AYLAR[y.month-1]} {GUNLER[y.weekday()]}. "
+            "İkizce ve Malatya merkez.",
+            f"Bu gece gökyüzü {gk[gg]}" + (" ve ayazlı" if ik["gece_lo"] <= 1 and gg in ("acik", "parcali") else "") +
+            f". İkizce'de {derece(ik['gece_lo'])} derece, hissedilen {derece(ik['gece_his'])}. Malatya merkezde {derece(ma['gece_lo'])}.",
+            (f"Meteoroloji'den {ad} uyarısı var. {tav.get(u['tur'], tav['buz'])}" if u else "Meteoroloji'den kayda değer bir uyarı yok."),
+            f"Yarın {'yağış yok, ' if kuru else ''}{GOK_TXT[gy][1]}. İkizce'de {derece(ik['yarin_lo'])} ile {derece(hi)} derece arası, "
+            f"Malatya merkezde en yüksek {derece(ma['yarin_hi'])}. " + ("Sıkı giyinin!" if hi <= 12 else ("Bol su için!" if hi >= 30 else "İyi günler!")),
+        ]
     tarih_txt = f"{day.day} {AYLAR[day.month-1]} akşamı  →  {y.day} {AYLAR[y.month-1]} akşamı"
     ds = f"{day.day}-{y.day} {AYK[y.month-1]}" if day.month == y.month else f"{day.day} {AYK[day.month-1]}-{y.day} {AYK[y.month-1]}"
     gece_k = {"acik": "AÇIK", "parcali": "PARÇALI BULUTLU", "kapali": "BULUTLU", "sisli": "SİSLİ", "yagmurlu": "YAĞMURLU", "karli": "KARLI"}
@@ -598,30 +615,33 @@ async def _tts_sunucu(text_, out):
     ca = "/root/.ccr/ca-bundle.crt"
     if os.path.exists(ca): certifi.where = lambda: ca
     import edge_tts
-    await edge_tts.Communicate(text_, "tr-TR-AhmetNeural", rate="+6%", pitch="+3Hz", volume="+8%").save(out)
+    await edge_tts.Communicate(text_, "tr-TR-AhmetNeural", rate=RATE[0], pitch="+3Hz", volume="+8%").save(out)
 
-LEAD = [1.6, 0.4, 0.4, 0.4]
+LEAD = [1.6, 0.4, 0.4, 0.4]; RATE = ["+6%"]
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--cikti", default="/tmp/aksam"); ap.add_argument("--duzelt")
     ap.add_argument("--tarih", default=dt.datetime.now(dt.timezone(dt.timedelta(hours=3))).date().isoformat())
     ap.add_argument("--sadece-kare", action="store_true")
+    ap.add_argument("--kisa", action="store_true", help="~50 sn (kapanış dahil) kısa sürüm")
     a = ap.parse_args()
     day = dt.date.fromisoformat(a.tarih); OUT = Path(a.cikti); OUT.mkdir(parents=True, exist_ok=True)
     WORK = OUT / "_is"; WORK.mkdir(exist_ok=True)
     duz = json.load(open(a.duzelt, encoding="utf-8")) if a.duzelt else None
-    P = build(day, duz); Pl = plan(day, P)
+    P = build(day, duz); Pl = plan(day, P, kisa=a.kisa)
     (OUT / "veri.json").write_text(json.dumps(dict(P={k: v for k, v in P.items() if k != "saatlik"}, plan=Pl), ensure_ascii=False, indent=1), encoding="utf-8")
     (OUT / "aciklama.txt").write_text(Pl["caption"], encoding="utf-8")
+    if a.kisa: LEAD[:] = [1.2, 0.3, 0.3, 0.3]; RATE[0] = "+10%"
     V = Video(P, Pl); G.LEAD = LEAD; G._tts = _tts_sunucu
     G.FX = G.FX.replace("equalizer=f=3000:t=q:w=1:g=2", "equalizer=f=3000:t=q:w=1:g=4")
     if a.sadece_kare:
         durs = [11.5, 14.0, 12.8, 25.0]
     else:
         vd = G.voices(Pl["lines"], WORK)
-        durs = [round((LEAD[i] + x + 0.6) * FPS) / FPS for i, x in enumerate(vd)]
-        durs[-1] = round((durs[-1] + 1.2) * FPS) / FPS
+        pad, son = (0.3, 0.6) if a.kisa else (0.6, 1.2)
+        durs = [round((LEAD[i] + x + pad) * FPS) / FPS for i, x in enumerate(vd)]
+        durs[-1] = round((durs[-1] + son) * FPS) / FPS
         G.mix(durs, WORK, WORK / "mix.wav")
     R = G.Renderer(dict(date_short=Pl["date_short"], ticker=Pl["ticker"]))
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(surf)
