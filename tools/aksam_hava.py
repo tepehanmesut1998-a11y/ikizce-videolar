@@ -20,6 +20,7 @@ from gunluk import W, H, FPS, text, fit, rrect, cloud, ease, back, WHITE, RED2, 
 
 IKIZCE = (38.295, 38.197); MALATYA = (38.3552, 38.3095)
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+GUNLER = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 AYK = ["OCA", "ŞUB", "MAR", "NİS", "MAY", "HAZ", "TEM", "AĞU", "EYL", "EKİ", "KAS", "ARA"]
 
 # ================================================================== veri
@@ -97,6 +98,24 @@ def gok(kod, bulut, yagis=0, kar=0):
 GOK_TXT = {"acik": ("Açık", "açık"), "parcali": ("Parçalı bulutlu", "parçalı bulutlu"), "kapali": ("Bulutlu", "bulutlu"),
            "sisli": ("Sisli", "sisli"), "yagmurlu": ("Yağmurlu", "yağmurlu"), "karli": ("Karlı", "karlı")}
 
+def baskin_kosul(P):
+    """Bu gece (21.00) -> yarın akşam (21.00) saat saat: güneşli/açık, parçalı, bulutlu, sisli, yağmurlu, karlı.
+    Yağış/kar en az 3 saat sürüyorsa o baskın sayılır; yoksa saat çoğunluğu (kullanıcı isteği, 22 Aralık 2026)."""
+    sh = P["saatlik"]; say = {}
+    for i in range(21, 46):
+        if i >= len(sh["kod"]): break
+        k = G.kind_of(int(sh["kod"][i])); cc = sh["bulut"][i] or 0
+        if (sh["kar"][i] or 0) > 0 or k == "kar": kk = "karli"
+        elif (sh["yagis"][i] or 0) >= 0.2 or k == "yagmur": kk = "yagmurlu"
+        elif k == "sis": kk = "sisli"
+        elif cc >= 75: kk = "kapali"
+        elif cc >= 30: kk = "parcali"
+        else: kk = "acik"
+        say[kk] = say.get(kk, 0) + 1
+    for kk in ("karli", "yagmurlu"):
+        if say.get(kk, 0) >= 3: return kk, say
+    return max(say, key=say.get), say
+
 def derece(n):
     n = int(round(n)); return ("eksi " + sayi(-n)) if n < 0 else sayi(n)
 
@@ -105,6 +124,7 @@ def plan(day, P):
     y = day + dt.timedelta(days=1)
     gg = gok(ik["kod_gece"], ik["bulut_gece"], ik["gece_yagis_mm"], ik["kar_cm"])
     gy = gok(ik["kod_gun"], ik["bulut_gun"], ik["yagis_mm"], ik["kar_cm"])
+    baskin, say = baskin_kosul(P)
     # --- uyarı (MGM verilmişse o, yoksa veriden)
     u = P.get("uyari")
     if not u:
@@ -159,7 +179,11 @@ def plan(day, P):
     rz_ses = {"Hafif": "rüzgâr da hafif esecek", "Orta": "rüzgâr orta kuvvette esecek", "Kuvvetli": "rüzgâr kuvvetli esecek"}[rz_val]
     acilis = "güzel haber: yağış yok!" if kuru else ("dikkat, kar yağışı var!" if gy == "karli" else "şemsiyeleri hazırlayın, yağış var!")
     lines = [
-        "İyi akşamlar, İkizce Hizmet Merkezi hava durumuna hoş geldiniz! Bu gece ve yarın, İkizce ve Malatya'da bizi neler bekliyor, birlikte bakalım.",
+        f"İyi akşamlar, İkizce Hizmet Merkezi hava durumuna hoş geldiniz! Bu gece, {day.day} {AYLAR[day.month-1]} {GUNLER[day.weekday()]}, "
+        f"ve yarın, {y.day} {AYLAR[y.month-1]} {GUNLER[y.weekday()]}; İkizce ve Malatya merkezde hava nasıl olacak, birlikte bakalım. "
+        + {"acik": "Genel tabloda açık bir gökyüzü hâkim.", "parcali": "Genel tabloda parçalı bulutlu bir hava hâkim.",
+           "kapali": "Genel tabloda bulutlu bir hava hâkim.", "sisli": "Genel tabloda sisli bir hava hâkim.",
+           "yagmurlu": "Genel tabloda yağışlı bir hava hâkim.", "karli": "Genel tabloda karlı bir hava hâkim."}[baskin],
         f"{gece_ses}. İkizce'de termometreler {derece(ik['gece_lo'])} dereceyi gösterecek, hissedilen sıcaklık ise {derece(ik['gece_his'])}. "
         + (f"Malatya merkezde de {derece(ma['gece_lo'])} derece bekleniyor." if ma["gece_lo"] == ik["gece_lo"] else f"Malatya merkezde ise {derece(ma['gece_lo'])} derece bekleniyor."),
         ("Ve önemli bir uyarı! " + (u["ses"] if not u["ses"].startswith("Meteoroloji") else u["ses"])) if u else
@@ -184,7 +208,8 @@ def plan(day, P):
                f"İkizce'de sıcaklık {ik['yarin_lo']}°'den {hi}°'ye çıkacak, Malatya merkezde en yüksek {ma['yarin_hi']}°. {kuyruk[0]}.\n\n"
                f"Kaynak: {P['kaynak']}\n\n❤️ Beğen • 💬 Yorum yap • 📤 Paylaş • 🔖 Kaydet\n\n"
                "#İkizce #Malatya #İkizceHizmetMerkezi #havadurumu #malatyahavadurumu")
-    return dict(lines=lines, uyari=u, hi_=hi, hukum=hukum, yag_val=yag_val, rz_val=rz_val, gok_gece=gg, gok_gun=gy, kuyruk=kuyruk[0],
+    giris = dict(gece=f"{day.day} {AYLAR[day.month-1]} {GUNLER[day.weekday()]}", yarin=f"{y.day} {AYLAR[y.month-1]} {GUNLER[y.weekday()]}")
+    return dict(baskin=baskin, saat_sayim=say, giris=giris, lines=lines, uyari=u, hi_=hi, hukum=hukum, yag_val=yag_val, rz_val=rz_val, gok_gece=gg, gok_gun=gy, kuyruk=kuyruk[0],
                 tarih_txt=tarih_txt, date_short=ds, ticker=ticker, caption=caption, ik=ik, ma=ma)
 
 # ================================================================== çizim
@@ -316,13 +341,112 @@ class Sahne:
         c.set_source_rgba(*RED2, a); rrect(c, bx - 70, y - 72, 140, 50, 12); c.fill()
         text(c, f"{hh:02d}:{mm:02d}", bx, y - 34, 34, WHITE, align="center", alpha=a)
 
+def moon(c, x, y, r, t, a=1):
+    for rr, al in [(r * 2.4, 0.06), (r * 1.6, 0.1)]:
+        c.set_source_rgba(0.9, 0.92, 1, al * a * (0.8 + 0.2 * math.sin(t * 2))); c.arc(x, y, rr, 0, 2 * math.pi); c.fill()
+    c.set_source_rgba(0.97, 0.96, 0.88, a); c.arc(x, y, r, 0, 2 * math.pi); c.fill()
+    c.set_source_rgba(0.82, 0.82, 0.78, 0.6 * a)
+    for dx, dy, q in [(-0.3, -0.2, 0.2), (0.25, 0.18, 0.15), (0.08, -0.42, 0.1)]: c.arc(x + dx * r, y + dy * r, q * r, 0, 2 * math.pi); c.fill()
+
+def anim_icon(c, kind, x, y, s, t, night=False, a=1):
+    """Koşula göre hareketli simge: güneş ışınları döner/nabız, ay parlar + yıldız kırpar, bulut süzülür, yağmur/kar düşer, sis dalgalanır."""
+    c.save(); c.push_group()
+    bob = math.sin(t * 2.2) * 0.05 * s
+    if kind in ("acik", "parcali"):
+        if night:
+            moon(c, x - (0.2 * s if kind == "parcali" else 0), y - 0.15 * s + bob, 0.42 * s, t)
+            for i in range(4):
+                tw = 0.5 + 0.5 * math.sin(t * 4 + i * 1.7); sx = x + math.cos(i * 1.9) * 0.95 * s; sy = y + math.sin(i * 1.9) * 0.7 * s - 0.2 * s
+                c.set_source_rgba(1, 1, 1, tw); c.arc(sx, sy, 0.05 * s + tw * 0.03 * s, 0, 2 * math.pi); c.fill()
+        else:
+            sc = 1 + 0.06 * math.sin(t * 3)
+            G.sun(c, x - (0.3 * s if kind == "parcali" else 0), y - (0.25 * s if kind == "parcali" else 0), s * sc * (0.85 if kind == "parcali" else 1.1), t * 0.8)
+        if kind == "parcali":
+            G.cloud(c, x + 0.2 * s + math.sin(t * 0.9) * 0.18 * s, y + 0.15 * s, s * 0.72, (0.62, 0.66, 0.76) if night else (0.95, 0.96, 0.99))
+    elif kind == "sisli":
+        G.cloud(c, x + math.sin(t) * 0.1 * s, y - 0.15 * s, s * 0.8, (0.7, 0.74, 0.82))
+        c.set_line_width(0.1 * s); c.set_line_cap(1)
+        for k in range(3):
+            dx = math.sin(t * 1.5 + k) * 0.2 * s
+            c.set_source_rgba(0.85, 0.88, 0.93, 0.9 - k * 0.2); c.move_to(x - 0.8 * s + dx, y + 0.5 * s + k * 0.22 * s); c.line_to(x + 0.8 * s + dx, y + 0.5 * s + k * 0.22 * s); c.stroke()
+    else:
+        dark = night or kind != "kapali"
+        G.cloud(c, x - 0.25 * s + math.sin(t * 0.8) * 0.08 * s, y - 0.15 * s + bob, s * 0.6, (0.6, 0.64, 0.72) if dark else (0.75, 0.8, 0.9))
+        G.cloud(c, x + 0.15 * s - math.sin(t * 0.8) * 0.08 * s, y + 0.1 * s, s * 0.8, (0.48, 0.52, 0.62) if dark else (0.92, 0.94, 0.98))
+        if kind in ("yagmurlu", "karli"):
+            for i in range(5):
+                ph = (t * (0.9 if kind == "karli" else 1.6) + i * 0.21) % 1; dx = (i - 2) * 0.28 * s; yy = y + 0.45 * s + ph * 0.6 * s
+                if kind == "karli":
+                    c.set_source_rgba(1, 1, 1, 1 - ph); c.arc(x + dx + math.sin(t * 3 + i) * 0.05 * s, yy, 0.07 * s, 0, 2 * math.pi); c.fill()
+                else:
+                    c.set_source_rgba(0.45, 0.72, 1, 1 - ph); c.set_line_width(0.07 * s); c.set_line_cap(1); c.move_to(x + dx, yy); c.line_to(x + dx - 0.07 * s, yy + 0.2 * s); c.stroke()
+    c.pop_group_to_source(); c.paint_with_alpha(a); c.restore()
+
+def intro_bg(c, k, t, kosul):
+    """Giriş şablonu arka planı: baskın koşula göre bu gece -> yarın gökyüzü (k: 0..1 ilerleme)."""
+    if k < 0.45: top, bot = NIGHT
+    elif k < 0.62: kk = (k - 0.45) / 0.17; top, bot = lerp(NIGHT[0], DAWN[0], kk), lerp(NIGHT[1], DAWN[1], kk)
+    else: kk = min(1, (k - 0.62) / 0.25); top, bot = lerp(DAWN[0], NOON[0], kk), lerp(DAWN[1], NOON[1], kk)
+    grey = {"kapali": 0.45, "yagmurlu": 0.6, "karli": 0.5, "sisli": 0.4}.get(kosul, 0)
+    dk = max(0, min(1, 1 - sum(top) / 0.9))
+    top = lerp(top, (0.38, 0.40, 0.45) if dk < 0.5 else (0.08, 0.09, 0.12), grey); bot = lerp(bot, (0.6, 0.62, 0.66) if dk < 0.5 else (0.13, 0.14, 0.17), grey)
+    g = cairo.LinearGradient(0, 0, 0, H); g.add_color_stop_rgb(0, *top); g.add_color_stop_rgb(1, *bot); c.set_source(g); c.paint()
+    clear = {"acik": 1, "parcali": 0.7}.get(kosul, 0.15)
+    if dk > 0.05:
+        for sx, sy, ss in STARS:
+            tw = 0.5 + 0.5 * math.sin(t * (2 + ss * 3) + sx * 20)
+            c.set_source_rgba(1, 1, 1, dk * clear * (0.3 + 0.6 * ss) * tw); c.arc(sx * W, sy * 1000, 1 + ss * 2.4, 0, 2 * math.pi); c.fill()
+    # ay batar, güneş doğar
+    km = min(1, k / 0.58); am = max(0, 1 - max(0, k - 0.45) / 0.12) * max(0.25, clear)
+    if am > 0: moon(c, 170 + km * 760, 500 + km * km * 380, 70, t, am)
+    if k > 0.42:
+        ks = min(1, (k - 0.42) / 0.5); sx = 140 + ks * 520; sy = 1050 - math.sin(ks * math.pi / 2) * 470
+        asun = max(0.25, clear) * min(1, (k - 0.42) / 0.1)
+        for r, al in [(260, 0.06), (170, 0.12)]: c.set_source_rgba(1, 0.85, 0.5, al * asun); c.arc(sx, sy, r, 0, 2 * math.pi); c.fill()
+        c.push_group(); G.sun(c, sx, sy, 190 * (1 + 0.05 * math.sin(t * 3)), t * 0.6); c.pop_group_to_source(); c.paint_with_alpha(asun)
+    n = {"acik": 1, "parcali": 4, "kapali": 7, "sisli": 3, "yagmurlu": 7, "karli": 7}[kosul]
+    col = lerp((0.96, 0.97, 1.0), (0.5, 0.53, 0.6), max(dk * 0.8, grey))
+    spots = [(200, 560, 130), (760, 460, 160), (520, 760, 110), (950, 800, 100), (80, 330, 150), (640, 270, 140), (380, 430, 120)]
+    for i, (cx, cy, sc) in enumerate(spots[:n]):
+        G.cloud(c, (cx + t * (22 + i * 7)) % (W + 400) - 200, cy, sc, col, 0.9 if dk < 0.5 else 0.7)
+    # tepeler + silüet
+    c.set_source_rgb(*lerp((0.30, 0.36, 0.30), (0.05, 0.07, 0.12), dk)); c.move_to(0, H)
+    for fx, yy in HILLS: c.line_to(fx * W, yy + 120)
+    c.line_to(W, H); c.close_path(); c.fill()
+    snowy = kosul == "karli"
+    for j, (x, w, hh) in enumerate(BLD):
+        hh = hh * 0.5; y0 = 1600 - hh; c.set_source_rgb(*lerp((0.36, 0.40, 0.48), (0.04, 0.05, 0.10), dk)); c.rectangle(x, y0, w, hh + 400); c.fill()
+        if snowy: c.set_source_rgba(0.95, 0.97, 1, 0.9); c.rectangle(x - 4, y0 - 8, w + 8, 10); c.fill()
+        for r in range(int(hh // 34)):
+            for q in range(int(w // 32)):
+                v = WIN[j][(r * 5 + q) % 40]; on = dk * (v > 0.35)
+                if on > 0.05: c.set_source_rgba(1, 0.82, 0.45, on); c.rectangle(x + 10 + q * 32, y0 + 14 + r * 34, 16, 18); c.fill()
+    c.set_source_rgb(*lerp((0.9, 0.93, 0.97) if snowy else (0.42, 0.46, 0.40), (0.06, 0.08, 0.12), dk * (0.5 if snowy else 1))); c.rectangle(0, 1600, W, H - 1600); c.fill()
+    if kosul in ("yagmurlu", "karli"):
+        for fx, fy, fs in DROPS:
+            if kosul == "karli":
+                x = (fx * W + math.sin(t * 0.8 + fs * 6) * 25) % W; y = (fy * H + t * (70 + fs * 100)) % H
+                c.set_source_rgba(1, 1, 1, 0.4 + fs * 0.4); c.arc(x, y, 2.5 + fs * 4.5, 0, 2 * math.pi); c.fill()
+            else:
+                x = (fx * W - t * 60) % W; y = (fy * H + t * (1000 + fs * 500)) % H
+                c.set_source_rgba(0.75, 0.85, 1, 0.35 + fs * 0.3); c.set_line_width(2.5); c.move_to(x, y); c.line_to(x - 8, y + 36); c.stroke()
+    if kosul == "sisli":
+        for i, (fx, fy) in enumerate(FOG):
+            y = 1150 + fy * 420; x = (fx * W + t * (30 + i * 8)) % (W + 900) - 450
+            c.save(); c.scale(1, 0.35); g2 = cairo.RadialGradient(x, y / 0.35, 0, x, y / 0.35, 560)
+            g2.add_color_stop_rgba(0, 0.9, 0.92, 0.95, 0.6); g2.add_color_stop_rgba(1, 0.9, 0.92, 0.95, 0); c.set_source(g2); c.paint(); c.restore()
+
+def pin(c, x, y, s, col, a=1):
+    c.set_source_rgba(*col, a); c.arc(x, y, s * 0.5, math.pi, 0); c.line_to(x, y + s * 0.95); c.close_path(); c.fill()
+    c.set_source_rgba(1, 1, 1, a); c.arc(x, y, s * 0.2, 0, 2 * math.pi); c.fill()
+
 def card(c, x, y, w, hgt, a=1, col=NAVY2, al=0.84):
     c.set_source_rgba(*col, al * a); rrect(c, x, y, w, hgt, 28); c.fill()
 def header(c, title, lt, y=430):
     e = ease(lt / 0.45); c.save(); c.translate((1 - e) * -1000, 0)
     c.set_source_rgb(*RED2); c.rectangle(0, y, 720, 100); c.fill(); c.set_source_rgb(1, 1, 1); c.rectangle(720, y, 24, 100); c.fill()
     text(c, title, 60, y + 70, fit(c, title, 62, 640), WHITE); c.restore()
-def city_card(c, lt, delay, y, name, big, sub, sub2=None):
+def city_card(c, lt, delay, y, name, big, sub, sub2=None, kind=None, t=0, night=False):
     e = back((lt - delay) / 0.55); a = ease((lt - delay) / 0.35)
     if a <= 0: return
     c.save(); c.translate((1 - e) * 700, 0)
@@ -332,6 +456,7 @@ def city_card(c, lt, delay, y, name, big, sub, sub2=None):
     text(c, big, 110, y + 220, 140, WHITE, alpha=a)
     text(c, sub, W - 110, y + 160, fit(c, sub, 42, 480), WHITE, align="right", alpha=a)
     if sub2: text(c, sub2, W - 110, y + 225, fit(c, sub2, 36, 480), (0.75, 0.82, 0.95), bold=False, align="right", alpha=a)
+    if kind: anim_icon(c, kind, 510, y + 150, 95, t, night=night, a=a)
     c.restore()
 def chip(c, x, y, w, label, val, a):
     card(c, x, y, w, 122, a)
@@ -341,26 +466,40 @@ def chip(c, x, y, w, label, val, a):
 class Video:
     def __init__(s, P, Pl): s.P, s.Pl, s.S = P, Pl, Sahne(P, Pl)
     def s0(s, c, lt, d, h, t):
-        e = back(lt / 0.7); a = ease(lt / 0.4)
-        c.save(); c.translate(W / 2, 700); c.scale(max(0.01, e), max(0.01, e))
-        c.set_source_rgba(*NAVY2, 0.8 * a); rrect(c, -330, -170, 660, 340, 40); c.fill(); G.logo(c, 0, 0, 560, a); c.restore()
-        for i, (txt, size, col, y) in enumerate([("HAVA DURUMU", 92, WHITE, 1010), ("BU GECE VE YARIN", 70, GOLD, 1100)]):
-            ei = ease((lt - 0.4 - i * 0.25) / 0.5)
-            if ei > 0:
-                c.save(); c.translate(0, (1 - ei) * 60)
-                if i == 0: c.set_source_rgba(*RED2, ei); c.rectangle(90, y - 82, W - 180, 108); c.fill()
-                text(c, txt, W / 2, y, fit(c, txt, size, W - 220), col, align="center", alpha=ei); c.restore()
-        ei = ease((lt - 1.1) / 0.5)
-        if ei > 0:
-            text(c, "İkizce  •  Malatya merkez", W / 2, 1180, 46, WHITE, align="center", alpha=ei)
-            text(c, s.Pl["tarih_txt"], W / 2, 1240, 38, (0.85, 0.88, 0.95), bold=False, align="center", alpha=ei)
+        """GİRİŞ ŞABLONU: baskın koşula göre hareketli gökyüzü; yalnızca tarihler ve bölge adları."""
+        Pl = s.Pl; intro_bg(c, lt / d, t, Pl["baskin"])
+        e = back((lt - 0.2) / 0.7); a = ease((lt - 0.2) / 0.4)
+        if a > 0:
+            c.save(); c.translate(W / 2, 250); c.scale(max(0.01, e), max(0.01, e))
+            c.set_source_rgba(*NAVY2, 0.82 * a); rrect(c, -230, -110, 460, 220, 30); c.fill(); G.logo(c, 0, 0, 380, a); c.restore()
+        for i, (lab, val) in enumerate([("BU GECE", Pl["giris"]["gece"]), ("YARIN", Pl["giris"]["yarin"])]):
+            ei = back((lt - 1.0 - i * 0.6) / 0.6); ai = ease((lt - 1.0 - i * 0.6) / 0.35)
+            if ai <= 0: continue
+            y = 1000 + i * 175
+            c.save(); c.translate((1 - ei) * (-W if i == 0 else W), 0)
+            card(c, 60, y, W - 120, 150, ai, al=0.86)
+            c.set_source_rgba(*(GOLD if i == 0 else RED2), ai); rrect(c, 60, y, 250, 150, 28); c.fill()
+            text(c, lab, 185, y + 92, fit(c, lab, 46, 220), NAVY2 if i == 0 else WHITE, align="center", alpha=ai)
+            text(c, val, 345, y + 96, fit(c, val, 58, W - 120 - 310), WHITE, alpha=ai)
+            c.restore()
+        for i, (nm, x, w) in enumerate([("İKİZCE", 60, 370), ("MALATYA MERKEZ", 450, 570)]):
+            ei = back((lt - 2.6 - i * 0.5) / 0.55); ai = ease((lt - 2.6 - i * 0.5) / 0.3)
+            if ai <= 0: continue
+            y = 1370; c.save(); c.translate(x + w / 2, y + 55); c.scale(max(0.01, ei), max(0.01, ei)); c.translate(-(x + w / 2), -(y + 55))
+            c.set_source_rgba(1, 1, 1, 0.94 * ai); rrect(c, x, y, w, 110, 55); c.fill()
+            pin(c, x + 60, y + 38 + math.sin(t * 4 + i) * 5, 46, RED2, ai)
+            text(c, nm, x + 105, y + 74, fit(c, nm, 46, w - 135), NAVY2, alpha=ai)
+            c.restore()
     def s1(s, c, lt, d, h, t):
         ik, ma = s.P["ikizce"], s.P["malatya"]
         gg = GOK_TXT[s.Pl["gok_gece"]][0] + (", ayazlı" if ik["gece_lo"] <= 0 and s.Pl["gok_gece"] in ("acik", "parcali") else "")
         header(c, "BU GECE", lt)
-        city_card(c, lt, 0.5, 580, "İKİZCE", f"{ik['gece_lo']}°", f"Hissedilen {ik['gece_his']}°", gg)
+        a = ease((lt - 0.3) / 0.4)
+        if a > 0: anim_icon(c, s.Pl["gok_gece"], 900, 500, 95, t, night=True, a=a)
+        city_card(c, lt, 0.5, 580, "İKİZCE", f"{ik['gece_lo']}°", f"Hissedilen {ik['gece_his']}°", gg, kind=s.Pl["gok_gece"], t=t, night=True)
         city_card(c, lt, 2.6, 900, "MALATYA MERKEZ", f"{ma['gece_lo']}°", f"Hissedilen {ma['gece_his']}°",
-                  GOK_TXT[gok(ma['kod_gece'], ma['bulut_gece'], ma['gece_yagis_mm'], ma['kar_cm'])][0])
+                  GOK_TXT[gok(ma['kod_gece'], ma['bulut_gece'], ma['gece_yagis_mm'], ma['kar_cm'])][0],
+                  kind=gok(ma['kod_gece'], ma['bulut_gece'], ma['gece_yagis_mm'], ma['kar_cm']), t=t, night=True)
     def s2(s, c, lt, d, h, t):
         u = s.Pl["uyari"]
         header(c, "YARIN İÇİN UYARI" if u else "GÜNÜN NOTU", lt)
@@ -394,6 +533,8 @@ class Video:
     def s3(s, c, lt, d, h, t):
         ik, ma, Pl, S = s.P["ikizce"], s.P["malatya"], s.Pl, s.S
         header(c, "YARIN GÜN BOYU", lt)
+        ai = ease((lt - 0.3) / 0.4)
+        if ai > 0: anim_icon(c, Pl["gok_gun"], 905, 495, 100, t, night=False, a=ai)
         a = ease((lt - 0.4) / 0.4) * (1 - ease((lt - (d - 3.2)) / 0.5))
         if a > 0:
             c.set_source_rgba(*GOLD, a); rrect(c, 60, 555, W - 120, 84, 42); c.fill()
@@ -442,10 +583,14 @@ class Video:
             text(c, Pl["kuyruk"], W / 2, 610, fit(c, Pl["kuyruk"], 40, W - 180), GOLD, align="center", alpha=ai)
     def draw(s, c, R, i, lt, d, t):
         h0, h1 = s.S.HOURS[i]; k = lt / d; h = h0 + (h1 - h0) * (k * k * (3 - 2 * k))
+        if i == 0:
+            s.s0(c, lt, d, h, t)
+            if lt > d - 0.35: c.set_source_rgba(1, 1, 1, 0.5 * ease((lt - (d - 0.35)) / 0.35)); c.paint()
+            return
         s.S.bg(c, h, t)
-        s.S.timeline(c, h, 1 if i else ease((lt - 1.5) / 0.5))
+        s.S.timeline(c, h, 1)
         c.save(); c.translate(0, 40); [s.s0, s.s1, s.s2, s.s3][i](c, lt, d, h, t); c.restore()
-        R.chrome(c, t, bug=i != 0)
+        R.chrome(c, t, bug=True)
         if i and lt < 0.25: c.set_source_rgba(1, 1, 1, 0.35 * (1 - lt / 0.25)); c.paint()
 
 async def _tts_sunucu(text_, out):

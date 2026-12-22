@@ -7,6 +7,13 @@ sonunda reklam kartı: "HAVA DURUMU" kırmızı elips + "BU PAYLAŞIM" rozetiyle
 (tools/kapanis_hava.mp4; yoksa `python3 tools/eczane/kart_isaret.py tools/kapanis_hava.mp4 hava` ile üretilir, aksam_hava.py bunu kendisi yapar). Yarın sabah / öğle / akşam diye BÖLÜNMEZ; yarın tek bir
 "gün boyu" analizidir (kullanıcı böyle istedi).
 
+GİRİŞ ŞABLONU (kullanıcı isteği, 22 Aralık 2026): video, hareketli bir giriş şablonuyla açılır. Betik bu gece 21.00 → yarın
+21.00 arasını saat saat inceleyip baskın koşulu belirler (açık / parçalı / bulutlu / sisli / yağmurlu / karlı; yağış ya da kar
+en az 3 saat sürüyorsa o baskın sayılır). Giriş animasyonu bu koşula göre çizilir (gece → gündüz gökyüzü, ay batar güneş doğar,
+koşula göre bulut, yağmur, kar, sis). Girişte YALNIZCA anlatılan gecenin ve günün tarihi ("BU GECE 22 Aralık Salı",
+"YARIN 23 Aralık Çarşamba") ve bölge adları (İkizce, Malatya merkez) yazar. Sonraki sahnelerdeki kartlarda da o koşula göre
+hareketli simgeler (dönen güneş, parlayan ay + kırpışan yıldızlar, süzülen bulut, düşen yağmur/kar, sis) bulunur.
+
 1. Kurulum: `pip install --break-system-packages cairocffi edge-tts soundfile numpy pillow` (ffmpeg + DejaVu gerekli).
 2. Meteoroloji kontrolü (WebSearch, bugünün ve yarının tarihiyle):
    - "Malatya hava durumu <yarının tarihi>", "Meteoroloji 13. Bölge Malatya uyarı", gerekirse "Malatya kar/buzlanma/sağanak uyarısı".
