@@ -14,8 +14,9 @@ koşula göre bulut, yağmur, kar, sis). Girişte YALNIZCA anlatılan gecenin ve
 "YARIN 23 Aralık Çarşamba") ve bölge adları (İkizce, Malatya merkez) yazar. Sonraki sahnelerdeki kartlarda da o koşula göre
 hareketli simgeler (dönen güneş, parlayan ay + kırpışan yıldızlar, süzülen bulut, düşen yağmur/kar, sis) bulunur.
 
-KISA SÜRÜM: `--kisa` bayrağı videoyu kapanış kartı dahil ~50 sn'ye sığdırır (kısa seslendirme, dar sahne araları;
-22 Aralık 2026'da kullanıcı bu akşamki bülten için istedi).
+SÜRE: video kapanış kartı dahil ~50 sn'dir (kullanıcı isteği, 22 Aralık 2026: "bundan sonra bu şekilde hazırlayacağız").
+Betik bunu varsayılan olarak yapar (kısa seslendirme, dar sahne araları). Video 50 sn'yi geçerse yayınlamadan önce
+seslendirmeyi kısalt. Eski uzun sürüm yalnızca `--uzun` ile.
 
 1. Kurulum: `pip install --break-system-packages cairocffi edge-tts soundfile numpy pillow` (ffmpeg + DejaVu gerekli).
 2. Meteoroloji kontrolü (WebSearch, bugünün ve yarının tarihiyle):
