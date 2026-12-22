@@ -7,7 +7,11 @@ sonunda reklam kartı: "HAVA DURUMU" kırmızı elips + "BU PAYLAŞIM" rozetiyle
 (tools/kapanis_hava.mp4; yoksa `python3 tools/eczane/kart_isaret.py tools/kapanis_hava.mp4 hava` ile üretilir, aksam_hava.py bunu kendisi yapar). Yarın sabah / öğle / akşam diye BÖLÜNMEZ; yarın tek bir
 "gün boyu" analizidir (kullanıcı böyle istedi).
 
-GİRİŞ ŞABLONU (kullanıcı isteği, 22 Aralık 2026): video, hareketli bir giriş şablonuyla açılır. Betik bu gece 21.00 → yarın
+GİRİŞ = KAPAK (kullanıcı isteği, 22 Aralık 2026, son hâli): giriş, hava durumu sunulduğu ilk bakışta belli olacak ve
+kapak olarak kullanılabilecek biçimde tasarlandı; İLK KAREDE eksiksiz görünür (Instagram kapağı ilk kare): logo, baskın
+koşulun büyük hareketli simgesi (yanında ay), büyük kırmızı "HAVA DURUMU" başlığı, "BU GECE VE YARIN", iki tarih kartı,
+İkizce / Malatya merkez. Sonra yalnızca hafif hareket. Kapak görseli ayrıca `kapak.png` olarak verilebilir.
+(Önceki not, baskın koşul analizi için hâlâ geçerli:) GİRİŞ ŞABLONU (kullanıcı isteği, 22 Aralık 2026): video, hareketli bir giriş şablonuyla açılır. Betik bu gece 21.00 → yarın
 21.00 arasını saat saat inceleyip baskın koşulu belirler (açık / parçalı / bulutlu / sisli / yağmurlu / karlı; yağış ya da kar
 en az 3 saat sürüyorsa o baskın sayılır). Giriş animasyonu bu koşula göre çizilir (gece → gündüz gökyüzü, ay batar güneş doğar,
 koşula göre bulut, yağmur, kar, sis). Girişte YALNIZCA anlatılan gecenin ve günün tarihi ("BU GECE 22 Aralık Salı",

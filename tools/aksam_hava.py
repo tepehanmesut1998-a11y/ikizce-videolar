@@ -399,7 +399,7 @@ def anim_icon(c, kind, x, y, s, t, night=False, a=1):
                     c.set_source_rgba(0.45, 0.72, 1, 1 - ph); c.set_line_width(0.07 * s); c.set_line_cap(1); c.move_to(x + dx, yy); c.line_to(x + dx - 0.07 * s, yy + 0.2 * s); c.stroke()
     c.pop_group_to_source(); c.paint_with_alpha(a); c.restore()
 
-def intro_bg(c, k, t, kosul):
+def intro_bg(c, k, t, kosul, gok_cismi=True):
     """Giriş şablonu arka planı: baskın koşula göre bu gece -> yarın gökyüzü (k: 0..1 ilerleme)."""
     if k < 0.45: top, bot = NIGHT
     elif k < 0.62: kk = (k - 0.45) / 0.17; top, bot = lerp(NIGHT[0], DAWN[0], kk), lerp(NIGHT[1], DAWN[1], kk)
@@ -415,8 +415,8 @@ def intro_bg(c, k, t, kosul):
             c.set_source_rgba(1, 1, 1, dk * clear * (0.3 + 0.6 * ss) * tw); c.arc(sx * W, sy * 1000, 1 + ss * 2.4, 0, 2 * math.pi); c.fill()
     # ay batar, güneş doğar
     km = min(1, k / 0.58); am = max(0, 1 - max(0, k - 0.45) / 0.12) * max(0.25, clear)
-    if am > 0: moon(c, 170 + km * 760, 500 + km * km * 380, 70, t, am)
-    if k > 0.42:
+    if am > 0 and gok_cismi: moon(c, 170 + km * 760, 500 + km * km * 380, 70, t, am)
+    if k > 0.42 and gok_cismi:
         ks = min(1, (k - 0.42) / 0.5); sx = 140 + ks * 520; sy = 1050 - math.sin(ks * math.pi / 2) * 470
         asun = max(0.25, clear) * min(1, (k - 0.42) / 0.1)
         for r, al in [(260, 0.06), (170, 0.12)]: c.set_source_rgba(1, 0.85, 0.5, al * asun); c.arc(sx, sy, r, 0, 2 * math.pi); c.fill()
@@ -483,30 +483,41 @@ def chip(c, x, y, w, label, val, a):
 class Video:
     def __init__(s, P, Pl): s.P, s.Pl, s.S = P, Pl, Sahne(P, Pl)
     def s0(s, c, lt, d, h, t):
-        """GİRİŞ ŞABLONU: baskın koşula göre hareketli gökyüzü; yalnızca tarihler ve bölge adları."""
-        Pl = s.Pl; intro_bg(c, lt / d, t, Pl["baskin"])
-        e = back((lt - 0.2) / 0.7); a = ease((lt - 0.2) / 0.4)
-        if a > 0:
-            c.save(); c.translate(W / 2, 250); c.scale(max(0.01, e), max(0.01, e))
-            c.set_source_rgba(*NAVY2, 0.82 * a); rrect(c, -230, -110, 460, 220, 30); c.fill(); G.logo(c, 0, 0, 380, a); c.restore()
+        """GİRİŞ = KAPAK (kullanıcı isteği, 22 Aralık 2026): ilk karede eksiksiz görünür (Instagram kapağı ilk kare),
+        hava durumu olduğu ilk bakışta belli: büyük HAVA DURUMU başlığı + baskın koşulun büyük hareketli simgesi,
+        tarihler ve bölge adları. Sonra yalnızca hafif hareket (gökyüzü, yıldız, bulut, simge, ışıltı)."""
+        Pl = s.Pl; kos = Pl["baskin"]
+        intro_bg(c, min(1, lt / d) * 0.75, t, kos, gok_cismi=False)
+        # logo
+        c.set_source_rgba(*NAVY2, 0.85); rrect(c, W / 2 - 210, 235, 420, 200, 30); c.fill(); G.logo(c, W / 2, 335, 350)
+        # büyük hareketli simge (gece ayı + koşul)
+        c.set_source_rgba(1, 1, 1, 0.10 + 0.04 * math.sin(t * 2)); c.arc(W / 2, 680, 180, 0, 2 * math.pi); c.fill()
+        c.set_source_rgba(1, 1, 1, 0.07); c.arc(W / 2, 680, 220, 0, 2 * math.pi); c.fill()
+        moon(c, W / 2 - 175, 565, 46, t, 0.95)
+        anim_icon(c, kos, W / 2 + 15, 690, 170, t, night=False)
+        # HAVA DURUMU başlığı
+        y = 900; c.set_source_rgb(*RED2); c.rectangle(50, y, W - 100, 150); c.fill()
+        sw = (t * 420) % (W + 600) - 300
+        c.save(); c.rectangle(50, y, W - 100, 150); c.clip()
+        g = cairo.LinearGradient(sw - 120, 0, sw + 120, 0); g.add_color_stop_rgba(0, 1, 1, 1, 0); g.add_color_stop_rgba(0.5, 1, 1, 1, 0.22); g.add_color_stop_rgba(1, 1, 1, 1, 0)
+        c.set_source(g); c.paint(); c.restore()
+        c.set_source_rgb(1, 1, 1); c.rectangle(50, y + 150, W - 100, 8); c.fill()
+        text(c, "HAVA DURUMU", W / 2, y + 112, fit(c, "HAVA DURUMU", 118, W - 160), WHITE, align="center")
+        c.set_source_rgba(*NAVY2, 0.9); rrect(c, 170, y + 175, W - 340, 84, 42); c.fill()
+        text(c, "BU GECE VE YARIN", W / 2, y + 234, fit(c, "BU GECE VE YARIN", 54, W - 400), GOLD, align="center")
+        # tarihler
         for i, (lab, val) in enumerate([("BU GECE", Pl["giris"]["gece"]), ("YARIN", Pl["giris"]["yarin"])]):
-            ei = back((lt - 1.0 - i * 0.6) / 0.6); ai = ease((lt - 1.0 - i * 0.6) / 0.35)
-            if ai <= 0: continue
-            y = 1000 + i * 175
-            c.save(); c.translate((1 - ei) * (-W if i == 0 else W), 0)
-            card(c, 60, y, W - 120, 150, ai, al=0.86)
-            c.set_source_rgba(*(GOLD if i == 0 else RED2), ai); rrect(c, 60, y, 250, 150, 28); c.fill()
-            text(c, lab, 185, y + 92, fit(c, lab, 46, 220), NAVY2 if i == 0 else WHITE, align="center", alpha=ai)
-            text(c, val, 345, y + 96, fit(c, val, 58, W - 120 - 310), WHITE, alpha=ai)
-            c.restore()
+            yy = 1190 + i * 125
+            card(c, 60, yy, W - 120, 110, 1, al=0.88)
+            c.set_source_rgba(*(GOLD if i == 0 else RED2), 1); rrect(c, 60, yy, 240, 110, 28); c.fill()
+            text(c, lab, 180, yy + 72, fit(c, lab, 42, 210), NAVY2 if i == 0 else WHITE, align="center")
+            text(c, val, 335, yy + 76, fit(c, val, 52, W - 120 - 300), WHITE)
+        # bölgeler
         for i, (nm, x, w) in enumerate([("İKİZCE", 60, 370), ("MALATYA MERKEZ", 450, 570)]):
-            ei = back((lt - 2.6 - i * 0.5) / 0.55); ai = ease((lt - 2.6 - i * 0.5) / 0.3)
-            if ai <= 0: continue
-            y = 1370; c.save(); c.translate(x + w / 2, y + 55); c.scale(max(0.01, ei), max(0.01, ei)); c.translate(-(x + w / 2), -(y + 55))
-            c.set_source_rgba(1, 1, 1, 0.94 * ai); rrect(c, x, y, w, 110, 55); c.fill()
-            pin(c, x + 60, y + 38 + math.sin(t * 4 + i) * 5, 46, RED2, ai)
-            text(c, nm, x + 105, y + 74, fit(c, nm, 46, w - 135), NAVY2, alpha=ai)
-            c.restore()
+            yy = 1455
+            c.set_source_rgba(1, 1, 1, 0.95); rrect(c, x, yy, w, 100, 50); c.fill()
+            pin(c, x + 58, yy + 34 + math.sin(t * 4 + i) * 5, 44, RED2)
+            text(c, nm, x + 100, yy + 67, fit(c, nm, 44, w - 130), NAVY2)
     def s1(s, c, lt, d, h, t):
         ik, ma = s.P["ikizce"], s.P["malatya"]
         gg = GOK_TXT[s.Pl["gok_gece"]][0] + (", ayazlı" if ik["gece_lo"] <= 0 and s.Pl["gok_gece"] in ("acik", "parcali") else "")
