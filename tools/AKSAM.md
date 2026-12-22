@@ -7,20 +7,23 @@ sonunda reklam kartı: "HAVA DURUMU" kırmızı elips + "BU PAYLAŞIM" rozetiyle
 (tools/kapanis_hava.mp4; yoksa `python3 tools/eczane/kart_isaret.py tools/kapanis_hava.mp4 hava` ile üretilir, aksam_hava.py bunu kendisi yapar). Yarın sabah / öğle / akşam diye BÖLÜNMEZ; yarın tek bir
 "gün boyu" analizidir (kullanıcı böyle istedi).
 
-GİRİŞ = KAPAK (kullanıcı isteği, 22 Aralık 2026, son hâli): giriş, hava durumu sunulduğu ilk bakışta belli olacak ve
-kapak olarak kullanılabilecek biçimde tasarlandı; İLK KAREDE eksiksiz görünür (Instagram kapağı ilk kare): logo, baskın
-koşulun büyük hareketli simgesi (yanında ay), büyük kırmızı "HAVA DURUMU" başlığı, "BU GECE VE YARIN", iki tarih kartı,
-İkizce / Malatya merkez. Sonra yalnızca hafif hareket. Kapak görseli ayrıca `kapak.png` olarak verilebilir.
-(Önceki not, baskın koşul analizi için hâlâ geçerli:) GİRİŞ ŞABLONU (kullanıcı isteği, 22 Aralık 2026): video, hareketli bir giriş şablonuyla açılır. Betik bu gece 21.00 → yarın
-21.00 arasını saat saat inceleyip baskın koşulu belirler (açık / parçalı / bulutlu / sisli / yağmurlu / karlı; yağış ya da kar
-en az 3 saat sürüyorsa o baskın sayılır). Giriş animasyonu bu koşula göre çizilir (gece → gündüz gökyüzü, ay batar güneş doğar,
-koşula göre bulut, yağmur, kar, sis). Girişte YALNIZCA anlatılan gecenin ve günün tarihi ("BU GECE 22 Aralık Salı",
-"YARIN 23 Aralık Çarşamba") ve bölge adları (İkizce, Malatya merkez) yazar. Sonraki sahnelerdeki kartlarda da o koşula göre
-hareketli simgeler (dönen güneş, parlayan ay + kırpışan yıldızlar, süzülen bulut, düşen yağmur/kar, sis) bulunur.
+## ONAYLANMIŞ BİÇİM — DEĞİŞTİRME (kullanıcı onayı, 22 Aralık 2026: "Şimdi oldu, bundan sonra böyle yapacağız")
+Referans video: `videolar/2026-12-22-aksam-hava-durumu-kapak.mp4`, referans kapak: `videolar/2026-12-22-aksam-hava-durumu-kapak.png`.
+Her akşam bu videonun aynısı, yalnızca o günün verisiyle üretilir. `aksam_hava.py` bunları varsayılan olarak yapar:
 
-SÜRE: video kapanış kartı dahil ~50 sn'dir (kullanıcı isteği, 22 Aralık 2026: "bundan sonra bu şekilde hazırlayacağız").
-Betik bunu varsayılan olarak yapar (kısa seslendirme, dar sahne araları). Video 50 sn'yi geçerse yayınlamadan önce
-seslendirmeyi kısalt. Eski uzun sürüm yalnızca `--uzun` ile.
+- SÜRE: kapanış kartı dahil ~50 sn (kısa, yoğun seslendirme; dar sahne araları). 50 sn'yi geçerse yayınlamadan seslendirmeyi kısalt.
+  Eski uzun sürüm yalnızca `--uzun` ile (kullanılmaz).
+- GİRİŞ = KAPAK: ilk karede eksiksiz görünür (Instagram kapağı ilk kare): logo; baskın koşulun büyük hareketli simgesi
+  (yanında ay); büyük kırmızı "HAVA DURUMU" başlığı; "BU GECE VE YARIN"; "BU GECE <gün ay gün-adı>" ve "YARIN <...>" kartları;
+  📍 İkizce, 📍 Malatya merkez. Sonra yalnızca hafif hareket (yıldız, bulut, dönen güneş ışınları, başlıkta ışıltı, iğneler).
+  Betik kapağı ayrıca `kapak.png` olarak yazar.
+- BASKIN KOŞUL: bu gece 21.00 → yarın 21.00 saat saat incelenir (açık / parçalı / bulutlu / sisli / yağmurlu / karlı;
+  yağış ya da kar ≥3 saatse o baskın). Kapaktaki büyük simge ve gökyüzü buna göre çizilir.
+- SAHNELER (değişmez): BU GECE (iki şehir kartı) → UYARI / GÜNÜN NOTU → YARIN GÜN BOYU (sıcaklık eğrisi + kutucuklar);
+  kartlarda koşula göre hareketli simgeler (ay + yıldız, dönen güneş, süzülen bulut, yağmur/kar, sis).
+- SONDA reklam kartı (kapanis_hava.mp4).
+- Yayında kapak.png de videoyla aynı adla (`.png`) commit edilir ve Telegram mesajında
+  "🖼 Kapak görseli: <a href=...>kapak.png</a>" satırı (ONAY BEKLİYOR başlığının altında) verilir.
 
 1. Kurulum: `pip install --break-system-packages cairocffi edge-tts soundfile numpy pillow` (ffmpeg + DejaVu gerekli).
 2. Meteoroloji kontrolü (WebSearch, bugünün ve yarının tarihiyle):
@@ -43,7 +46,8 @@ seslendirmeyi kısalt. Eski uzun sürüm yalnızca `--uzun` ile.
    → `kare0a..kare3b.png`, `veri.json`, `aciklama.txt`. Karelere Read ile bak: yazı taşması, çakışma, yanlış rakam olmamalı.
    Seslendirme metni çıktıda yazar; MGM rakamlarıyla çelişki varsa düzelt.
 4. Video: aynı komutu `--sadece-kare` olmadan çalıştır (~3–4 dk) → `/tmp/aksam/video.mp4` (sonunda reklam kartı var).
-5. Yayın: `videolar/YYYY-MM-DD-aksam-hava-durumu.mp4` (bugünün İstanbul tarihi) olarak commit + `git -c push.negotiate=true push origin main`
+5. Yayın: `videolar/YYYY-MM-DD-aksam-hava-durumu.mp4` (bugünün İstanbul tarihi) ve `/tmp/aksam/kapak.png` →
+   `videolar/YYYY-MM-DD-aksam-hava-durumu.png` olarak commit + `git -c push.negotiate=true push origin main`
    (reddedilirse `git fetch --depth=50 origin main && git rebase origin/main` sonra tekrar push).
    GitHub Pages linkinde `content-type: video/mp4` ve dosya boyutu yereldekiyle aynı olana kadar 20 sn arayla bekle (en fazla 15 kez).
 6. Taslak + onay: GUNLUK.md'nin 5. ve 6. adımları (Zapier Storage `ikizce_draft`, Telegram chat_id `7446510743`, HTML mesaj,

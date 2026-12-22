@@ -657,6 +657,7 @@ def main():
         G.mix(durs, WORK, WORK / "mix.wav")
     R = G.Renderer(dict(date_short=Pl["date_short"], ticker=Pl["ticker"]))
     surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H); c = cairo.Context(surf)
+    V.draw(c, R, 0, 0.0, durs[0], 0.0); surf.write_to_png(str(OUT / "kapak.png"))  # kapak = ilk kare
     acc = 0; files = []
     for i, d in enumerate(durs):
         for j, frac in enumerate((0.5, 0.85)):
