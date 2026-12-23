@@ -8,6 +8,7 @@ ns = {}; exec(src[src.index('def anchor'):src.index('DESK=')], ns); _anchor = ns
 def anchor(m, b):  # lacivert kravat (kullanıcı isteği)
     return (_anchor(m, b).replace('stop-color="#E8252C"', 'stop-color="#1E3F8C"').replace('stop-color="#A80F15"', 'stop-color="#0B1E4A"')
             .replace('fill="#C9161C"', 'fill="#173576"'))
+SUNUCU = 'data:image/png;base64,' + base64.b64encode(open(os.path.join(R, 'sunucu.png'), 'rb').read()).decode()  # kullanıcının kendi yüzüyle üretilmiş İkizce Gündem sunucusu
 LOGO = 'data:image/jpeg;base64,' + base64.b64encode(open(os.path.join(REPO, 'tools/kanal_logo.jpg'), 'rb').read()).decode()
 GUN = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar']
 AY = ['', 'Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık']
@@ -116,11 +117,11 @@ background:radial-gradient(ellipse 900px 700px at 30% 42%,#1F5D93 0%,#0E3460 45%
  <div style="font-size:28px;opacity:.85">Bu gece</div><div class="a" style="font-size:64px">{sayi(min(x[1] for x in mg))}°</div>
  <div style="font-size:28px;opacity:.85;margin-left:26px">Yarın</div><div class="a" style="font-size:64px;color:#FFB13D">{sayi(max(a[1] for a in m_y))}°</div></div></div>
 <!-- sunucu -->
-<div style="position:absolute;left:-72px;top:556px">{anchor(1,0).replace('width=600 height=440', 'width=640 height=470')}</div>
+<img src="{SUNUCU}" style="position:absolute;left:-10px;bottom:{1920-1030}px;width:560px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))">
 <div style="position:absolute;left:0px;top:1026px;width:540px;height:90px;background:linear-gradient(90deg,#0B2A55,#123B73);border-top:5px solid #E8202A"></div>
 <div style="position:absolute;left:40px;top:300px;width:480px;background:linear-gradient(#FFFFFF,#DDE3EC);color:#0B1E3F;font-size:34px;font-weight:800;line-height:1.18;padding:16px 22px;box-shadow:0 8px 20px rgba(0,0,0,.45)">{balon}
  <div style="position:absolute;left:220px;bottom:-22px;border:12px solid transparent;border-top:12px solid #DDE3EC"></div></div>
-<div class="a" style="position:absolute;left:40px;top:1044px;font-size:40px">AHMET <span style="color:#FFB13D">·</span> <span style="font-family:Inter;font-weight:700;font-size:28px">Hava durumu sunucusu</span></div>
+<div class="a" style="position:absolute;left:40px;top:1044px;font-size:40px">İKİZCE GÜNDEM <span style="color:#FFB13D">·</span> <span style="font-family:Inter;font-weight:700;font-size:28px">Hava durumu</span></div>
 <!-- günler -->
 <div class="a" style="position:absolute;left:40px;top:1150px;background:linear-gradient(#FFA032,#E9640C);font-size:40px;padding:6px 22px 2px">ÖNÜMÜZDEKİ GÜNLER · İKİZCE</div>
 <div style="position:absolute;left:40px;top:1222px;display:flex;gap:10px">{tiles}</div>
@@ -128,7 +129,7 @@ background:radial-gradient(ellipse 900px 700px at 30% 42%,#1F5D93 0%,#0E3460 45%
 <div style="position:absolute;left:0;top:1560px;width:1080px;height:78px;background:linear-gradient(#FFFFFF,#D8DEE8);color:#0B1E3F;display:flex;align-items:center;overflow:hidden">
  <div class="a" style="background:#E8202A;color:#fff;height:100%;display:flex;align-items:center;padding:6px 22px 0;font-size:38px;flex:none;z-index:2">İKİZCE</div>
  <div class="a" style="white-space:nowrap;font-size:40px;padding:6px 0 0 24px">{bant}</div></div>
-<div style="position:absolute;left:40px;top:1652px;font-size:22px;opacity:.6">Veri: MET Norway (ECMWF tabanlı) · Uyarılar: Meteoroloji Genel Müdürlüğü</div>
+<div style="position:absolute;left:40px;top:1652px;font-size:22px;opacity:.6">Veri: MET Norway (ECMWF tabanlı) · Uyarılar: Meteoroloji Genel Müdürlüğü · Sunucu yapay zekâ ile hazırlanmıştır</div>
 </body></html>'''
 
 if __name__ == '__main__':
