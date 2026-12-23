@@ -1,5 +1,8 @@
 """Nöbetçi eczane — ŞABLON görünümü (kullanıcı isteği, 23 Aralık 2026).
 
+--sesli: jenerik müziği + Ahmet sunucu sesi (kullanıcı isteği, 23 Aralık 2026 akşamı). Sunucu kartları sırayla
+okur, okunan kart vurgulanır; kapanışta "Sayfamızı takip edip beğenmeyi unutmayın" seslendirilir. Şifa/reklam kartı yine YOK.
+
 Beyaz zeminde kırmızı numaralı eczane kartları (2 sütun), üstte büyük E + "NÖBETÇİ ECZANELER" başlığı ve
 "BU GECE NÖBETTE" rozeti, altta kırmızı uyarı bandı. Seslendirme, jenerik/fon müziği, şifa sahnesi ve reklam
 kartı YOK. Sonda animasyonlu "Sayfamızı takip edip beğenmeyi unutmayın!" kartı.
@@ -16,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 if len(sys.argv) < 3: sys.exit(__doc__)
 CFG = json.load(open(sys.argv[1])); OUT = os.path.abspath(sys.argv[2])
 KARE = [float(x) for x in sys.argv[sys.argv.index('--kare')+1:]] if '--kare' in sys.argv else []
+SESLI = '--sesli' in sys.argv
 D = os.path.join(os.path.dirname(OUT), 'eczane_tmp'); os.makedirs(D, exist_ok=True)
 W, H, FPS = 1080, 1920, 30
 
@@ -188,14 +192,89 @@ def handle():
     return np_(im)
 HANDLE = handle()
 
-# ---------------- zaman çizelgesi ----------------
-T_CARD0 = 1.5; T_STEP = 0.35
-T_ALL = T_CARD0 + NE*T_STEP + 0.4
-HL = 2.4                         # her kart için vurgulama süresi (okuma)
-T_HL0 = T_ALL + 0.3
-LIST_END = T_HL0 + NE*HL + 1.0
-OUT_LEN = 5.5
+# ---------------- ses + zaman çizelgesi ----------------
+SR = 44100; T_STEP = 0.35; GAPV = 0.35
+def dur_(p): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', p]))
+if SESLI:
+    import asyncio, ssl, wave, aiohttp, edge_tts
+    SIRA = ['Birinci', 'İkinci', 'Üçüncü', 'Dördüncü', 'Beşinci', 'Altıncı', 'Yedinci', 'Sekizinci']
+    SEG = ["Duyuru. Bu gece Malatya'da açık olan nöbetçi eczaneler şunlardır."]
+    for i, e in enumerate(CFG['eczaneler'][:8]): SEG.append(f"{SIRA[i]}: {e['ad']}. {e['okunus']}.")
+    SEG.append(CFG.get('son_say', 'Gitmeden önce arayıp teyit edin.'))
+    SEG.append('Sayfamızı takip edip beğenmeyi unutmayın!')
+    async def gen(text, path):
+        ctx = ssl.create_default_context(cafile='/root/.ccr/ca-bundle.crt')
+        for _ in range(4):
+            try:
+                await edge_tts.Communicate(text, 'tr-TR-AhmetNeural', rate='+10%', connector=aiohttp.TCPConnector(ssl=ctx),
+                                           proxy=os.environ.get('HTTPS_PROXY')).save(path)
+                if os.path.getsize(path) > 1000: return
+            except Exception as ex: print('tekrar', ex)
+        raise RuntimeError('ses üretilemedi: '+text)
+    async def tts():
+        out = []
+        for i, txt in enumerate(SEG):
+            p = f'{D}/v{i}.mp3'; await gen(txt, p); q = p.replace('.mp3', '.wav')
+            subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', p, '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse',
+                            '-ar', str(SR), '-ac', '2', q], check=True)
+            out.append((q, dur_(q)))
+        return out
+    VO = asyncio.run(tts())
+    T_CARD0 = 2.6; t = 2.4; STARTS = []
+    for q, d in VO[:-1]: STARTS.append((t, d)); t += d + GAPV
+    HLW = [(STARTS[i+1][0]-0.15, STARTS[i+1][0]+STARTS[i+1][1]+GAPV-0.15) for i in range(NE)]
+    BANDW = (STARTS[-1][0]-0.15, STARTS[-1][0]+STARTS[-1][1]+0.4)
+    T_ALL = T_CARD0 + NE*T_STEP + 0.4
+    LIST_END = t + 0.4
+    OV_AT = 0.9; OUT_LEN = max(5.5, OV_AT + VO[-1][1] + 1.4)
+else:
+    T_CARD0 = 1.5; HL = 2.4
+    T_ALL = T_CARD0 + NE*T_STEP + 0.4; T_HL0 = T_ALL + 0.3
+    HLW = [(T_HL0+i*HL, T_HL0+(i+1)*HL) for i in range(NE)]; BANDW = (-1, -1)
+    LIST_END = T_HL0 + NE*HL + 1.0; OUT_LEN = 5.5
 DUR = LIST_END + OUT_LEN
+
+def build_audio():
+    n = int((DUR+0.5)*SR); tt = np.arange(n)/SR; mus = np.zeros(n)
+    def tone(t0, f, L, amp, dec=3.0, harm=(1, 0.35, 0.12)):
+        i0 = int(t0*SR); m = min(int(L*SR), n-i0)
+        if m <= 0: return
+        tb = np.arange(m)/SR; env = np.minimum(1, tb/0.008)*np.exp(-tb*dec)
+        mus[i0:i0+m] += sum(h*np.sin(2*np.pi*f*(k+1)*tb) for k, h in enumerate(harm))*env*amp
+    # JENERİK: yükselen arpej + parlak akor + vuruşlar (0-2.6 sn)
+    for j, f in enumerate([523.25, 659.25, 783.99, 1046.5, 1318.5]): tone(0.15+j*0.11, f, 1.2, 0.16, 4)
+    for f in (261.63, 329.63, 392.0, 523.25, 659.25): tone(0.75, f, 2.4, 0.11, 1.4)
+    for k0 in (0.15, 0.75, 1.35, 1.6):
+        i0 = int(k0*SR); m = int(0.25*SR); tb = np.arange(m)/SR
+        mus[i0:i0+m] += np.sin(2*np.pi*(55+90*np.exp(-tb*30))*tb)*np.exp(-tb*14)*0.45
+    sw = (tt > 0.6) & (tt < 2.6); mus[sw] += np.random.default_rng(1).normal(0, 1, sw.sum())*0.015*np.sin(np.pi*(tt[sw]-0.6)/2)
+    # sakin fon (2.2 sn'den sona)
+    chords = [(220.0, 261.63, 329.63), (174.61, 220.0, 261.63), (196.0, 246.94, 293.66), (164.81, 207.65, 246.94)]
+    L = 4.0; base = 2.2; bed = np.zeros(n)
+    for ci in range(int((DUR-base)/L)+2):
+        i0 = int((base+ci*L)*SR); i1 = min(n, i0+int((L+1.5)*SR))
+        if i0 >= n: break
+        tl = np.arange(i1-i0)/SR; env = np.minimum(1, tl/1.2)*np.exp(-np.maximum(0, tl-L)*3)
+        for f in chords[ci % 4]: bed[i0:i1] += (np.sin(2*np.pi*f*tl)+0.3*np.sin(2*np.pi*f*2*tl+0.5))*env*0.07
+        for j, f in enumerate(chords[ci % 4]+(chords[ci % 4][0]*2,)):
+            k0 = i0+int(j*0.5*SR); Lb = int(1.6*SR)
+            if k0+Lb > n: continue
+            tb = np.arange(Lb)/SR; bed[k0:k0+Lb] += np.sin(2*np.pi*f*2*tb)*np.exp(-tb*3.5)*0.05
+    mus += bed*np.clip((tt-base)/1.0, 0, 1)
+    # kapanış: dokunuş "pop" + kalp "ding"
+    tone(LIST_END+1.6, 880, 0.3, 0.2, 18); tone(LIST_END+2.6, 1174.7, 1.0, 0.16, 5); tone(LIST_END+2.6, 1760, 0.8, 0.08, 6)
+    mus *= np.clip((DUR-tt)/1.2, 0, 1)
+    def rd(p):
+        w = wave.open(p); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32)/32768; return a.reshape(-1, w.getnchannels())[:, 0]
+    voice = np.zeros(n)
+    for (q, d), st in zip(VO, [s_[0] for s_ in STARTS]+[LIST_END+OV_AT]):
+        v = rd(q); i = int(st*SR); m = max(0, min(len(v), n-i)); voice[i:i+m] += v[:m]
+    k = int(0.25*SR); env = np.convolve(np.abs(voice), np.ones(k)/k, 'same')
+    duck = np.convolve(np.where(env > 0.008, 0.45, 1.0), np.ones(k)/k, 'same')
+    mix = np.tanh((mus*duck + voice*1.15)*1.05)
+    st = np.stack([mix, np.roll(mix, int(0.012*SR))], 1)
+    with wave.open(f'{D}/sablon_mix.wav', 'w') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((np.clip(st, -1, 1)*32767).astype(np.int16).tobytes())
 
 def list_frame(t):
     fr = BG.copy()
@@ -212,13 +291,13 @@ def list_frame(t):
     blit(fr, BADGE, 930, 150, min(1, max(0, (t-0.9)/0.2)), max(0.01, pb*wob*0.78))
     blit(fr, SUB, W/2, 458, ease((t-1.1)/0.4))
     # kartlar
-    hl_i = int((t-T_HL0)//HL) if T_HL0 <= t < T_HL0+NE*HL else -1
+    hl_i = next((i for i, (a, b) in enumerate(HLW) if a <= t < b), -1)
     for i in range(NE):
         tc = T_CARD0 + i*T_STEP; p = ease((t-tc)/0.45)
         if p <= 0: continue
         cx, cy = card_center(i)
         if i == hl_i:
-            k = (t-T_HL0) - hl_i*HL; s = 1+0.035*ease(k/0.3)*(1-ease((k-HL+0.3)/0.3))
+            k = t-HLW[i][0]; L_ = HLW[i][1]-HLW[i][0]; s = 1+0.035*ease(k/0.3)*(1-ease((k-L_+0.3)/0.3))
             blit(fr, CARDS_HL[i], cx, cy, 1, s)
             # telefon simgesinin çevresinde dalga
             px, py = cx-CW/2+50, cy+CH/2-38*SC
@@ -229,7 +308,8 @@ def list_frame(t):
         else:
             blit(fr, CARDS[i], cx, cy+int(80*(1-p)), p, 0.9+0.1*p)
     pb2 = ease((t-T_ALL+0.3)/0.5)
-    blit(fr, BAND, W/2, 1590+int(200*(1-pb2)), pb2)
+    bs = 1+0.03*math.sin((t-BANDW[0])*7) if BANDW[0] <= t < BANDW[1] else 1
+    blit(fr, BAND, W/2, 1590+int(200*(1-pb2)), pb2, bs)
     blit(fr, NOTE, W/2, 1698, ease((t-T_ALL)/0.5))
     blit(fr, HANDLE, W/2, 1746, ease((t-T_ALL-0.2)/0.5))
     return fr
@@ -301,8 +381,10 @@ if KARE:
         cv2.imwrite(f'{D}/still_{s:.1f}.jpg', cv2.cvtColor(frame(s), cv2.COLOR_RGB2BGR))
     print('kareler:', D, 'DUR', round(DUR, 1), 'LIST_END', round(LIST_END, 1)); sys.exit()
 
+if SESLI: build_audio(); AIN = ['-i', f'{D}/sablon_mix.wav']
+else: AIN = ['-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo']
 ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
-                       '-f', 'lavfi', '-i', 'anullsrc=r=48000:cl=stereo', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19',
+                       *AIN, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19',
                        '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '96k', '-shortest', '-movflags', '+faststart', OUT], stdin=subprocess.PIPE)
 for fi in range(int(DUR*FPS)):
     ff.stdin.write(np.ascontiguousarray(frame(fi/FPS)).tobytes())
