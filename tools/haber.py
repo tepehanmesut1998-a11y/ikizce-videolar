@@ -593,7 +593,7 @@ def main():
     B = json.load(open(a.json, encoding='utf-8'))
     out = a.cikti; os.makedirs(os.path.join(out, 'ses'), exist_ok=True); os.makedirs(os.path.join(out, 'parca'), exist_ok=True)
     sc = B['sahneler']
-    assert sc[0]['tur'] == 'giris' and sc[-1]['tur'] == 'kapanis', 'ilk sahne giris, son sahne kapanis olmalı'
+    assert sc[-1]['tur'] == 'kapanis', 'son sahne kapanis olmalı'
     items = [(s['say'], os.path.join(out, 'ses', f'{i:02d}.mp3')) for i, s in enumerate(sc)]
     tts([it for it in items if not os.path.exists(it[1])], out)
     global ETIKET; ETIKET = B.get('etiket', 'SON DAKİKA')

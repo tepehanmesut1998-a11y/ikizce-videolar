@@ -11,7 +11,7 @@ Her haber, `videolar/2026-12-21-van-malatya-depremler-sunuculu.mp4` örneği gib
    başlık → olayların zaman çizelgesi (tarih, saat, büyüklük/rakam) → bağlam/analiz →
    uzman kartları (en fazla 3) → öneriler (en fazla 4 madde + sarı uyarı satırı).
 3. **Anlatım:** `anlatim_ahmet.py` (tr-TR-AhmetNeural, +%10 hız, sessizlik kırpılır).
-   Açılış: "İkizce Haber Bülteni sunar." — kapanış: "İkizce Haber Bülteni'ni izlediniz."
+   Açılış ve kapanış cümlesi YOK ("İkizce Haber Bülteni sunar / izlediniz" denmez; kullanıcı isteği, 23 Aralık 2026). Doğrudan haberle başla.
    Rakamlar `say` metninde okunuşuyla yazılır, altyazıda rakamla.
    Not: bu ortamda edge-tts için `ssl.create_default_context(cafile='/root/.ccr/ca-bundle.crt')`
    ile `aiohttp.TCPConnector(ssl=ctx)` ve `proxy=HTTPS_PROXY` verilmeli (dosyada hazır).

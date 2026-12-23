@@ -16,13 +16,13 @@ kullanıcının Telegram onayına göndermek. Instagram'a doğrudan hiçbir şey
 - Kayda değer, doğrulanmış bir gelişme yoksa video üretme; 7. adımdaki "bugün bülten yok" mesajını gönder.
 
 ## 2. Metin (dikkat çekici ama doğru)
-- Giriş sahnesinin sözü her zaman: `İkizce Haber Bülteni sunar.`
+- (Kullanıcı isteği, 23 Aralık 2026) "İkizce Haber Bülteni sunar / hoş geldiniz" girişi ve "İkizce Haber Bülteni'ni izlediniz" kapanışı YOK; `giris` sahnesi kullanılmaz, video doğrudan haberle başlar.
 - Manşet sahnesi `Son dakika.` ile başlar, en çarpıcı doğrulanmış bilgiyi ilk cümlede verir (ne, nerede, ne zaman).
 - Kısa, akıcı cümleler; abartı, korku dili ve tahmin yok. Toplam konuşma 60–90 sn (6–8 sahne).
 - `say` alanı seslendirme içindir: rakamları okunuşuyla yaz ("beş nokta yedi", "sıfır sıfır otuz altıda", "yüz on iki").
   `sub` alanı altyazıdır: rakamlı, düzgün imlalı yaz. İkisi aynı cümleler olmalı.
-- Kapanış sahnesinin sözü her zaman şu iki cümleyle biter:
-  `Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın. İkizce Haber Bülteni'ni izlediniz.`
+- Kapanış sahnesinin sözü her zaman şu cümleyle biter:
+  `Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın.`
 - Ses: Microsoft Ahmet (tr-TR-AhmetNeural), normal hız ve ton (araç kendisi ayarlar).
 
 ## 3. bulten.json
@@ -30,7 +30,7 @@ kullanıcının Telegram onayına göndermek. Instagram'a doğrudan hiçbir şey
 - `tarih`: "20 ARALIK 2026 • PAZAR" (büyük harf, Türkçe İ/Ş/Ğ)
 - `manset`: alt banttaki başlık, en fazla ~32 karakter, büyük harf
 - `ticker`: kayan yazı için 3–5 kısa cümle
-- `sahneler`: ilk `giris`, son `kapanis`. Aradaki türler (haberine uyanları seç, hepsi gerekmez):
+- `sahneler`: ilk `manset`, son `kapanis`. Aradaki türler (haberine uyanları seç, hepsi gerekmez):
   - `manset`: ust ("SON DAKİKA"), satir1, buyuk (çarpıcı kısa değer: "5,7", "%25", "YARIN"), satir2, bilgi ("YER • SAAT")
   - `kartlar`: baslik, kartlar [{etiket, deger, birim}] en fazla 3
   - `etiketler`: baslik, etiketler [en fazla 7 kısa ad; ilki vurgulu], isteğe bağlı sayac {deger, etiket, kaynak}

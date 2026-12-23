@@ -9,11 +9,6 @@
  ],
  "sahneler": [
   {
-   "tur": "giris",
-   "say": "İkizce Haber Bülteni sunar.",
-   "sub": "İkizce Haber Bülteni sunar!"
-  },
-  {
    "tur": "manset",
    "ust": "SON DAKİKA",
    "satir1": "VAN'DA",
@@ -117,8 +112,8 @@
   {
    "tur": "kapanis",
    "baslik": "GEÇMİŞ OLSUN VAN",
-   "say": "Van'daki kardeşlerimize geçmiş olsun diyoruz. Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın. İkizce Haber Bülteni'ni izlediniz.",
-   "sub": "Van'daki kardeşlerimize geçmiş olsun diyoruz. Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın. İkizce Haber Bülteni'ni izlediniz."
+   "say": "Van'daki kardeşlerimize geçmiş olsun diyoruz. Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın.",
+   "sub": "Van'daki kardeşlerimize geçmiş olsun diyoruz. Sıcak gelişmelerden haberdar olmak için sayfamızı takip etmeyi unutmayın."
   }
  ]
 }
