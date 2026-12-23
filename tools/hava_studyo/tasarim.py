@@ -59,13 +59,13 @@ def sayfa(ik, ma, bugun, balon, bant):
     gece = [x for x in saat if bugun.replace(hour=21) <= x[0] <= bugun.replace(hour=21) + dt.timedelta(hours=12) and x[0].hour % 2 == 1][:6]
     simdi = gece[0]
     lo = min(x[1] for x in gece); hi = max(x[1] for x in gece)
-    bars = ''.join(f'<div class="bar"><i style="height:{24+76*(x[1]-lo)/max(hi-lo,1):.0f}%"></i><b>{sayi(x[1])}°</b></div>' for x in gece)
+    bars = ''.join(f'<div class="bar"><i class="bi" style="height:{24+76*(x[1]-lo)/max(hi-lo,1):.0f}%"></i><b>{sayi(x[1])}°</b></div>' for x in gece)
     gunler = sorted(gun)[1:6]
     tiles = ''
     for i, g in enumerate(gunler):
         v = gun[g]; s = [a[2] for a in v if a[0] in (12, 13, 14, 15)] or [v[len(v)//2][2]]
         hafta = g.weekday() >= 5
-        tiles += f'''<div class="tile"><div class="th{' we' if hafta else ''}">{GUN[g.weekday()]}</div><div class="tb">{ikon(tur(s[0]), 140)}
+        tiles += f'''<div class="tile" id="t{i}"><div class="th{' we' if hafta else ''}">{GUN[g.weekday()]}</div><div class="tb">{ikon(tur(s[0]), 140)}
 <div class="tt"><span class="a">{sayi(max(a[1] for a in v))}</span><span class="lo">/{sayi(min(a[1] for a in v))}</span><sup>°C</sup></div></div></div>'''
     mg = [x for x in m_saat if bugun.replace(hour=21) <= x[0] <= bugun.replace(hour=21) + dt.timedelta(hours=12)]
     m_y = m_gun[sorted(m_gun)[1]]
@@ -94,41 +94,41 @@ background:radial-gradient(ellipse 900px 700px at 30% 42%,#1F5D93 0%,#0E3460 45%
 <div style="position:absolute;left:40px;top:258px;width:240px;height:6px;background:#3FC6FF;opacity:.8"></div>
 <!-- üst başlık -->
 <div style="position:absolute;left:40px;top:120px;display:flex;align-items:stretch;height:84px">
- <div class="a" style="background:linear-gradient(#FFA032,#E9640C);font-size:54px;padding:6px 26px 0">HAVA DURUMU</div>
+ <div class="a" id="hdr" style="background:linear-gradient(#FFA032,#E9640C);font-size:54px;padding:6px 26px 0">HAVA DURUMU</div>
  <div style="background:#fff;color:#0B1E3F;font-weight:800;font-size:30px;padding:0 22px;display:flex;align-items:center">{tarih}</div></div>
-<img src="{LOGO}" style="position:absolute;right:34px;top:70px;width:210px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.5)">
+<img id="logo" src="{LOGO}" style="position:absolute;right:34px;top:70px;width:210px;border-radius:18px;box-shadow:0 6px 20px rgba(0,0,0,.5)">
 <!-- şehir kartı -->
-<div class="card" style="left:560px;top:330px;width:480px;height:270px;padding:24px 26px">
+<div class="card" id="city" style="left:560px;top:330px;width:480px;height:270px;padding:24px 26px">
  <div class="a" style="font-size:64px;line-height:1">İKİZCE</div>
  <div style="font-size:32px;font-weight:600;margin-top:8px;opacity:.9">Bu gece · 21.00</div>
  <div style="position:absolute;left:14px;top:118px">{ikon(tur(simdi[2]), 180, gece=True)}</div></div>
-<div style="position:absolute;left:830px;top:290px;width:210px;height:270px;background:linear-gradient(160deg,#FFB13D,#F07A12);box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center">
+<div id="now" style="position:absolute;left:830px;top:290px;width:210px;height:270px;background:linear-gradient(160deg,#FFB13D,#F07A12);box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center">
  <div style="position:absolute;right:20px;top:14px;font-size:44px;font-weight:800">°C</div>
  <div class="a" style="font-size:150px;line-height:1;margin-top:40px">{sayi(simdi[1])}</div>
  <div style="font-size:32px;font-weight:700;margin-top:4px">Şu an</div></div>
 <!-- saatlik sıcaklık -->
-<div class="card" style="left:560px;top:620px;width:480px;height:290px;padding:18px 20px">
+<div class="card" id="bars" style="left:560px;top:620px;width:480px;height:290px;padding:18px 20px">
  <div style="font-size:34px;font-weight:800">Sıcaklık <span style="font-weight:500;opacity:.8;font-size:28px">· bu gece</span></div>
  <div style="display:flex;align-items:flex-end;height:170px;margin-top:14px">{bars}</div>
  <div style="display:flex;justify-content:space-between;font-size:28px;font-weight:800;margin-top:8px"><span>{gece[0][0]:%H.%M}</span><span>{gece[-1][0]:%H.%M}</span></div></div>
 <!-- Malatya merkez -->
-<div class="card" style="left:560px;top:930px;width:480px;height:180px;padding:16px 22px">
+<div class="card" id="mal" style="left:560px;top:930px;width:480px;height:180px;padding:16px 22px">
  <div style="font-size:32px;font-weight:800">📍 Malatya merkez</div><div style="display:flex;align-items:baseline;gap:14px;margin-top:14px">
  <div style="font-size:28px;opacity:.85">Bu gece</div><div class="a" style="font-size:64px">{sayi(min(x[1] for x in mg))}°</div>
  <div style="font-size:28px;opacity:.85;margin-left:26px">Yarın</div><div class="a" style="font-size:64px;color:#FFB13D">{sayi(max(a[1] for a in m_y))}°</div></div></div>
 <!-- sunucu -->
-<img src="{SUNUCU}" style="position:absolute;left:-10px;bottom:{1920-1030}px;width:560px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))">
+<img id="sunucu" src="{SUNUCU}" style="position:absolute;left:-10px;bottom:{1920-1030}px;width:560px;filter:drop-shadow(0 10px 30px rgba(0,0,0,.5))">
 <div style="position:absolute;left:0px;top:1026px;width:540px;height:90px;background:linear-gradient(90deg,#0B2A55,#123B73);border-top:5px solid #E8202A"></div>
-<div style="position:absolute;left:40px;top:300px;width:480px;background:linear-gradient(#FFFFFF,#DDE3EC);color:#0B1E3F;font-size:34px;font-weight:800;line-height:1.18;padding:16px 22px;box-shadow:0 8px 20px rgba(0,0,0,.45)">{balon}
+<div id="balon" style="position:absolute;left:40px;top:300px;width:480px;background:linear-gradient(#FFFFFF,#DDE3EC);color:#0B1E3F;font-size:34px;font-weight:800;line-height:1.18;padding:16px 22px;box-shadow:0 8px 20px rgba(0,0,0,.45)"><span id="bt">{balon}</span>
  <div style="position:absolute;left:220px;bottom:-22px;border:12px solid transparent;border-top:12px solid #DDE3EC"></div></div>
 <div class="a" style="position:absolute;left:40px;top:1044px;font-size:40px">İKİZCE GÜNDEM <span style="color:#FFB13D">·</span> <span style="font-family:Inter;font-weight:700;font-size:28px">Hava durumu</span></div>
 <!-- günler -->
 <div class="a" style="position:absolute;left:40px;top:1150px;background:linear-gradient(#FFA032,#E9640C);font-size:40px;padding:6px 22px 2px">ÖNÜMÜZDEKİ GÜNLER · İKİZCE</div>
 <div style="position:absolute;left:40px;top:1222px;display:flex;gap:10px">{tiles}</div>
 <!-- kayan bant -->
-<div style="position:absolute;left:0;top:1560px;width:1080px;height:78px;background:linear-gradient(#FFFFFF,#D8DEE8);color:#0B1E3F;display:flex;align-items:center;overflow:hidden">
+<div id="band" style="position:absolute;left:0;top:1560px;width:1080px;height:78px;background:linear-gradient(#FFFFFF,#D8DEE8);color:#0B1E3F;display:flex;align-items:center;overflow:hidden">
  <div class="a" style="background:#E8202A;color:#fff;height:100%;display:flex;align-items:center;padding:6px 22px 0;font-size:38px;flex:none;z-index:2">İKİZCE</div>
- <div class="a" style="white-space:nowrap;font-size:40px;padding:6px 0 0 24px">{bant}</div></div>
+ <div class="a" id="tick" style="white-space:nowrap;font-size:40px;padding:6px 0 0 24px">{bant}</div></div>
 <div style="position:absolute;left:40px;top:1652px;font-size:22px;opacity:.6">Veri: MET Norway (ECMWF tabanlı) · Uyarılar: Meteoroloji Genel Müdürlüğü · Sunucu yapay zekâ ile hazırlanmıştır</div>
 </body></html>'''
 
