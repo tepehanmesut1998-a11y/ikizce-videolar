@@ -389,3 +389,17 @@ ff = subprocess.Popen(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'rawvideo', '
 for fi in range(int(DUR*FPS)):
     ff.stdin.write(np.ascontiguousarray(frame(fi/FPS)).tobytes())
 ff.stdin.close(); ff.wait(); print('video:', OUT, 'DUR', round(DUR, 1))
+
+# --sifa: liste ile takip-beğen kapanışı arasına "acil şifalar" sahnesi (sifa.py) girer (kullanıcı isteği, 23 Aralık 2026)
+if '--sifa' in sys.argv:
+    tmp = OUT+'.govde.mp4'; os.replace(OUT, tmp); sf = f'{D}/sifa.mp4'
+    subprocess.run(['python3', os.path.join(HERE, 'sifa.py'), sf], check=True)
+    nv = 'scale=1080:1920,setsar=1,fps=30,format=yuv420p'; na = 'aresample=48000,aformat=sample_fmts=fltp:channel_layouts=stereo'
+    fc = (f'[0:v]trim=0:{LIST_END:.3f},setpts=PTS-STARTPTS,{nv}[v0];[0:a]atrim=0:{LIST_END:.3f},asetpts=PTS-STARTPTS,{na},afade=t=out:st={LIST_END-0.4:.3f}:d=0.4[a0];'
+          f'[1:v]{nv}[v1];[1:a]{na}[a1];'
+          f'[0:v]trim=start={LIST_END:.3f},setpts=PTS-STARTPTS,{nv}[v2];[0:a]atrim=start={LIST_END:.3f},asetpts=PTS-STARTPTS,{na},afade=t=in:d=0.3[a2];'
+          '[v0][a0][v1][a1][v2][a2]concat=n=3:v=1:a=1[v][a]')
+    subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', tmp, '-i', sf, '-filter_complex', fc, '-map', '[v]', '-map', '[a]',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k',
+                    '-movflags', '+faststart', OUT], check=True)
+    os.remove(tmp); print('şifa eklendi:', OUT)
