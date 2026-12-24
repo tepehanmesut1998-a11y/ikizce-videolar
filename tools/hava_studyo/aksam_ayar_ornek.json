@@ -1,0 +1,71 @@
+{
+ "tarih": "24 Aralık Perşembe",
+ "ik_gece": 2,
+ "ik_yarin": 11,
+ "ma_yarin": 9,
+ "ma_gece": 0,
+ "bant": "İKİZCE: BU GECE 2°, BULUTLU  •  YARIN GÜNEŞLİ, EN YÜKSEK 11°  •  MALATYA MERKEZ: SABAHA KARŞI 0°, YARIN EN YÜKSEK 9°  •  GECE VE SABAH BUZLANMA, DON RİSKİ  •  @ikizce_hizmet_merkezi  •  ",
+ "uyari_bant": "BUZLANMA • DON • AYAZ",
+ "mgm_uyari": false,
+ "sahne": {
+  "gece_gok": "Bulutlu",
+  "malatya_not": "Don ve buzlanma riski · yer yer hafif kar",
+  "yarin_gok": "Güneşli, yer yer parçalı bulutlu",
+  "uyari_baslik": "BUZLANMA • DON<br>GECE VE SABAH AYAZ",
+  "uyari_alt": "Gece ve sabah · Sürücüler dikkat",
+  "sis": false
+ },
+ "klipler": [
+  [
+   "/tmp/klip/A2k",
+   "/tmp/klip/A2.mp4",
+   12.9
+  ],
+  [
+   "/tmp/klip/B2k",
+   "/tmp/klip/B2.mp4",
+   12.6
+  ]
+ ],
+ "sahneler": [
+  [
+   "giris",
+   0
+  ],
+  [
+   "gece",
+   3.3
+  ],
+  [
+   "malatya",
+   9.3
+  ],
+  [
+   "yarin",
+   12.9
+  ],
+  [
+   "uyari",
+   21.5
+  ],
+  [
+   "kapanis",
+   24.8
+  ]
+ ],
+ "malatya_vurgu": [
+  [
+   9.5,
+   2.9
+  ],
+  [
+   18.8,
+   2.0
+  ]
+ ],
+ "sunucu_yer": [
+  362,
+  269,
+  749
+ ]
+}

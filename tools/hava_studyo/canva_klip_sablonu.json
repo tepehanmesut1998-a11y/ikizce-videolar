@@ -1,0 +1,182 @@
+{
+ "ortak": {
+  "blueprint": {
+   "id": "generic",
+   "selection_reason": "Tek kişinin sabit kamerada konuşup arada yanındaki ekrana döndüğü TV hava durumu sunumu."
+  },
+  "output": {
+   "engine": "h3max",
+   "aspect_ratio": "9:16",
+   "duration_seconds": 15,
+   "resolution": "768p"
+  },
+  "visual_direction": {
+   "concept": "Tek plan, sabit kamera: sunucu düz yeşil fonun önünde baştan ayağa ayakta durur. Kadrajın sol kenarının hemen dışında (sunucunun sağ tarafında) büyük bir hava durumu ekranı olduğu varsayılır; ekran görünmez, sunucu ona dönüp bakarak ve sağ eliyle göstererek anlatır.",
+   "setting": "Düz, eşit ışıklı, kırışıksız yeşil fon (chroma key yeşili) ve aynı yeşil zemin; çerçevede başka hiçbir nesne yok.",
+   "look": "Gerçek stüdyo kaydı, yumuşak eşit ön ışık, fon üzerinde gölge yok, net kenarlar.",
+   "continuity": "Aynı kişi, aynı lacivert takım, beyaz gömlek ve lacivert kravat; kamera, kadraj ve fon baştan sona değişmez; sunucu kadrajın ortasında durur, yalnızca başını ve gövdesini döndürür, ayakları yerinde kalır; ekran hep kadrajın solundadır."
+  },
+  "reference_images": [
+   {
+    "id": "sunucu",
+    "role": "presenter",
+    "subject_kind": "real",
+    "description": "Kullanıcının kendi karakteri olan hava durumu sunucusunun baştan ayağa fotoğrafı; arka plan dikkate alınmaz, yerine düz yeşil fon kullanılır.",
+    "preserve_details": [
+     "yüz, saç ve sakal",
+     "lacivert takım elbise",
+     "beyaz gömlek",
+     "lacivert kravat",
+     "siyah ayakkabılar",
+     "boy ve beden yapısı"
+    ],
+    "source": {
+     "kind": "canva_asset",
+     "asset_id": "MAHeqZtzNts"
+    }
+   }
+  ],
+  "audio": {
+   "mode": "on-camera",
+   "language": "Türkçe",
+   "accent": "İstanbul Türkçesi, nötr",
+   "voice_direction": "Genç erkek sesi, net ve sıcak, TV hava durumu sunucusu temposu; cümle aralarında kısa duraklar.",
+   "music": "none",
+   "ambience": "none"
+  },
+  "constraints": [
+   "Çerçevede yazı, altyazı, logo, ekran veya filigran yok",
+   "Fon baştan sona düz yeşil kalır, sunucunun gölgesi fona düşmez",
+   "Sunucu yalnızca verilen cümleleri söyler",
+   "Tek kişi, kamera ve kadraj değişmez",
+   "Sunucu ekrana dönerken hep kadrajın soluna döner, sağa dönmez"
+  ],
+  "assumptions": [
+   "Ekran sonradan stüdyoda kadrajın soluna ekleneceği için klipte görünmez; müzik ve ortam sesi yok"
+  ]
+ },
+ "klip_A_storyboard": [
+  {
+   "id": "a1",
+   "start_ms": 0,
+   "end_ms": 3000,
+   "intention": "Sıcak karşılama",
+   "framing": "Baştan ayağa geniş plan, sunucu kadrajın ortasında, başın üstünde ve ayakların altında boşluk, göz hizasında sabit kamera.",
+   "action": "Sunucu kameraya dönük gülümseyerek konuşur ve sağ elini hafifçe açarak selam verir, sonra eli yanına iner.",
+   "camera_movement": "Sabit kamera.",
+   "lighting": "Yumuşak eşit ön ışık, düz yeşil fon.",
+   "reference_ids": [
+    "sunucu"
+   ],
+   "dialogue": "İyi akşamlar, İkizce hava durumuna hoş geldiniz!",
+   "transition": "continuous"
+  },
+  {
+   "id": "a2",
+   "start_ms": 3000,
+   "end_ms": 8000,
+   "intention": "Ekrandaki gece görüntüsü gösterilir",
+   "framing": "Baştan ayağa geniş plan, sunucu kadrajın ortasında, başın üstünde ve ayakların altında boşluk, göz hizasında sabit kamera.",
+   "action": "Sunucu başını ve omuzlarını kadrajın soluna, yanındaki hava durumu ekranına çevirir, ekrana bakarak sağ kolunu açıp avucuyla ekranı gösterir ve konuşur; cümle bitince kolunu indirip yüzünü yeniden kameraya döndürür.",
+   "camera_movement": "Sabit kamera.",
+   "lighting": "Yumuşak eşit ön ışık, düz yeşil fon.",
+   "reference_ids": [
+    "sunucu"
+   ],
+   "dialogue": "<BU GECE İKİZCE: ≤15 kelime>",
+   "transition": "continuous"
+  },
+  {
+   "id": "a3",
+   "start_ms": 8000,
+   "end_ms": 12000,
+   "intention": "Malatya vurgusu",
+   "framing": "Baştan ayağa geniş plan, sunucu kadrajın ortasında, başın üstünde ve ayakların altında boşluk, göz hizasında sabit kamera.",
+   "action": "Sunucu kameraya bakarak konuşur, cümlenin ortasında kısa bir an kadrajın solundaki ekrana göz atıp sağ eliyle işaret eder, sonra yeniden kameraya döner ve ellerini önünde birleştirir.",
+   "camera_movement": "Sabit kamera.",
+   "lighting": "Yumuşak eşit ön ışık, düz yeşil fon.",
+   "reference_ids": [
+    "sunucu"
+   ],
+   "dialogue": "<MALATYA GECE: ≤12 kelime>",
+   "transition": "continuous"
+  },
+  {
+   "id": "a4",
+   "start_ms": 12000,
+   "end_ms": 15000,
+   "intention": "Sakin bitiş",
+   "framing": "Baştan ayağa geniş plan, sunucu kadrajın ortasında, başın üstünde ve ayakların altında boşluk, göz hizasında sabit kamera.",
+   "action": "Sunucu ağzı kapalı, kameraya dönük hafifçe gülümser, elleri önünde birleşik durur.",
+   "camera_movement": "Sabit kamera.",
+   "lighting": "Yumuşak eşit ön ışık, düz yeşil fon.",
+   "reference_ids": [
+    "sunucu"
+   ],
+   "dialogue": "",
+   "transition": "cut"
+  }
+ ],
+ "klip_B_storyboard": [
+  {
+   "id": "b1",
+   "start_ms": 0,
+   "end_ms": 4000,
+   "intention": "Ekrandaki yarın gösterilir",
+   "framing": "Baştan ayağa geniş plan, sunucu kadrajın ortasında, başın üstünde ve ayakların altında boşluk, göz hizasında sabit kamera.",
+   "action": "Sunucu başını ve omuzlarını kadrajın soluna, yanındaki hava durumu ekranına çevirir ve ekrana bakarak sağ kolunu açıp avucuyla ekranı gösterir.",
+   "camera_movement": "Sabit kamera.",
+   "lighting": "Yumuşak eşit ön ışık, düz yeşil fon.",
+   "reference_ids": [
+    "sunucu"
+   ],
+   "dialogue": "<YARIN GÖKYÜZÜ: ≤12 kelime>",
+   "transition": "continuous"
+  },
+  {
+   "id": "b2",
+   "start_ms": 4000,
+   "end_ms": 8500,
+   "intention": "Sıcaklıklar kameraya söylenir",
+   "framing": "Baştan ayağa geniş plan, sunucu kadrajın ortasında, başın üstünde ve ayakların altında boşluk, göz hizasında sabit kamera.",
+   "action": "Sunucu kolunu indirip yüzünü yeniden kameraya döndürür ve bilgilendirici bir ifadeyle sağ elini göğüs hizasında açıp sayar gibi hafifçe sallar.",
+   "camera_movement": "Sabit kamera.",
+   "lighting": "Yumuşak eşit ön ışık, düz yeşil fon.",
+   "reference_ids": [
+    "sunucu"
+   ],
+   "dialogue": "<YARIN SICAKLIKLAR: ≤13 kelime>",
+   "transition": "continuous"
+  },
+  {
+   "id": "b3",
+   "start_ms": 8500,
+   "end_ms": 12000,
+   "intention": "Uyarı / günün notu",
+   "framing": "Baştan ayağa geniş plan, sunucu kadrajın ortasında, başın üstünde ve ayakların altında boşluk, göz hizasında sabit kamera.",
+   "action": "Sunucu kısa bir an kadrajın solundaki ekrana dönüp sağ eliyle uyarıyı gösterir, sonra ciddi ve özenli bir ifadeyle kameraya döner ve iki elini önünde birleştirir.",
+   "camera_movement": "Sabit kamera.",
+   "lighting": "Yumuşak eşit ön ışık, düz yeşil fon.",
+   "reference_ids": [
+    "sunucu"
+   ],
+   "dialogue": "<UYARI ya da NOT: ≤10 kelime>",
+   "transition": "continuous"
+  },
+  {
+   "id": "b4",
+   "start_ms": 12000,
+   "end_ms": 15000,
+   "intention": "Sıcak kapanış",
+   "framing": "Baştan ayağa geniş plan, sunucu kadrajın ortasında, başın üstünde ve ayakların altında boşluk, göz hizasında sabit kamera.",
+   "action": "Sunucu ağzı kapalı, kameraya dönük hafifçe gülümseyerek başıyla selam verir, elleri önünde birleşik durur.",
+   "camera_movement": "Sabit kamera.",
+   "lighting": "Yumuşak eşit ön ışık, düz yeşil fon.",
+   "reference_ids": [
+    "sunucu"
+   ],
+   "dialogue": "",
+   "transition": "cut"
+  }
+ ]
+}
