@@ -18,19 +18,32 @@ section{background:#fff;border-radius:14px;padding:16px;margin-top:14px;scroll-m
 .b{display:flex;flex-direction:column;gap:6px}.b a,.g{background:#0c1d3f;color:#fff;border-radius:10px;padding:11px 16px;text-decoration:none;font-weight:700;text-align:center;font-size:16px;white-space:nowrap}
 .b a.wa{background:#17703a}.g{display:block;margin-top:12px;white-space:normal}.s{background:#ffc82e;color:#0c1d3f}
 #rampa{border-left:0;font-weight:700}#rampa small{display:block;font-weight:400}.acik{background:#d9f2e0}.dikkat{background:#ffeab0}.buzlu{background:#ffd4d4}
+nav .tam{grid-column:1/-1;background:#ffc82e;text-align:center}label{display:block;font-weight:700;margin:14px 0 6px}
+select,textarea,#yer{width:100%;font:inherit;color:#0c1d3f;background:#fff;border:1.5px solid #7b87a3;border-radius:10px;padding:12px}textarea{min-height:96px;resize:vertical}
+button.g{width:100%;border:0;font:inherit;font-weight:700;background:#17703a;cursor:pointer}select:focus-visible,textarea:focus-visible,#yer:focus-visible,button:focus-visible{outline:3px solid #0c1d3f;outline-offset:2px}
+.h{color:#a11a1a;font-size:15px;margin:4px 0 0}#acil{background:#ffd4d4;border-radius:10px;padding:12px;margin:12px 0 0}#acil a{color:#0c1d3f;font-weight:700}h3{font-size:18px;margin:22px 0 4px}.c{background:#ffeab0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;text-align:center}.c.ok{background:#d9f2e0}
 footer{font-size:14px;color:#4d5a78;margin-top:20px}footer a{color:#0c1d3f}[hidden]{display:none!important}
 </style></head><body>
 <header><div class="w"><div class="t"><img src="logo.png" alt=""><div><h1>İkizce <i>Cepte</i></h1><p>Mahallende ne lazımsa burada</p></div></div>
 <input id="ara" type="search" aria-label="Sayfada ara" placeholder="Ne arıyorsun? Örnek: korniş"></div></header>
 <main class="w">
 <section id="rampa" hidden></section>
-<nav id="menu" aria-label="Bölümler"><a href="#eczane">Nöbetçi eczane</a><a href="#ustalar">Ustalar</a><a href="#otobus">Otobüs</a><a href="#ilanlar">İş ilanları</a><a href="#esnaf">Esnaf</a><a href="#numaralar">Önemli numaralar</a></nav>
+<nav id="menu" aria-label="Bölümler"><a class="tam" href="#sorun">Mahallede sorun mu var? Bildir</a><a href="#eczane">Nöbetçi eczane</a><a href="#ustalar">Ustalar</a><a href="#otobus">Otobüs</a><a href="#ilanlar">İş ilanları</a><a href="#esnaf">Esnaf</a><a href="#numaralar">Önemli numaralar</a></nav>
 <p id="yok" class="n" role="status"></p>
 <section id="eczane"><h2>Nöbetçi eczane</h2><p class="n">Güncel listeyi Malatya Eczacı Odası yayınlar. Gitmeden önce eczaneyi arayın.</p><a class="g" href="https://www.malatyaeczaciodasi.org.tr/nobetci-eczaneler">Bu gecenin listesini aç</a></section>
 <section id="ustalar"><h2>Ustalar</h2><p class="n">Fiyatı ve işin ayrıntısını usta ile konuşun. Sayfa yalnızca iletişim bilgisini paylaşır.</p><div class="l"></div><a class="g s" href="https://wa.me/905394129745?text=Merhaba%2C%20bir%20ustaya%20ihtiyac%C4%B1m%20var%3A%20">Aradığın usta yok mu? Bize yaz</a></section>
 <section id="otobus"><h2>Otobüs</h2><div class="r"><div><b>2İ · İkizce 1. Bölge</b><span>Maliye, MAŞTİ, MASKİ, İkizce</span></div></div><div class="r"><div><b>2C · İkizce 2. Bölge</b><span>Maliye, MAŞTİ, Turgut Özal Üniversitesi, İkizce</span></div></div><p class="n">Saatler değişebildiği için MOTAŞ'tan bakın.</p><a class="g" href="https://www.motas.com.tr">MOTAŞ sitesini aç</a></section>
 <section id="ilanlar"><h2>İş ilanları</h2><div class="l"></div><p class="n">Başvuru için kimseye para vermeyin.</p><a class="g" href="https://www.instagram.com/ikizce_hizmet_merkezi/">Yeni ilanlar için Instagram'da takip et</a></section>
 <section id="esnaf"><h2>Esnaf</h2><div class="l"></div><a class="g s" href="https://wa.me/905394129745?text=Merhaba%2C%20%C4%B0kizce%20Cepte%20listesine%20girmek%20istiyorum.%20%C4%B0%C5%9Fletmem%3A%20">Esnaf mısın? Ücretsiz listeye gir</a></section>
+<section id="sorun"><h2>Sorun bildir</h2><p class="n">Yanmayan lamba, bozuk yol, toplanmayan çöp... Yaz, WhatsApp'tan bize gelsin.</p>
+<form id="f" novalidate><label for="tur">Sorun ne?</label><select id="tur" aria-describedby="h1"><option value="">Seç</option><option>Sokak lambası</option><option>Yol ve kaldırım</option><option>Buzlanma ve kar</option><option>Çöp ve temizlik</option><option>Otobüs ve ulaşım</option><option>Park ve sosyal alan</option><option>Asansör ve ortak alan</option><option>Su</option><option>Elektrik</option><option>Doğalgaz</option><option>Başka</option></select><p class="h" id="h1" aria-live="polite"></p>
+<p id="acil" aria-live="polite" hidden></p>
+<label for="yer">Nerede?</label><input id="yer" maxlength="120" aria-describedby="h2" placeholder="Örnek: 2. Bölge, market karşısı"><p class="h" id="h2" aria-live="polite"></p>
+<label for="not">Kısaca anlat</label><textarea id="not" maxlength="500" aria-describedby="h3" placeholder="Ne zamandan beri var?"></textarea><p class="h" id="h3" aria-live="polite"></p>
+<button class="g" type="submit">WhatsApp'tan gönder</button></form>
+<p class="n">WhatsApp açılınca fotoğraf da ekleyebilirsin. Adını yayınlamayız. Fotoğrafta yüz ve plaka görünmesin.</p>
+<p class="n">Bu bir resmî başvuru değildir. Resmî başvuru için <a href="https://www.cimer.gov.tr" style="color:#0c1d3f">CİMER</a>'i kullanabilirsin.</p>
+<h3>Takip ettiklerimiz</h3><div class="l"></div></section>
 <section id="numaralar"><h2>Önemli numaralar</h2>
 <div class="r"><div><b>Acil durum</b><span>Ambulans, polis, itfaiye, jandarma</span></div><div class="b"><a href="tel:112">112</a></div></div>
 <div class="r"><div><b>Doğalgaz acil</b><span>Gaz kokusu varsa evden çıkıp dışarıdan arayın</span></div><div class="b"><a href="tel:187">187</a></div></div>
@@ -48,6 +61,14 @@ if(k.tel)dg('Ara','tel:'+k.tel);if(k.wa)dg('WhatsApp','https://wa.me/9'+k.tel,'w
 function doldur(id,l,bos){const e=$(id+' .l');if(l.length)l.forEach(k=>e.append(satir(k)));else{const p=document.createElement('p');p.className='n';p.textContent=bos;e.append(p)}}
 doldur('#ustalar',V.ustalar,'');doldur('#esnaf',V.esnaf,'Esnaf listesi hazırlanıyor. İlk sırada sen ol.');
 doldur('#ilanlar',V.ilanlar.filter(i=>i.son>=bugun),'Şu an açık ilan yok. Pazartesi ve perşembe yeniliyoruz.');
+const gun=(a,b)=>Math.max(0,Math.round((new Date(b)-new Date(a))/864e5));
+if(V.sorunlar.length)V.sorunlar.forEach(k=>{const e=satir({ad:k.ad,is:k.yer}),c=document.createElement('div');c.className='c'+(k.cozuldu?' ok':'');c.textContent=k.cozuldu?gun(k.basla,k.cozuldu)+'. günde çözüldü':gun(k.basla,bugun)+' gündür bekliyor';e.lastChild.replaceWith(c);$('#sorun .l').append(e)});
+else{const p=document.createElement('p');p.className='n';p.textContent='Henüz kayıt yok. İlk bildirimi sen yap.';$('#sorun .l').append(p)}
+const AC={'Doğalgaz':['Gaz kokusu varsa hiçbir düğmeye dokunma, evden çık ve dışarıdan ara: ','187'],'Elektrik':['Kopan tel ya da kıvılcım varsa yaklaşma. Arıza için hemen ara: ','186'],'Su':['Arıza kaydı için doğrudan ara: ','185'],'Asansör ve ortak alan':['Asansörde kalan ya da yaralanan varsa hemen ara: ','112']};
+$('#tur').addEventListener('change',e=>{const a=AC[e.target.value],k=$('#acil');k.hidden=!a;k.textContent='';if(a){k.append(a[0]);const l=document.createElement('a');l.href='tel:'+a[1];l.textContent=a[1];k.append(l)}});
+[['#tur','#h1'],['#yer','#h2'],['#not','#h3']].forEach(([a,b])=>$(a).addEventListener('input',()=>$(b).textContent=''));
+$('#f').addEventListener('submit',e=>{e.preventDefault();let ilk;[['#tur','#h1','Sorunun türünü seç.'],['#yer','#h2','Nerede olduğunu yaz.'],['#not','#h3','Sorunu kısaca anlat.']].forEach(([a,b,m])=>{const bos=!$(a).value.trim();$(b).textContent=bos?m:'';if(bos&&!ilk)ilk=$(a)});if(ilk)return ilk.focus();
+location.href='https://wa.me/905394129745?text='+encodeURIComponent('İkizce Cepte sorun bildirimi\n\nSorun: '+$('#tur').value+'\nYer: '+$('#yer').value.trim()+'\nAçıklama: '+$('#not').value.trim())});
 const R=V.rampa,D={acik:'Rampalar açık',dikkat:'Rampalarda dikkat',buzlu:'Rampalar buzlu'};
 if(R.tarih===bugun&&D[R.durum]){const e=$('#rampa');e.hidden=false;e.className=R.durum;e.textContent=D[R.durum];const m=document.createElement('small');m.textContent='Saat '+R.saat+' itibarıyla. Resmî uyarı değildir, hava değişebilir.';e.append(m)}
 const kz=t=>t.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');

@@ -1,6 +1,6 @@
 // İkizce Cepte verileri. Yalnızca izin alınan kişilerin telefonu yazılır.
 window.VERI = {
-  guncelleme: "24 Aralık 2026",
+  guncelleme: "25 Aralık 2026",
   // durum: "acik" | "dikkat" | "buzlu". Yalnızca tarih bugünse sayfada görünür.
   rampa: { tarih: "", saat: "", durum: "" },
   ustalar: [
@@ -10,6 +10,8 @@ window.VERI = {
   ],
   // { ad, is, tel, saat }
   esnaf: [],
+  // Doğrulanan sorunlar. { ad, yer, basla: "YYYY-MM-DD", cozuldu: "" }. Kişi adı, daire no yazılmaz.
+  sorunlar: [],
   // son: son başvuru günü (YYYY-MM-DD), geçince kendiliğinden kalkar
   ilanlar: [
     { ad: "Sağlık Bakanlığı: 36 temizlik görevlisi", is: "En az ilkokul mezunu, Malatya'da ikamet. Son başvuru 28 Aralık Pazartesi", link: "https://esube.iskur.gov.tr", son: "2026-12-28" }
