@@ -20,11 +20,19 @@ Kullanıcı isteği (21 Aralık 2026). Örnek video: `videolar/2026-12-21-nobetc
   En fazla 8 eczane; kartlar sayıya göre otomatik küçülür.
 - `tarih_giris` (isteğe bağlı): giriş ekranındaki tarih, ör. "22 ARALIK 2026". Yazılmazsa tarih_ekran'ın ilk iki kelimesi + yıl kullanılır. GÜN ADI YAZILMAZ.
 
-## 3. Üret ve kontrol et
+## 3. Üret ve kontrol et — ŞABLON GÖRÜNÜMÜ (kullanıcı isteği, 23–24 Aralık 2026: "Bundan sonra böyle yapacaktık")
+Beyaz zeminli afiş düzeni: büyük kırmızı E + "NÖBETÇİ ECZANELER", "BU GECE NÖBETTE" rozeti, numaralı 2 sütunlu kartlar,
+altta "GİTMEDEN ÖNCE TELEFONLA ARAYIN" bandı. Ahmet sesi kartları sırayla okur + jenerik müziği, ardından "acil şifalar"
+sahnesi, sonda "Sayfamızı takip edip beğenmeyi unutmayın!" kartı. Örnek: `videolar/2026-12-24-nobetci-eczane-duyurusu-v2.mp4`.
+JSON'da her eczaneye `adres1` (mahalle/cadde/no) ve `tarif` (yer tarifi) de yazılır.
 1. Kurulum: `pip install --break-system-packages edge-tts aiohttp opencv-python-headless numpy pillow cairocffi` (ffmpeg gerekli).
-2. Kareler: `python3 tools/eczane/eczane_video.py /tmp/ecz/eczaneler.json /tmp/ecz/video.mp4 --kare 3 14 30` → `/tmp/ecz/eczane_tmp/still_*.jpg` dosyalarına Read ile bak (taşan yazı, yanlış numara;
+2. Kareler: `python3 tools/eczane/eczane_sablon.py /tmp/ecz/eczaneler.json /tmp/ecz/video.mp4 --sesli --kare 4 12 26` → `/tmp/ecz/eczane_tmp/still_*.jpg` dosyalarına Read ile bak (taşan yazı, yanlış numara).
+3. Video: `python3 tools/eczane/eczane_sablon.py /tmp/ecz/eczaneler.json /tmp/ecz/video.mp4 --sesli --sifa` (~56 sn).
+
+### ESKİ düzen (artık KULLANILMAZ, yalnız kayıt için): eczane_video.py
+1. Kareler: `python3 tools/eczane/eczane_video.py /tmp/ecz/eczaneler.json /tmp/ecz/video.mp4 --kare 3 14 30` → `/tmp/ecz/eczane_tmp/still_*.jpg` dosyalarına Read ile bak (taşan yazı, yanlış numara;
    bölge etiketi telefonla çakışırsa kısalt, ör. "Eski Malatya" → "E. Malatya"). `still_giris_*` ve `still_sifa_*` giriş ve şifa sahnelerini gösterir.
-3. Video: aynı komut `--kare` olmadan. Çıktı ~62 sn. SIRA SABİTTİR (kullanıcı isteği, 22 Aralık 2026 — "bundan sonra bu şekil"):
+2. Video: aynı komut `--kare` olmadan. Çıktı ~62 sn. Eski sıra (22 Aralık 2026):
    a) GİRİŞ (`giris.py`, ~3.4 sn): büyük E tabelası yanıp söner, "NÖBETÇİ ECZANE" + "22 ARALIK 2026" + MALATYA. Gün adı YOK.
    b) Doğrudan LİSTE: Ahmet sesi listeyi okur, okunan kart parlar, altyazı, sakin fon müziği.
    c) ŞİFA sahnesi (`sifa.py`, ~7 sn): atan kalp + nabız çizgisi; yazı ve ses: "İkizce Hizmet Merkezi olarak tüm hastalarımıza acil şifalar diliyoruz."
