@@ -18,3 +18,5 @@ Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site
 - İşletme kabul etmeden adı, fotoğrafı, logosu kullanılmaz; "Usta Makas" gibi uydurma isim ve "örnek" yazısı kalır.
 - Kabul edince kendi adı, gerçek fiyatları ve gerçek ödülleri konur. Uydurma ödül, yorum, kazanç rakamı yazılmaz.
 - Müşteri fotoğrafı için izin gerekir. Müşteri bilgisi ve onaysız taslak bu herkese açık depoya konmaz.
+- Her sitenin altında "© YIL İŞLETME ADI. Tüm hakları saklıdır." ve açılan "Gizlilik ilkemiz" bölümü bulunur (örnek sitelerde hazır). Gerçek müşteride "(örnek işletme)" silinir, site sahibinin onayladığı resmî ad ve iletişim yazılır. Siteye form, sayaç, harita gibi veri toplayan bir şey eklenirse metin de değişir.
+- Müşteri siteleri bu depoda durmaz: her müşteriye ayrı gizli depo, yayın Cloudflare Pages.
