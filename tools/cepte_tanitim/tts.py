@@ -7,7 +7,7 @@ S=[
  [[("Usta mı arıyorsun?","Usta mı arıyorsun?")],[("Yaz, bul, hemen ara.","Yaz, bul, hemen ara.")]],
  [[("Otobüs hatları, iş ilanları","Otobüs hatları, iş ilanları"),("ve arıza numaraları da burada.","ve arıza numaraları da burada.")]],
  [[("Mahallede sorun mu var?","Mahallede sorun mu var?")],[("Seç, anlat, WhatsApp'tan gönder.","Seç, anlat, WhatsApp'tan gönder.")]],
- [[("İndirmek yok, üyelik yok.","İndirmek yok, üyelik yok.")],[("Bağlantı profilimizde.","Bağlantı profilimizde.")]],
+ [[("Peki nerede?","Peki nerede?")],[("Sayfamızın adına dokun.","Sayfamızın adına dokun.")],[("Biyografinin altındaki bağlantıya bas.","Biyografinin altındaki bağlantıya bas.")],[("İkizce Cepte'yi seç, hepsi bu!","İkizce Cepte'yi seç, hepsi bu!")]],
 ]
 async def gen(text,path):
     ctx=ssl.create_default_context(cafile=os.path.expanduser('~/.ccr/ca-bundle.crt'))
@@ -36,7 +36,7 @@ async def main():
                 k=min(tot-1,round(n*tot/words)); ts.append(0 if n==0 else b[k][0]-off); n+=len(say.split())
             ts.append(d+0.15)
             for j,(say,sub) in enumerate(parts): subs.append((u+ts[j],u+ts[j+1],sub))
-            u+=d+0.22
+            u+=d+(0.55 if si==6 else 0.22)
         t=u+(0.25 if si<len(S)-1 else 1.0)
         plan.append(dict(start=0 if si==0 else st,end=t,subs=subs,aud=aud))
         print(si,round(st,2),round(t,2),[ (round(x,2),z) for x,y,z in subs])
