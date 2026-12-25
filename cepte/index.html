@@ -18,20 +18,30 @@ section{background:#fff;border-radius:14px;padding:16px;margin-top:14px;scroll-m
 .b{display:flex;flex-direction:column;gap:6px}.b a,.g{background:#0c1d3f;color:#fff;border-radius:10px;padding:11px 16px;text-decoration:none;font-weight:700;text-align:center;font-size:16px;white-space:nowrap}
 .b a.wa{background:#17703a}.g{display:block;margin-top:12px;white-space:normal}.s{background:#ffc82e;color:#0c1d3f}
 #rampa{border-left:0;font-weight:700}#rampa small{display:block;font-weight:400}.acik{background:#d9f2e0}.dikkat{background:#ffeab0}.buzlu{background:#ffd4d4}
-nav .tam{grid-column:1/-1;background:#ffc82e;text-align:center}label{display:block;font-weight:700;margin:14px 0 6px}
-select,textarea,#yer{width:100%;font:inherit;color:#0c1d3f;background:#fff;border:1.5px solid #7b87a3;border-radius:10px;padding:12px}textarea{min-height:96px;resize:vertical}
-button.g{width:100%;border:0;font:inherit;font-weight:700;background:#17703a;cursor:pointer}select:focus-visible,textarea:focus-visible,#yer:focus-visible,button:focus-visible{outline:3px solid #0c1d3f;outline-offset:2px}
+nav .tam{background:#ffc82e;text-align:center}label{display:block;font-weight:700;margin:14px 0 6px}
+select,textarea,#yer,#iy{width:100%;font:inherit;color:#0c1d3f;background:#fff;border:1.5px solid #7b87a3;border-radius:10px;padding:12px}textarea{min-height:96px;resize:vertical}
+button.g{width:100%;border:0;font:inherit;font-weight:700;background:#17703a;cursor:pointer}select:focus-visible,textarea:focus-visible,#yer:focus-visible,#iy:focus-visible,button:focus-visible{outline:3px solid #0c1d3f;outline-offset:2px}
 .h{color:#a11a1a;font-size:15px;margin:4px 0 0}#acil{background:#ffd4d4;border-radius:10px;padding:12px;margin:12px 0 0}#acil a{color:#0c1d3f;font-weight:700}h3{font-size:18px;margin:22px 0 4px}.c{background:#ffeab0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;text-align:center}.c.ok{background:#d9f2e0}
+.on{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px}.on input{width:24px;height:24px;margin:0;flex:none;accent-color:#17703a}ol{margin:10px 0 0;padding-left:22px}ol li{margin:3px 0}
 footer{font-size:14px;color:#4d5a78;margin-top:20px}footer a{color:#0c1d3f}[hidden]{display:none!important}
 </style></head><body>
 <header><div class="w"><div class="t"><img src="cepte-logo.svg" alt="" width="52" height="92"><div><h1>İkizce <i>Cepte</i></h1><p>Mahallende ne lazımsa burada</p></div></div>
 <input id="ara" type="search" aria-label="Sayfada ara" placeholder="Ne arıyorsun? Örnek: korniş"></div></header>
 <main class="w">
 <section id="rampa" hidden></section>
-<nav id="menu" aria-label="Bölümler"><a class="tam" href="#sorun">Mahallede sorun mu var? Bildir</a><a href="#eczane">Nöbetçi eczane</a><a href="#ustalar">Ustalar</a><a href="#otobus">Otobüs</a><a href="#ilanlar">İş ilanları</a><a href="#esnaf">Esnaf</a><a href="#numaralar">Önemli numaralar</a></nav>
+<nav id="menu" aria-label="Bölümler"><a class="tam" href="#iste">Usta iste</a><a class="tam" href="#sorun">Sorun bildir</a><a href="#eczane">Nöbetçi eczane</a><a href="#ustalar">Ustalar</a><a href="#otobus">Otobüs</a><a href="#ilanlar">İş ilanları</a><a href="#esnaf">Esnaf</a><a href="#numaralar">Önemli numaralar</a></nav>
 <p id="yok" class="n" role="status"></p>
 <section id="eczane"><h2>Nöbetçi eczane</h2><p class="n">Güncel listeyi Malatya Eczacı Odası yayınlar. Gitmeden önce eczaneyi arayın.</p><a class="g" href="https://www.malatyaeczaciodasi.org.tr/nobetci-eczaneler">Bu gecenin listesini aç</a></section>
-<section id="ustalar"><h2>Ustalar</h2><p class="n">Fiyatı ve işin ayrıntısını usta ile konuşun. Sayfa yalnızca iletişim bilgisini paylaşır.</p><div class="l"></div><a class="g s" href="https://wa.me/905394129745?text=Merhaba%2C%20bir%20ustaya%20ihtiyac%C4%B1m%20var%3A%20">Aradığın usta yok mu? Bize yaz</a></section>
+<section id="iste"><h2>Usta iste</h2><p class="n">İşini yaz, uygun ustayı biz soralım. Bu hizmet için senden ücret almayız.</p>
+<form id="fi" novalidate><label for="ii">Hangi iş?</label><select id="ii" aria-describedby="i1"><option value="">Seç</option><option>Boya ve badana</option><option>Fayans ve seramik</option><option>Korniş ve perde</option><option>Televizyon ve raf montajı</option><option>Mobilya montajı</option><option>Musluk ve su tesisatı</option><option>Elektrik</option><option>Kombi ve doğalgaz</option><option>Pencere, fitil, sineklik</option><option>Temizlik</option><option>Nakliye</option><option>Başka</option></select><p class="h" id="i1" aria-live="polite"></p><p class="n" id="iu" aria-live="polite"></p>
+<label for="iy">Hangi bölge?</label><input id="iy" maxlength="80" aria-describedby="i2" placeholder="Örnek: 2. Bölge, 1. Etap"><p class="h" id="i2" aria-live="polite"></p>
+<label for="iz">Ne zaman?</label><select id="iz"><option>Acelem yok</option><option>Bu hafta</option><option>Bugün ya da yarın</option></select>
+<label for="in">İşi kısaca anlat</label><textarea id="in" maxlength="500" aria-describedby="i3" placeholder="Örnek: 3 pencereye korniş takılacak"></textarea><p class="h" id="i3" aria-live="polite"></p>
+<label class="on"><input type="checkbox" id="io"><span>Numaram bu iş için bir ustaya iletilebilir.</span></label>
+<button class="g" type="submit">WhatsApp'tan gönder</button></form>
+<ol class="n"><li>09.00-20.00 arasında 2 saat içinde dönmeye çalışırız.</li><li>Onayın varsa numaranı ustaya iletiriz, usta seni arar.</li><li>İşten sonra memnun kaldın mı diye sorarız.</li></ol>
+<p class="n">Fiyatı ve işi usta ile sen konuşursun. İşin garantisini usta verir. Usta bulamazsak bunu da söyleriz.</p></section>
+<section id="ustalar"><h2>Ustalar</h2><p class="n">Fiyatı ve işin ayrıntısını usta ile konuşun. Sayfa yalnızca iletişim bilgisini paylaşır.</p><div class="l"></div><a class="g s" href="#iste">Aradığın usta yok mu? Biz bulalım</a></section>
 <section id="otobus"><h2>Otobüs</h2><div class="r"><div><b>2İ · İkizce 1. Bölge</b><span>Maliye, MAŞTİ, MASKİ, İkizce</span></div></div><div class="r"><div><b>2C · İkizce 2. Bölge</b><span>Maliye, MAŞTİ, Turgut Özal Üniversitesi, İkizce</span></div></div><p class="n">Saatler değişebildiği için MOTAŞ'tan bakın.</p><a class="g" href="https://www.motas.com.tr">MOTAŞ sitesini aç</a></section>
 <section id="ilanlar"><h2>İş ilanları</h2><div class="l"></div><p class="n">Başvuru için kimseye para vermeyin.</p><a class="g" href="https://www.instagram.com/ikizce_hizmet_merkezi/">Yeni ilanlar için Instagram'da takip et</a></section>
 <section id="esnaf"><h2>Esnaf</h2><div class="l"></div><a class="g s" href="https://wa.me/905394129745?text=Merhaba%2C%20%C4%B0kizce%20Cepte%20listesine%20girmek%20istiyorum.%20%C4%B0%C5%9Fletmem%3A%20">Esnaf mısın? Ücretsiz listeye gir</a></section>
@@ -69,10 +79,15 @@ $('#tur').addEventListener('change',e=>{const a=AC[e.target.value],k=$('#acil');
 [['#tur','#h1'],['#yer','#h2'],['#not','#h3']].forEach(([a,b])=>$(a).addEventListener('input',()=>$(b).textContent=''));
 $('#f').addEventListener('submit',e=>{e.preventDefault();let ilk;[['#tur','#h1','Sorunun türünü seç.'],['#yer','#h2','Nerede olduğunu yaz.'],['#not','#h3','Sorunu kısaca anlat.']].forEach(([a,b,m])=>{const bos=!$(a).value.trim();$(b).textContent=bos?m:'';if(bos&&!ilk)ilk=$(a)});if(ilk)return ilk.focus();
 location.href='https://wa.me/905394129745?text='+encodeURIComponent('İkizce Cepte sorun bildirimi\n\nSorun: '+$('#tur').value+'\nYer: '+$('#yer').value.trim()+'\nAçıklama: '+$('#not').value.trim())});
+const AI={'Elektrik':'Elektrik işini yalnızca yetki belgesi olan ustaya yönlendiririz.','Kombi ve doğalgaz':'Bu işi yalnızca yetkili servis ya da firma yapabilir. Gaz kokusu varsa evden çık, dışarıdan 187\'yi ara.','Musluk ve su tesisatı':'Su akıyorsa önce ana vanayı kapat.'};
+$('#ii').addEventListener('change',e=>$('#iu').textContent=AI[e.target.value]||'');
+const FI=[['#ii','#i1','Hangi iş olduğunu seç.'],['#iy','#i2','Bölgeni yaz.'],['#in','#i3','İşi kısaca anlat.']];FI.forEach(([a,b])=>$(a).addEventListener('input',()=>$(b).textContent=''));
+$('#fi').addEventListener('submit',e=>{e.preventDefault();let ilk;FI.forEach(([a,b,m])=>{const bos=!$(a).value.trim();$(b).textContent=bos?m:'';if(bos&&!ilk)ilk=$(a)});if(ilk)return ilk.focus();
+location.href='https://wa.me/905394129745?text='+encodeURIComponent('İkizce Cepte usta isteği\n\nİş: '+$('#ii').value+'\nBölge: '+$('#iy').value.trim()+'\nZaman: '+$('#iz').value+'\nAçıklama: '+$('#in').value.trim()+'\nNumaram ustaya iletilebilir: '+($('#io').checked?'Evet':'Önce bana sorun'))});
 const R=V.rampa,D={acik:'Rampalar açık',dikkat:'Rampalarda dikkat',buzlu:'Rampalar buzlu'};
 if(R.tarih===bugun&&D[R.durum]){const e=$('#rampa');e.hidden=false;e.className=R.durum;e.textContent=D[R.durum];const m=document.createElement('small');m.textContent='Saat '+R.saat+' itibarıyla. Resmî uyarı değildir, hava değişebilir.';e.append(m)}
 const kz=t=>t.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
 $('#ara').addEventListener('input',e=>{const q=kz(e.target.value.trim());let n=0;$('#menu').hidden=!!q;
-document.querySelectorAll('main section:not(#rampa)').forEach(s=>{const bas=kz(s.querySelector('h2').textContent).includes(q);let v=0;s.querySelectorAll('.r').forEach(r=>{const u=!q||bas||kz(r.textContent).includes(q);r.hidden=!u;if(u)v++});const g=!q||bas||v>0;s.hidden=!g;if(g)n++});
+document.querySelectorAll('main section:not(#rampa)').forEach(s=>{const bas=kz(s.querySelector('h2').textContent+(s.id=='iste'?' '+$('#ii').textContent:s.id=='sorun'?' '+$('#tur').textContent:'')).includes(q);let v=0;s.querySelectorAll('.r').forEach(r=>{const u=!q||bas||kz(r.textContent).includes(q);r.hidden=!u;if(u)v++});const g=!q||bas||v>0;s.hidden=!g;if(g)n++});
 $('#yok').textContent=q&&!n?'Bulamadık. WhatsApp\'tan yaz, biz bulalım: 0539 412 97 45':''});
 </script></body></html>
