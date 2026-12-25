@@ -26,3 +26,7 @@ Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site
 - Berber sitesinin görünümü (25 Aralık 2026): koyu yeşil zemin, pirinç vurgu, bordo damat bölümü, Bodoni başlık, kemerli ayna içinde portreler. Kullanıcı "profesyonel, şık, yakışıklı" istedi. Gerçek müşteride portrelerin yerine kendi fotoğrafları konur.
 - Instagram mesajı için kısa sürüm 55 saniyedir (60 saniyeyi geçmesin): ana 0-1065. kare, `ek` 0-196, `gizlilik` 81-231, ana 1065-1312. `parca.py SAYFA.html BAS SON CIKTI.mp4` her bölümü çizer. Kullanıcı uzun videoyu Instagram'dan atamadı, müşteriye bu gider.
 - Üç video hâlinde gönderilir, hepsi 60 saniyenin altında: **tanıtım** 55 sn (yukarıda), **kurulum** 58,5 sn (`giris` 0-96, `ek` 197-1129, `ana-ekran` 0-727), **gizlilik** 35 sn (`gizlilik` 0-1055). Sayfa dosyaları plan.json'u kendi adıyla ister (planb/plang/planh/plani.json).
+
+## İsme özel ürün satan sayfalar
+- Örnek: `ornek/isimlik/` (uydurma ad "Harf Atölyesi"). Müşteri adını yazar, yazı duvarda canlı görünür. Ürün, malzeme, yazı biçimi, adet, ödeme seçer, sipariş WhatsApp mesajı olur. İşletme bilgileri betikteki `S` bölümünde.
+- Gerçek müşteride ürünler, fiyatlar, kargo, yazı biçimleri ve fotoğraflar işletmeden alınır.
