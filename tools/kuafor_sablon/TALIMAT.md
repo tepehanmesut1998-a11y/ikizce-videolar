@@ -24,3 +24,4 @@ Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site
 - Müşteri siteleri bu depoda durmaz: her müşteriye ayrı gizli depo, yayın Cloudflare Pages.
 - Her sitede `uygulama.webmanifest` ve `ikon-180/192/512.png` bulunur; müşteride kendi adı ve logosu konur, yoksa ana ekranda çirkin görünür.
 - Berber sitesinin görünümü (25 Aralık 2026): koyu yeşil zemin, pirinç vurgu, bordo damat bölümü, Bodoni başlık, kemerli ayna içinde portreler. Kullanıcı "profesyonel, şık, yakışıklı" istedi. Gerçek müşteride portrelerin yerine kendi fotoğrafları konur.
+- Instagram mesajı için kısa sürüm 55 saniyedir (60 saniyeyi geçmesin): ana 0-1065. kare, `ek` 0-196, `gizlilik` 81-231, ana 1065-1312. `parca.py SAYFA.html BAS SON CIKTI.mp4` her bölümü çizer. Kullanıcı uzun videoyu Instagram'dan atamadı, müşteriye bu gider.
