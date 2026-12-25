@@ -23,3 +23,4 @@ Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site
 - Her sitenin altında "© YIL İŞLETME ADI. Tüm hakları saklıdır." ve açılan "Gizlilik ve haklar" bölümü bulunur (örnek sitelerde hazır). Gerçek müşteride "(örnek işletme)" silinir, site sahibinin onayladığı resmî ad ve iletişim yazılır. Siteye form, sayaç, harita gibi veri toplayan bir şey eklenirse metin de değişir.
 - Müşteri siteleri bu depoda durmaz: her müşteriye ayrı gizli depo, yayın Cloudflare Pages.
 - Her sitede `uygulama.webmanifest` ve `ikon-180/192/512.png` bulunur; müşteride kendi adı ve logosu konur, yoksa ana ekranda çirkin görünür.
+- Berber sitesinin görünümü (25 Aralık 2026): koyu yeşil zemin, pirinç vurgu, bordo damat bölümü, Bodoni başlık, kemerli ayna içinde portreler. Kullanıcı "profesyonel, şık, yakışıklı" istedi. Gerçek müşteride portrelerin yerine kendi fotoğrafları konur.
