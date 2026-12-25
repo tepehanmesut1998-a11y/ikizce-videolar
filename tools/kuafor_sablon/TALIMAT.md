@@ -1,0 +1,20 @@
+# Kuaför / berber sayfası şablonu
+
+Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site ve 81 saniyelik video.
+
+## Site
+- Erkek: `ornek/berber/index.html`, kadın: `ornek/salon/index.html`. İşletmeye göre betikteki `S` bölümü (hizmet, fiyat, saat, randevu, ödül, whatsapp, harita), başlık, adres ve renk değişir.
+- Bölümler: karşılama, ödüller, modeller ("Bu modeli istiyorum"), fiyat ve randevu, damat (kadında gelin) bölümü, adres ve saatler.
+- Randevu yalnızca istek gönderir, işletme onaylar. Dolu saat bilinmez, aksi söylenmez.
+
+## Video akışı (dikey, 1080x1920, 30 fps, Ahmet sesi, altyazı)
+1. Müşteri cevap bekliyor  2. Siteniz karşılar  3. Ödüller  4. Modeller  5. Fiyat, gün, saat  6. Damat ve adres  7. Tek dokunuşla onay  8. Bugün / Sitenizle
+9. Ek bölüm: ne göndereceğiz (bağlantı, kurulum videosu, karekod), boş profilde ekleme adımları, müşterinin kullanımı, onay, karekod ve güncelleme
+10. Üç adımda siteniz hazır, "Beğenmezseniz ücret yok"
+- `ana/` = 1-8 ve 10, `ek/` = 9. Her ikisinde sayfa `site/` altında, örnek site `site/berber/` olarak durur (`ek/plan.json` orada `planb.json` adıyla). Sıra: tts.py, plan.json'u site/ içine kopyala, ses.py, film.py. `ek/parca.py BAS SON CIKTI` ana filmi parça parça çizer (0-1065 ve 1065-1312), araya `ek` filmi girer, ffmpeg concat `-c copy`. Metin değişirse plan.json zamanları ve html içindeki saniyeler birlikte güncellenir.
+- Seslendirme, html içindeki sabit saniyelere bağlıdır. Metin aynıysa ses yeniden üretilmez.
+
+## Kurallar
+- İşletme kabul etmeden adı, fotoğrafı, logosu kullanılmaz; "Usta Makas" gibi uydurma isim ve "örnek" yazısı kalır.
+- Kabul edince kendi adı, gerçek fiyatları ve gerçek ödülleri konur. Uydurma ödül, yorum, kazanç rakamı yazılmaz.
+- Müşteri fotoğrafı için izin gerekir. Müşteri bilgisi ve onaysız taslak bu herkese açık depoya konmaz.
