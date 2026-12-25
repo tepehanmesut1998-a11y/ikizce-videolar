@@ -1,6 +1,6 @@
 # Kuaför / berber sayfası şablonu
 
-Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site ve 81 saniyelik video.
+Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site ve yaklaşık 140 saniyelik video.
 
 ## Site
 - Erkek: `ornek/berber/index.html`, kadın: `ornek/salon/index.html`. İşletmeye göre betikteki `S` bölümü (hizmet, fiyat, saat, randevu, ödül, whatsapp, harita), başlık, adres ve renk değişir.
@@ -10,8 +10,10 @@ Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site
 ## Video akışı (dikey, 1080x1920, 30 fps, Ahmet sesi, altyazı)
 1. Müşteri cevap bekliyor  2. Siteniz karşılar  3. Ödüller  4. Modeller  5. Fiyat, gün, saat  6. Damat ve adres  7. Tek dokunuşla onay  8. Bugün / Sitenizle
 9. Ek bölüm: ne göndereceğiz (bağlantı, kurulum videosu, karekod), boş profilde ekleme adımları, müşterinin kullanımı, onay, karekod ve güncelleme
-10. Üç adımda siteniz hazır, "Beğenmezseniz ücret yok"
-- `ana/` = 1-8 ve 10, `ek/` = 9. Her ikisinde sayfa `site/` altında, örnek site `site/berber/` olarak durur (`ek/plan.json` orada `planb.json` adıyla). Sıra: tts.py, plan.json'u site/ içine kopyala, ses.py, film.py. `ek/parca.py BAS SON CIKTI` ana filmi parça parça çizer (0-1065 ve 1065-1312), araya `ek` filmi girer, ffmpeg concat `-c copy`. Metin değişirse plan.json zamanları ve html içindeki saniyeler birlikte güncellenir.
+10. Ana ekrana ekleme: tarayıcıda aç, Android, iPhone, tek dokunuşla açılır (`ana-ekran/`)
+11. Gizlilik: şifre istemeyiz, siz onaylarsınız, gizli kalanlar, mesaj size gelir, müşterinin numarası, ayrılınca silme, sitenin altındaki metin (`gizlilik/`)
+12. Üç adımda siteniz hazır, "Beğenmezseniz ücret yok"
+- `ana/` = 1-8 ve 12, `ek/` = 9. Her ikisinde sayfa `site/` altında, örnek site `site/berber/` olarak durur (`ek/plan.json` orada `planb.json` adıyla). Sıra: tts.py, plan.json'u site/ içine kopyala, ses.py, film.py. `ek/parca.py BAS SON CIKTI` ana filmi parça parça çizer (0-1065 ve 1065-1312), araya `ek` filmi girer, ffmpeg concat `-c copy`. Metin değişirse plan.json zamanları ve html içindeki saniyeler birlikte güncellenir.
 - Seslendirme, html içindeki sabit saniyelere bağlıdır. Metin aynıysa ses yeniden üretilmez.
 
 ## Kurallar
@@ -20,3 +22,4 @@ Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site
 - Müşteri fotoğrafı için izin gerekir. Müşteri bilgisi ve onaysız taslak bu herkese açık depoya konmaz.
 - Her sitenin altında "© YIL İŞLETME ADI. Tüm hakları saklıdır." ve açılan "Gizlilik ve haklar" bölümü bulunur (örnek sitelerde hazır). Gerçek müşteride "(örnek işletme)" silinir, site sahibinin onayladığı resmî ad ve iletişim yazılır. Siteye form, sayaç, harita gibi veri toplayan bir şey eklenirse metin de değişir.
 - Müşteri siteleri bu depoda durmaz: her müşteriye ayrı gizli depo, yayın Cloudflare Pages.
+- Her sitede `uygulama.webmanifest` ve `ikon-180/192/512.png` bulunur; müşteride kendi adı ve logosu konur, yoksa ana ekranda çirkin görünür.
