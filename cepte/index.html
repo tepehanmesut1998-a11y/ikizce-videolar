@@ -22,12 +22,13 @@ nav .tam{background:#ffc82e;text-align:center}label{display:block;font-weight:70
 select,textarea,#yer,#iy{width:100%;font:inherit;color:#0c1d3f;background:#fff;border:1.5px solid #7b87a3;border-radius:10px;padding:12px}textarea{min-height:96px;resize:vertical}
 button.g{width:100%;border:0;font:inherit;font-weight:700;background:#17703a;cursor:pointer}select:focus-visible,textarea:focus-visible,#yer:focus-visible,#iy:focus-visible,button:focus-visible{outline:3px solid #0c1d3f;outline-offset:2px}
 .h{color:#a11a1a;font-size:15px;margin:4px 0 0}#acil{background:#ffd4d4;border-radius:10px;padding:12px;margin:12px 0 0}#acil a{color:#0c1d3f;font-weight:700}h3{font-size:18px;margin:22px 0 4px}.c{background:#ffeab0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;text-align:center}.c.ok{background:#d9f2e0}
-.on{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px}.on input{width:24px;height:24px;margin:0;flex:none;accent-color:#17703a}ol{margin:10px 0 0;padding-left:22px}ol li{margin:3px 0}
+.on{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px}.on input{width:24px;height:24px;margin:0;flex:none;accent-color:#17703a}#cevrim{background:#ffeab0;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-weight:600;font-size:16px}#kur button{background:#0c1d3f}#kurn{color:#0c1d3f;font-size:16px}ol{margin:10px 0 0;padding-left:22px}ol li{margin:3px 0}
 footer{font-size:14px;color:#4d5a78;margin-top:20px}footer a{color:#0c1d3f}[hidden]{display:none!important}
 </style></head><body>
 <header><div class="w"><div class="t"><img src="cepte-logo.svg" alt="" width="52" height="92"><div><h1>İkizce <i>Cepte</i></h1><p>Mahallende ne lazımsa burada</p></div></div>
 <input id="ara" type="search" aria-label="Sayfada ara" placeholder="Ne arıyorsun? Örnek: korniş"></div></header>
 <main class="w">
+<p id="cevrim" role="status" hidden>İnternet yok. Son kaydedilen bilgiler gösteriliyor.</p>
 <section id="rampa" hidden></section>
 <nav id="menu" aria-label="Bölümler"><a class="tam" href="#iste">Usta iste</a><a class="tam" href="#sorun">Sorun bildir</a><a href="#eczane">Nöbetçi eczane</a><a href="#ustalar">Ustalar</a><a href="#otobus">Otobüs</a><a href="#ilanlar">İş ilanları</a><a href="#esnaf">Esnaf</a><a href="#numaralar">Önemli numaralar</a></nav>
 <p id="yok" class="n" role="status"></p>
@@ -59,6 +60,7 @@ footer{font-size:14px;color:#4d5a78;margin-top:20px}footer a{color:#0c1d3f}[hidd
 <div class="r"><div><b>Doğalgaz acil</b><span>Gaz kokusu varsa evden çıkıp dışarıdan arayın</span></div><div class="b"><a href="tel:187">187</a></div></div>
 <div class="r"><div><b>Elektrik arıza</b><span>Fırat EDAŞ</span></div><div class="b"><a href="tel:186">186</a></div></div>
 <div class="r"><div><b>Su arıza</b><span>MASKİ</span></div><div class="b"><a href="tel:185">185</a></div></div></section>
+<section id="kur" hidden><h2>Telefonuna ekle</h2><p class="n">İkizce Cepte ana ekranında dursun. Ustalar ve önemli numaralar internet yokken de açılır.</p><button class="g" type="button" id="kurb">Ana ekrana ekle</button><p class="n" id="kurn" aria-live="polite"></p></section>
 <footer><img src="logo.png" alt="İkizce Hizmet Merkezi" width="92" style="background:#0c1d3f;border-radius:12px;padding:10px"><p>Son güncelleme: <span id="gun"></span>. Yanlış ya da eski bilgi görürsen <a href="https://wa.me/905394129745">bize yaz</a>, düzeltelim.</p><p>İkizce Cepte, İkizce Hizmet Merkezi'nin mahalle rehberidir. Resmî kurum sayfası değildir.</p></footer>
 </main>
 <script src="veri.js"></script><script>
@@ -84,6 +86,14 @@ $('#ii').addEventListener('change',e=>$('#iu').textContent=AI[e.target.value]||'
 const FI=[['#ii','#i1','Hangi iş olduğunu seç.'],['#iy','#i2','Bölgeni yaz.'],['#in','#i3','İşi kısaca anlat.']];FI.forEach(([a,b])=>$(a).addEventListener('input',()=>$(b).textContent=''));
 $('#fi').addEventListener('submit',e=>{e.preventDefault();let ilk;FI.forEach(([a,b,m])=>{const bos=!$(a).value.trim();$(b).textContent=bos?m:'';if(bos&&!ilk)ilk=$(a)});if(ilk)return ilk.focus();
 location.href='https://wa.me/905394129745?text='+encodeURIComponent('İkizce Cepte usta isteği\n\nİş: '+$('#ii').value+'\nBölge: '+$('#iy').value.trim()+'\nZaman: '+$('#iz').value+'\nAçıklama: '+$('#in').value.trim()+'\nNumaram ustaya iletilebilir: '+($('#io').checked?'Evet':'Önce bana sorun'))});
+const cv=()=>$('#cevrim').hidden=navigator.onLine;addEventListener('online',cv);addEventListener('offline',cv);cv();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),ici=/Instagram|FBAN|FBAV|; wv\)/.test(ua),kurulu=matchMedia('(display-mode: standalone)').matches||navigator.standalone;let ist;
+$('#kur').hidden=!!kurulu;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ist=e});
+addEventListener('appinstalled',()=>{$('#kurb').hidden=true;$('#kurn').textContent='Eklendi. Ana ekranında İkizce Cepte simgesini ara.'});
+$('#kurb').addEventListener('click',async()=>{if(ist){const i=ist;ist=null;i.prompt();await i.userChoice;return}
+$('#kurn').textContent=ici?'Önce sayfayı tarayıcıda aç: sağ üstteki üç noktaya dokun, '+(ios?'"Safari\'de aç"':'"Tarayıcıda aç" ya da "Chrome\'da aç"')+' seç. Sonra bu düğmeye yeniden bas.':ios?'Safari\'de Paylaş düğmesine (yukarı oklu kare) dokun, aşağı kaydır, "Ana Ekrana Ekle"yi seç.':'Tarayıcının sağ üstündeki üç noktaya dokun, "Ana ekrana ekle" ya da "Uygulamayı yükle"yi seç.'});
 const R=V.rampa,D={acik:'Rampalar açık',dikkat:'Rampalarda dikkat',buzlu:'Rampalar buzlu'};
 if(R.tarih===bugun&&D[R.durum]){const e=$('#rampa');e.hidden=false;e.className=R.durum;e.textContent=D[R.durum];const m=document.createElement('small');m.textContent='Saat '+R.saat+' itibarıyla. Resmî uyarı değildir, hava değişebilir.';e.append(m)}
 const kz=t=>t.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i');
