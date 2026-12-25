@@ -24,7 +24,7 @@ button.g{width:100%;border:0;font:inherit;font-weight:700;background:#17703a;cur
 .h{color:#a11a1a;font-size:15px;margin:4px 0 0}#acil{background:#ffd4d4;border-radius:10px;padding:12px;margin:12px 0 0}#acil a{color:#0c1d3f;font-weight:700}h3{font-size:18px;margin:22px 0 4px}.c{background:#ffeab0;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px;text-align:center}.c.ok{background:#d9f2e0}
 .on{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:16px}.on input{width:24px;height:24px;margin:0;flex:none;accent-color:#17703a}#cevrim{background:#ffeab0;border-radius:12px;padding:12px 14px;margin:0 0 14px;font-weight:600;font-size:16px}#kur button{background:#0c1d3f}#kurn{color:#0c1d3f;font-size:16px}ol{margin:10px 0 0;padding-left:22px}ol li{margin:3px 0}
 footer{font-size:14px;color:#4d5a78;margin-top:20px}footer a{color:#0c1d3f}[hidden]{display:none!important}
-</style></head><body>
+#gizlilik summary{padding:12px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:#0c1d3f;font-weight:700}#gizlilik summary:focus-visible{outline:3px solid #0c1d3f;outline-offset:2px}#gizlilik{line-height:1.5}#gizlilik h3{font-size:15px;color:#0c1d3f;margin:16px 0 4px}#gizlilik p{margin:0 0 8px}#gizlilik ul{margin:0 0 8px;padding-left:19px}#gizlilik li{margin-bottom:5px}.gl{color:#0c1d3f}</style></head><body>
 <header><div class="w"><div class="t"><img src="cepte-logo.svg" alt="" width="52" height="92"><div><h1>İkizce <i>Cepte</i></h1><p>Mahallende ne lazımsa burada</p></div></div>
 <input id="ara" type="search" aria-label="Sayfada ara" placeholder="Ne arıyorsun? Örnek: korniş"></div></header>
 <main class="w">
@@ -39,7 +39,7 @@ footer{font-size:14px;color:#4d5a78;margin-top:20px}footer a{color:#0c1d3f}[hidd
 <label for="iz">Ne zaman?</label><select id="iz"><option>Acelem yok</option><option>Bu hafta</option><option>Bugün ya da yarın</option></select>
 <label for="in">İşi kısaca anlat</label><textarea id="in" maxlength="500" aria-describedby="i3" placeholder="Örnek: 3 pencereye korniş takılacak"></textarea><p class="h" id="i3" aria-live="polite"></p>
 <label class="on"><input type="checkbox" id="io"><span>Numaram bu iş için bir ustaya iletilebilir.</span></label>
-<button class="g" type="submit">WhatsApp'tan gönder</button></form>
+<button class="g" type="submit">WhatsApp'tan gönder</button><p class="n">Bilgilerin yalnızca bu iş için kullanılır. <a class="gl" href="#gizlilik">Gizlilik ve haklar</a></p></form>
 <ol class="n"><li>09.00-20.00 arasında 2 saat içinde dönmeye çalışırız.</li><li>Onayın varsa numaranı ustaya iletiriz, usta seni arar.</li><li>İşten sonra memnun kaldın mı diye sorarız.</li></ol>
 <p class="n">Fiyatı ve işi usta ile sen konuşursun. İşin garantisini usta verir. Usta bulamazsak bunu da söyleriz.</p></section>
 <section id="ustalar"><h2>Ustalar</h2><p class="n">Fiyatı ve işin ayrıntısını usta ile konuşun. Sayfa yalnızca iletişim bilgisini paylaşır.</p><div class="l"></div><a class="g s" href="#iste">Aradığın usta yok mu? Biz bulalım</a></section>
@@ -51,7 +51,7 @@ footer{font-size:14px;color:#4d5a78;margin-top:20px}footer a{color:#0c1d3f}[hidd
 <p id="acil" aria-live="polite" hidden></p>
 <label for="yer">Nerede?</label><input id="yer" maxlength="120" aria-describedby="h2" placeholder="Örnek: 2. Bölge, market karşısı"><p class="h" id="h2" aria-live="polite"></p>
 <label for="not">Kısaca anlat</label><textarea id="not" maxlength="500" aria-describedby="h3" placeholder="Ne zamandan beri var?"></textarea><p class="h" id="h3" aria-live="polite"></p>
-<button class="g" type="submit">WhatsApp'tan gönder</button></form>
+<button class="g" type="submit">WhatsApp'tan gönder</button><p class="n">Bilgilerin yalnızca bu iş için kullanılır. <a class="gl" href="#gizlilik">Gizlilik ve haklar</a></p></form>
 <p class="n">WhatsApp açılınca fotoğraf da ekleyebilirsin. Adını yayınlamayız. Fotoğrafta yüz ve plaka görünmesin.</p>
 <p class="n">Bu bir resmî başvuru değildir. Resmî başvuru için <a href="https://www.cimer.gov.tr" style="color:#0c1d3f">CİMER</a>'i kullanabilirsin.</p>
 <h3>Takip ettiklerimiz</h3><div class="l"></div></section>
@@ -61,7 +61,24 @@ footer{font-size:14px;color:#4d5a78;margin-top:20px}footer a{color:#0c1d3f}[hidd
 <div class="r"><div><b>Elektrik arıza</b><span>Fırat EDAŞ</span></div><div class="b"><a href="tel:186">186</a></div></div>
 <div class="r"><div><b>Su arıza</b><span>MASKİ</span></div><div class="b"><a href="tel:185">185</a></div></div></section>
 <section id="kur" hidden><h2>Telefonuna ekle</h2><p class="n">İkizce Cepte ana ekranında dursun. Ustalar ve önemli numaralar internet yokken de açılır.</p><button class="g" type="button" id="kurb">Ana ekrana ekle</button><p class="n" id="kurn" aria-live="polite"></p></section>
-<footer><img src="logo.png" alt="İkizce Hizmet Merkezi" width="92" style="background:#0c1d3f;border-radius:12px;padding:10px"><p>Son güncelleme: <span id="gun"></span>. Yanlış ya da eski bilgi görürsen <a href="https://wa.me/905394129745">bize yaz</a>, düzeltelim.</p><p>İkizce Cepte, İkizce Hizmet Merkezi'nin mahalle rehberidir. Resmî kurum sayfası değildir.</p></footer>
+<footer><img src="logo.png" alt="İkizce Hizmet Merkezi" width="92" style="background:#0c1d3f;border-radius:12px;padding:10px"><p>Son güncelleme: <span id="gun"></span>. Yanlış ya da eski bilgi görürsen <a href="https://wa.me/905394129745">bize yaz</a>, düzeltelim.</p><p>İkizce Cepte, İkizce Hizmet Merkezi'nin mahalle rehberidir. Resmî kurum sayfası değildir.</p><p><b>© 2026 İkizce Hizmet Merkezi. Tüm hakları saklıdır.</b></p><details id="gizlilik"><summary>Gizlilik ve haklar</summary>
+<p><b>Sorumlu:</b> İkizce Hizmet Merkezi, WhatsApp <a href="https://wa.me/905394129745">0539 412 97 45</a></p>
+<h3>Hangi bilgin bize ulaşır?</h3>
+<p>"Usta iste" ve "Sorun bildir" mesajını gönderirsen: WhatsApp adın, numaran, bölgen ve yazdıkların. Göndermezsen hiçbir şey ulaşmaz.</p>
+<h3>Ne için kullanılır?</h3>
+<ul><li><b>Usta iste:</b> işine uygun ustayı bulmak ve işi takip etmek için.</li><li><b>Sorun bildir:</b> sorunu mahalleye duyurmak ve ilgili yere iletmek için.</li></ul>
+<h3>Gizli tutulan bilgiler</h3>
+<p>Adın, numaran ve mesajların yayınlanmaz, satılmaz, reklam için kullanılmaz. Numaran bir ustaya yalnızca iznin varsa verilir. Sorunlar listesinde kimin bildirdiği yazmaz. Yasanın zorunlu kıldığı durumlar ayrıdır.</p>
+<h3>Ne kadar saklanır?</h3>
+<p>İş ya da sorun kapanıp bilgiye gerek kalmayınca silinir. Daha önce sildirmek istersen bize yazman yeterli.</p>
+<h3>Site ne tutar?</h3>
+<p>Üyelik ve çerez yok. İnternetsiz açılabilsin diye sayfanın bir kopyası telefonunda durur, içinde senin bilgin olmaz. Siteyi barındıran hizmet IP adresi gibi teknik kayıtlar tutabilir. Mesajlarda WhatsApp'ın kendi kuralları da geçerlidir.</p>
+<h3>Dayandığı kanunlar</h3>
+<ul><li><b>Kişisel bilgiler:</b> 6698 sayılı Kişisel Verilerin Korunması Kanunu. İsteğini karşılamak için gerekli bilgiler (madde 5) kullanılır, numaran ustaya iznine dayanarak verilir.</li><li><b>Yazı ve görseller:</b> 5846 sayılı Fikir ve Sanat Eserleri Kanunu. İzinsiz kopyalanamaz.</li></ul>
+<h3>Haklarım neler?</h3>
+<p>6698 sayılı Kanun'un 11. maddesine göre bilgilerini öğrenebilir, düzelttirebilir, koşulları varsa sildirebilirsin. Verdiğin izni istediğin zaman geri alabilirsin. Başvurun en geç 30 gün içinde sonuçlandırılır (madde 13).</p>
+<h3>Listede yer alan usta ve esnaf</h3>
+<p>Bilgilerini kaldırtmak ya da değiştirmek için aynı numaraya yazabilir.</p></details></footer>
 </main>
 <script src="veri.js"></script><script>
 const V=window.VERI,$=s=>document.querySelector(s),bugun=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Istanbul'});
@@ -100,4 +117,6 @@ const kz=t=>t.toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/
 $('#ara').addEventListener('input',e=>{const q=kz(e.target.value.trim());let n=0;$('#menu').hidden=!!q;
 document.querySelectorAll('main section:not(#rampa)').forEach(s=>{const bas=kz(s.querySelector('h2').textContent+(s.id=='iste'?' '+$('#ii').textContent:s.id=='sorun'?' '+$('#tur').textContent:'')).includes(q);let v=0;s.querySelectorAll('.r').forEach(r=>{const u=!q||bas||kz(r.textContent).includes(q);r.hidden=!u;if(u)v++});const g=!q||bas||v>0;s.hidden=!g;if(g)n++});
 $('#yok').textContent=q&&!n?'Bulamadık. WhatsApp\'tan yaz, biz bulalım: 0539 412 97 45':''});
+
+document.querySelectorAll('.gl').forEach(a=>a.onclick=()=>{document.querySelector('#gizlilik').open=true});if(location.hash==='#gizlilik')document.querySelector('#gizlilik').open=true;
 </script></body></html>
