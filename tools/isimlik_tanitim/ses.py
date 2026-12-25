@@ -1,0 +1,15 @@
+s=open('/home/claude/ikizce-videolar/tools/hizmetler/ses.py').read()
+s=s.replace("from r import T,DUR,P,st,badge_t","P=json.load(open('plan.json'));DUR=P[-1]['end']").replace('B=60/108','B=60/104')
+a=s.index('for i,f in enumerate((523.3');b=s.index('for s in P:')
+fx='''
+for q in P[1:]: add(fx,q['start']-.05,whoosh(.55),.4)
+add(fx,3.75,pop(560),.5)
+for x in (10.55,11.45,12.6,15.35,18.75,19.45,20.6,23.9): add(fx,x,pop(680),.45)
+for i in range(5): add(fx,15.96+i*.26,pop(900+i*40),.22)
+for x in (18.8,19.5,20.65): add(fx,x,ding(1568),.1)
+for i,f in enumerate((1046,1318,1568)): add(fx,25.2+i*.09,ding(f),.2); add(fx,45.35+i*.09,ding(f),.2)
+for i in range(5): add(fx,26.62+i*.42,pop(520+i*50),.28)
+for x in (36.45,37.3,38.45): add(fx,x,whoosh(.4),.35); add(fx,x+.25,pop(600),.35)
+t=tt(.35); add(fx,41.8,np.sin(2*np.pi*70*t)*np.exp(-t*13),.8)
+'''
+exec(s[:a]+fx+s[b:])

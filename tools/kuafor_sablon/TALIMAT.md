@@ -30,3 +30,4 @@ Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site
 ## İsme özel ürün satan sayfalar
 - Örnek: `ornek/isimlik/` (uydurma ad "Harf Atölyesi"). Müşteri adını yazar, yazı duvarda canlı görünür. Ürün, malzeme, yazı biçimi, adet, ödeme seçer, sipariş WhatsApp mesajı olur. İşletme bilgileri betikteki `S` bölümünde.
 - Gerçek müşteride ürünler, fiyatlar, kargo, yazı biçimleri ve fotoğraflar işletmeden alınır.
+- Tanıtım videosu (49 sn): `tools/isimlik_tanitim/`. Sıra: tts.py, plan.json ve `ornek/isimlik` site/ içine, ses.py, parca.py film.html 0 1464 v.mp4.
