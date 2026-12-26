@@ -31,3 +31,12 @@ Kullanıcı bir kuaför sayfası attığında iki şey hazırlanır: örnek site
 - Örnek: `ornek/isimlik/` (uydurma ad "Harf Atölyesi"). Müşteri adını yazar, yazı duvarda canlı görünür. Ürün, malzeme, yazı biçimi, adet, ödeme seçer, sipariş WhatsApp mesajı olur. İşletme bilgileri betikteki `S` bölümünde.
 - Gerçek müşteride ürünler, fiyatlar, kargo, yazı biçimleri ve fotoğraflar işletmeden alınır.
 - Tanıtım videosu (49 sn): `tools/isimlik_tanitim/`. Sıra: tts.py, plan.json ve `ornek/isimlik` site/ içine, ses.py, parca.py film.html 0 1464 v.mp4.
+
+## Güvenlik (bütün sitelerde ZORUNLU, kullanıcı 27 Aralık 2026'da istedi)
+1. `<meta charset>` hemen ardına: `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">` ve `<meta name="referrer" content="no-referrer">`.
+2. Betik sayfanın içinde değil `uygulama.js` dosyasında durur, `onclick="..."` gibi satır içi olay kullanılmaz. Yazı tipi, resim ve simge sitenin kendi klasöründen gelir. Dış sayaç, harita, video ya da yazı tipi eklenmez. Mutlaka gerekiyorsa kurala yalnızca o adres eklenir ve gizlilik metni değişir.
+3. Üyelik, ödeme, şifre alanı yok. Yazılanlar saklanmaz, yalnızca WhatsApp mesajı olur. Kullanıcının yazdığı metin sayfaya `textContent` ile ya da kaçışlanarak konur.
+4. İzin alınmayan telefon, isim, fotoğraf yazılmaz. Müşteri dosyaları bu herkese açık depoya konmaz.
+5. Yayından önce denenir: hata yok, düğmeler ve WhatsApp mesajı çalışıyor, `fetch('https://example.com')` engelleniyor, yayındaki dosya yereldekiyle aynı.
+6. Müşteriye "kopyalanamaz" ya da "yüzde yüz güvenli" denmez.
+- Film çekiminde sitenin `v*/site/` içindeki kopyasından bu kural satırı çıkarılır, çünkü film betiği `eval` kullanır.
