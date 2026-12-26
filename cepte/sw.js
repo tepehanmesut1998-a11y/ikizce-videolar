@@ -1,5 +1,5 @@
 // İnternet varsa hep güncel sayfa, yoksa son kaydedilen açılır.
-const K = 'cepte-1', D = ['./', 'veri.js', 'cepte-logo.svg', 'logo.png', 'ikon-192.png', 'ikon.svg'];
+const K = 'cepte-2', D = ['./', 'veri.js', 'uygulama.js', 'cepte-logo.svg', 'logo.png', 'ikon-192.png', 'ikon.svg'];
 self.addEventListener('install', e => e.waitUntil(caches.open(K).then(c => c.addAll(D)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(a => Promise.all(a.filter(k => k.startsWith('cepte-') && k !== K).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {
