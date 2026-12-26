@@ -40,6 +40,10 @@ def ikon(tur, W=220):
     elif tur == 'kapali': body = cloud(125, 70, .55, '#DCE7F0', '#B9CAD8') + cloud(95, 105, .68)
     elif tur == 'yagmur': body = cloud(110, 75, .72, '#5C8FD6', '#3F6FB8') + drops(110, 145, .8, 4)
     elif tur == 'karyagmur': body = cloud(110, 75, .72, '#CFE4F6', '#A9C6E2') + drops(92, 145, .75, 2) + flakes(140, 145, .8, 2)
+    elif tur == 'kar': body = cloud(110, 75, .72, '#CFE4F6', '#A9C6E2') + flakes(110, 145, .85, 3)
+    elif tur == 'parcali': body = sun(140, 65, .45) + cloud(95, 110, .66) + cloud(160, 120, .4, '#F1F6FA', '#D5E2EC')
+    elif tur == 'sis': body = ''.join(f'<rect x="{30 + (i % 2) * 20}" y="{50 + i * 26}" width="{150 - (i % 2) * 30}" height="14" rx="7" fill="#fff" opacity="{.95 - i * .12}"/>' for i in range(4))
+    elif tur == 'firtina': body = cloud(110, 75, .72, '#4C78C2', '#34589A') + '<path d="M118,120 L96,152 L112,152 L100,180 L132,142 L116,142 L126,120Z" fill="#FFC21F"/>' + drops(110, 145, .7, 2)
     else: body = cloud(110, 90, .7)
     return f'<svg viewBox="0 0 220 180" width="{W}" style="overflow:visible;filter:drop-shadow(0 8px 6px rgba(0,60,110,.28))">{body}</svg>'
 
@@ -55,7 +59,8 @@ BUYUK = f'''<svg viewBox="0 0 600 460" width="600" style="overflow:visible;filte
 <g id="bStars" fill="#FFFFFF">{''.join(f'<path class="st" d="M0,-12 L3,-3 12,0 3,3 0,12 -3,3 -12,0 -3,-3Z" transform="translate({x},{y})"/>' for x, y in ((520, 60), (560, 250), (90, 220), (40, 120)))}</g>
 <g id="bC1">{cloud(250, 300, 1.55)}</g>
 <g id="bC2">{cloud(430, 330, 1.05, '#F1F6FA', '#D5E2EC')}</g>
-<g id="bC3" opacity="0">{cloud(140, 210, .9, '#E8F0F6', '#C9D8E5')}</g></svg>'''
+<g id="bC3" opacity="0">{cloud(140, 210, .9, '#E8F0F6', '#C9D8E5')}</g>
+<g id="bRain" opacity="0">{drops(260, 400, 1.6, 5, 'bdrop')}</g><g id="bSnow" opacity="0">{flakes(260, 400, 1.7, 5, 'bflake')}</g></svg>'''
 
 def detay(svg, ad, deger, i):
     return f'''<div class="dt" id="dt{i}"><div class="di">{svg}</div><div class="dv"><span class="dk">{ad}</span><span class="dd" id="dd{i}">{deger}</span></div></div>'''
@@ -130,13 +135,15 @@ display:flex;align-items:center;justify-content:center;gap:18px;font-size:38px;f
 {detay(IC["yon"], "Yön", I["yon"], 4)}{detay(IC["basinc"], "Basınç", str(I["basinc"]) + " mb", 5)}</div>
 <div id="strip">{gunler}</div>
 <div id="foot">@ikizce_hizmet_merkezi</div>
-<div id="uyari">⚠️ GECE VE SABAH BUZLANMA, DON RİSKİ</div>
+<div id="uyari" style="{'' if V.get('uyari') else 'display:none'}">{V.get('uyari', '')}</div>
 <script>
-const Z={json.dumps(Z)}, M={json.dumps(V["malatya"], ensure_ascii=False)}, GM={gunler_m}, IK={json.dumps(I, ensure_ascii=False)};
+const V_UY={json.dumps(bool(V.get('uyari')))}, Z={json.dumps(Z)}, M={json.dumps(V["malatya"], ensure_ascii=False)}, GM={gunler_m}, IK={json.dumps(I, ensure_ascii=False)};
 const E=x=>Math.max(0,Math.min(1,x)), ease=x=>1-Math.pow(1-E(x),3), back=x=>{{x=E(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}};
 const $=id=>document.getElementById(id);
 function pop(el,p){{el.style.opacity=Math.min(1,p*1.6);el.style.transform=`scale(${{.4+.6*back(p)}})`}}
 function slide(el,p,dx,dy){{const q=ease(p);el.style.opacity=q;el.style.transform=`translate(${{(1-q)*dx}}px,${{(1-q)*dy}}px)`}}
+const P=(k,i,f)=>{{const p=(Z.p||{{}})[k]||[];return Z[k]+(p[i]!==undefined?p[i]:f*((Z.d||{{}})[k]||3))}};
+const GR=x=>['yagmur','firtina','karyagmur'].includes(x), GS=x=>['kar','karyagmur'].includes(x), MOON=x=>['acik','azbulut','parcali'].includes(x), C3=x=>['parcali','kapali','yagmur','kar','karyagmur','firtina','sis'].includes(x);
 window.kare=function(t){{
  const s=k=>Z[k];
  // giriş
@@ -150,27 +157,29 @@ window.kare=function(t){{
  slide($('tempbox'),(t-s('s02')+.1)/.6,-140,0);
  $('temp').textContent=tv+'°';
  const merc=60+Math.max(0,tv+2)*9*(isM?1:tp/Math.max(tp,1e-3)); $('tmerc').setAttribute('y',160-merc); $('tmerc').setAttribute('height',merc);
- const fp=(t-s('s02')-1.95)/.5; $('feel').style.opacity=E(fp); $('feel').style.transform=`translateY(${{(1-ease(fp))*30}}px)`;
+ const fp=(t-P('s02',1,.45))/.5; $('feel').style.opacity=E(fp); $('feel').style.transform=`translateY(${{(1-ease(fp))*30}}px)`;
  $('feelv').textContent=(isM?Math.round(F0+(F1-F0)*mp):F0)+'°';
  // büyük ikon: bulutlar kayar, ay doğar
- const ip=(t-s('s02')-3.1);
- const bm=$('bMoon'); bm.style.transform=`translate(0px,${{(1-ease(ip/.9))*140}}px)`; bm.style.opacity=E(ip/.5);
- $('bC1').style.transform=`translate(${{(1-ease((ip-.15)/.9))*-520+Math.sin(t*.8)*8}}px,0)`; $('bC1').style.opacity=E((ip-.15)/.4);
- $('bC2').style.transform=`translate(${{(1-ease((ip-.3)/.9))*520+Math.sin(t*.6+1)*10}}px,0)`; $('bC2').style.opacity=E((ip-.3)/.4);
+ const ip=(t-P('s02',2,.72)+.2); const TU=isM?M.tur:IK.tur;
+ const bm=$('bMoon'); bm.style.transform=`translate(0px,${{(1-ease(ip/.9))*140}}px)`; bm.style.opacity=E(ip/.5)*(MOON(TU)?1:0);
+ $('bC1').style.transform=`translate(${{(1-ease((ip-.15)/.9))*-520+Math.sin(t*.8)*8}}px,0)`; $('bC1').style.opacity=E((ip-.15)/.4)*(TU==='acik'?0:1);
+ $('bC2').style.transform=`translate(${{(1-ease((ip-.3)/.9))*520+Math.sin(t*.6+1)*10}}px,0)`; $('bC2').style.opacity=E((ip-.3)/.4)*(TU==='acik'?0:1);
  document.querySelectorAll('.st').forEach((e,i)=>{{e.style.opacity=E((ip-.5-i*.12)/.3)*(.55+.45*Math.sin(t*3+i*1.7))}});
- $('bC3').style.opacity=isM?mp:0; $('bC3').style.transform=`translate(${{(1-mp)*-300}}px,0)`;
+ const c3=(C3(TU)?1:0)*(isM&&!C3(IK.tur)?mp:E((ip-.4)/.4)); $('bC3').style.opacity=c3; $('bC3').style.transform=`translate(${{(1-Math.max(c3,.001))*-300}}px,0)`;
+ $('bRain').style.opacity=GR(TU)?E((ip-.8)/.4):0; $('bSnow').style.opacity=GS(TU)?E((ip-.8)/.4):0;
+ document.querySelectorAll('.bdrop,.bflake').forEach((d,i)=>{{const y=((t*1.3+i*.37)%1); d.style.translate=`0px ${{y*60}}px`; d.style.opacity=1-y}});
  const cp=(ip-.2)/.5; $('cond').style.opacity=E(cp); $('cond').style.transform=`translateY(${{(1-ease(cp))*30}}px)`;
  // detaylar: nem, rüzgâr+yön, basınç, gün doğumu, gün batımı
- const D=[s('s04'),s('s04')+1.9,s('s03'),s('s03')+1.67,s('s03')+1.9,s('s03')+5.34];
+ const D=[P('s04',0,0),P('s04',1,.5),P('s03',0,0),P('s03',1,.2),P('s03',1,.2)+.25,P('s03',2,.72)];
  D.forEach((d,i)=>{{const e=$('dt'+i);const p=(t-d)/.55;e.style.opacity=E(p*1.5);e.style.transform=`translateX(${{(1-ease(p))*160}}px)`;
    const on=t>=d&&t<d+1.6; e.querySelector('.di').style.transform=`scale(${{on?1+.18*Math.sin(Math.min(1,(t-d)/1.6)*Math.PI):1}})`}});
  $('yonok').setAttribute('transform',`rotate(${{IK.yon_derece}} 30 30)`);
  // bu gece çipi
  pop($('gece'),(t-s('s05'))/.5);
  // 7 gün şeridi
- const stp=(t-s('s05')-3.0)/.7; $('strip').style.opacity=E(stp*1.4); $('strip').style.transform=`translateY(${{(1-ease(stp))*420}}px)`;
- const G=[s('s06'),s('s06')+2.5,s('s07'),s('s07')+.95,s('s08'),s('s08')+1.15,s('s08')+2.3];
- G.forEach((g,i)=>{{const e=$('gn'+i);const p=(t-g)/.5;pop(e,p);e.classList.toggle('hl',t>=g&&t<g+(i==1?2.9:i>=4?1.2:1.3));
+ const stp=(t-P('s05',1,.6)+.1)/.7; $('strip').style.opacity=E(stp*1.4); $('strip').style.transform=`translateY(${{(1-ease(stp))*420}}px)`;
+ const G=[P('s06',0,0),P('s06',1,.45),P('s07',0,0),P('s07',1,.5),P('s08',0,0),s('s08')+((Z.d||{{}}).s08||4.5)*.25,s('s08')+((Z.d||{{}}).s08||4.5)*.45];
+ G.forEach((g,i)=>{{const e=$('gn'+i);const p=(t-g)/.5;pop(e,p);e.classList.toggle('hl',t>=g&&t<(G[i+1]||g+1.4)&&t<g+3);
    const ic=$('gi'+i); ic.style.transform=`translateY(${{Math.sin(t*2.2+i)*5}}px)`;}});
  document.querySelectorAll('.drop').forEach((d,i)=>{{d.style.opacity=.5+.5*Math.abs(Math.sin(t*3+i))}});
  // Malatya'ya geçiş
@@ -180,10 +189,10 @@ window.kare=function(t){{
    $('gece').style.visibility=isM?'hidden':'visible';}}
  const fl=isM?Math.abs(Math.cos(Math.min(1,(t-malT)/.5)*Math.PI)):1; $('city').style.transform=`scaleY(${{fl}})`;
  $('strip').querySelectorAll('.gn').forEach(e=>{{if(isM&&t<malT+.6)e.style.transform=`rotateY(${{(1-ease((t-malT)/.6))*180}}deg)`}});
- if(isM){{const hp=t>=malT+1.9&&t<malT+3.8; $('gn0').classList.toggle('hl',hp)}}
+ if(isM){{const hp=t>=malT+((Z.d||{{}}).s09||3.8)*.5&&t<malT+((Z.d||{{}}).s09||3.8); $('gn0').classList.toggle('hl',hp)}}
  // uyarı + kapanış
  const up=(t-s('s10'))/.6; const u=$('uyari'); u.style.opacity=E(up*1.5); u.style.transform=`translateY(${{(1-ease(up))*200}}px) scale(${{t>s('s10')?1+.03*Math.sin((t-s('s10'))*7):1}})`;
- $('foot').style.visibility=t>=s('s10')?'hidden':'visible';
+ $('foot').style.visibility=(t>=s('s10')&&V_UY)?'hidden':'visible';
 }};
 </script></body></html>'''
 

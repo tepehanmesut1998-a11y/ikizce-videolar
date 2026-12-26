@@ -1,58 +1,49 @@
-# Akşam hava durumu bülteni — çalışma talimatı (her gün 19.17 başlar, 19.30 civarı Telegram onayında; İstanbul)
+# Akşam hava durumu bülteni — çalışma talimatı (her gün 19.17 başlar, 19.30–19.45 civarı Telegram onayında; İstanbul)
 
-## GEÇERLİ BİÇİM — KONUŞAN SUNUCULU STÜDYO (kullanıcı onayı, 24 Aralık 2026: "Bundan sonra unutma böyle yapacaz")
-Referans video: `videolar/2026-12-24-aksam-hava-durumu-sunuculu.mp4`. Her akşam bunun aynısı, o günün verisiyle üretilir.
-(22 Aralık'taki gökyüzü + kartlar biçimi ve sabit/nefes alan sunucu ARTIK KULLANILMAZ.)
+## GEÇERLİ BİÇİM — KÂĞIT KESME ŞABLONU + SESLİ ANLATIM (kullanıcı onayı, 26 Aralık 2026: "Bundan sonra artık böyle yapacaz")
+Referans video: `videolar/2026-12-26-aksam-hava-durumu-sablon.mp4`. Her akşam bunun aynısı, o günün verisiyle üretilir.
+(24 Aralık'taki konuşan sunuculu stüdyo biçimi ve daha eski gökyüzü + kartlar biçimi ARTIK KULLANILMAZ; Canva klibi ÜRETİLMEZ.)
 
-- STÜDYO: `tools/hava_studyo/tasarim3.py` (logo, HAVA DURUMU, solda kavisli ekran, sağda ilçe rozetleri Malatya/Battalgazi/Yeşilyurt/Akçadağ,
-  kırmızı uyarı şeridi, 19.30 + İKİZCE kayan bant, alt not "Sunucu yapay zekâ ile hazırlanmıştır").
-- SUNUCU: 23 Aralık karakteri (kullanıcının kendi karakteri; lacivert takım, beyaz gömlek, lacivert kravat), baştan ayağa, KONUŞAN Canva klibi.
-  Sunucu SABİT DURMAZ: konuşurken arada soldaki hava durumu ekranına dönüp bakar ve sağ eliyle gösterir, sonra yeniden kameraya döner;
-  habere göre el kol hareketi ve duygu (uyarıda ciddi, iyi haberde güler yüzlü). Klip AYNALANMAZ (ekran kadrajın solunda tarif edilir).
-- EKRAN: konuşmaya göre değişen hareketli sahneler (`sahneler.py`): giriş → BU GECE (ay, yıldız, bulut, İkizce gece °) →
-  MALATYA (termometre gece en düşüğe iner, kar/buz) → YARIN (güneş, İkizce ve Malatya en yüksek kartları) → DİKKAT (uyarı kutusu, buzlu yol)
-  → kapanış (İYİ AKŞAMLAR). Malatya anıldığında sağdaki Malatya rozeti sarı çerçeveyle vurgulanır.
-- SES: Canva klibinin kendi sesi (genç erkek, Türkçe, TV hava durumu sunucusu tonu). Müzik yok.
-- SONDA reklam kartı: `tools/kapanis_hava.mp4` ("HAVA DURUMU" işaretli).
-- Süre: sunucu bölümü ~25 sn + reklam kartı ~13 sn ≈ 38 sn.
-- YAYIN ADI HER ZAMAN YENİ: `videolar/YYYY-MM-DD-aksam-hava-durumu-sunuculu.mp4` (+ aynı adla `.png` kapak). Aynı gece yeniden üretilirse
-  `-v2`, `-v3` ekle; ASLA aynı linke üzerine yazma (Telegram eski videoyu önbellekten gösteriyor — 24 Aralık'ta yaşandı).
-- Karakter fotoğrafı/kareleri depoya KONMAZ (yalnızca bitmiş video). Canva referansı: asset_id `MAHeqZtzNts`.
+- EKRAN (dikey 1080x1920, kullanıcının gönderdiği hava durumu uygulaması şablonunun düzeni, özgün çizimler; stok görsel kullanılmaz):
+  camgöbeği zemin; sol üstte konum işareti + "İkizce" (altında Battalgazi / Malatya) ve tarih + gün; sağ üstte •••;
+  ortada büyük kâğıt kesme ikon (akşam: ay + bulutlar; kapalıda yalnız bulut, yağmurda damla, karda kar tanesi);
+  altında durum yazısı; solda termometre + büyük sıcaklık + "Hissedilen" + "Bu gece en düşük" çipi;
+  sağda gün doğumu, gün batımı, nem, rüzgâr, yön, basınç; altta 7 günlük şerit (yarından itibaren, ikon + en yüksek/en düşük + gün);
+  en altta @ikizce_hizmet_merkezi; uyarı varsa kırmızı uyarı şeridi.
+- SES: yalnızca anlatıcı sesi (sunucu görüntüsü yok), Zapier → Google AI Studio (Gemini) "generate audio",
+  ses `Charon`, model `gemini-3.8-flash-tts` (günde 10 istek, dakikada 3). 429 olursa aynı sesle `gemini-2.5-flash-preview-tts`.
+  10 cümle, her biri AYRI istek (s01…s10) — zamanlama cümle seslerinden çıkar. Müzik yok.
+  (edge-tts / Ahmet sesi bu ortamda çalışmıyor: WebSocket proxy'den geçmiyor.)
+- ANİMASYON SESLE BİRLİKTE: anlatıcı neyi söylerse o anda canlanır — "üç derece" derken sıcaklık sayar ve termometre dolar,
+  "hissedilen" ile hissedilen gelir, gökyüzü söylenince ay doğar/bulutlar kayar; nem, rüzgâr+yön, basınç, gün doğumu/batımı
+  söylendikçe sağdaki satırlar girer; "önümüzdeki günler" ile şerit gelir, anılan gün sarı çerçeveyle vurgulanır;
+  "Malatya merkez" ile kart Malatya değerlerine döner; son cümlede uyarı şeridi.
+- SONDA reklam kartı: `tools/kapanis_hava.mp4`. Süre ≈ 48 sn + 13 sn.
+- YAYIN ADI HER ZAMAN YENİ: `videolar/YYYY-MM-DD-aksam-hava-durumu-sablon.mp4` (+ aynı adla `.png` kapak). Aynı gece yeniden üretilirse
+  `-v2`, `-v3`; ASLA aynı linkin üzerine yazma.
 
 ## Adımlar
-1. Kurulum: `pip install --break-system-packages cairocffi edge-tts soundfile numpy pillow` (ffmpeg, Playwright/Chromium hazır).
+1. Kurulum: `pip install --break-system-packages soundfile numpy pillow` (ffmpeg, Playwright/Chromium hazır).
 2. Meteoroloji kontrolü (WebSearch, bugünün ve yarının tarihiyle): "Malatya hava durumu <yarının tarihi>", "Meteoroloji 13. Bölge Malatya uyarı".
-   Yalnızca MGM ya da MGM'ye dayandığını açıkça yazan kaynaklar (AA, TRT Haber, DHA, İHA, "Meteoroloji 13. Bölge Müdürlüğü'ne göre" diyen yerel gazeteler).
-   Bulduklarını `/tmp/duzelt.json` olarak yaz (biçim aşağıda). MGM uyarısı bulunamazsa uyarıyı "Meteoroloji uyardı" diye SUNMA; "… riski" de.
-3. Rakamlar ve açıklama: `python3 tools/aksam_hava.py --cikti /tmp/aksam [--duzelt /tmp/duzelt.json] --sadece-kare`
-   → `/tmp/aksam/veri.json` (P.ikizce / P.malatya: gece_lo, gece_his, yarin_hi, yarin_lo, kod_gece, kar_cm …) ve `aciklama.txt`.
-   Open-Meteo 429 / "Daily API request limit exceeded" verirse: `python3 tools/aksam_metno.py` aynı argümanlarla (MET Norway verisi);
-   o zaman duzelt.json'a `"kaynak": "MET Norway (met.no) hava modeli"` yaz. İlçe değerleri: `tools/hava_studyo/tasarim2.py` `veri('/tmp/tasarim')` (met.no).
-   Açıklamayı (`/tmp/studyo/aciklama.txt`) sunucunun söylediklerine uydur; ilçeler satırı ve "Kaynak:" satırı olsun, sonda
-   `❤️ Beğen • 💬 Yorum yap • 📤 Paylaş • 🔖 Kaydet` ve hashtag'ler.
-4. Canva klipleri (2 adet, `create-video`, engine h3max, 9:16, 15 sn, 768p, guide `generic`): şablon `tools/hava_studyo/canva_klip_sablonu.json`
-   (`ortak` + `klip_A_storyboard` / `klip_B_storyboard`; `<…>` yerlerine o günün cümlelerini yaz). Kurallar: saniyede ≤3 kelime, klip başına
-   ≤36 kelime, son söz en geç 12. saniyede biter; yalnızca doğrulanmış rakamlar `verified_claims`'e. İki işi aynı anda başlat, ~60 sn sonra durum sor.
-   - Klip A: "İyi akşamlar, İkizce hava durumuna hoş geldiniz!" → bu gece İkizce (ekrana dönerek) → Malatya gece.
-   - Klip B: yarın gökyüzü (ekrana dönerek) → İkizce / Malatya en yüksek (kameraya) → uyarı ya da günün notu (ekranı gösterip kameraya döner).
-5. İndir (`download_url`, /tmp/klip/A.mp4, B.mp4), karelere bak (fps=1/1.5 tile) — karakter aynı mı, ekrana sola dönüyor mu.
-   Söz aralıkları: `ffmpeg -i A.mp4 -af silencedetect=n=-32dB:d=0.18 -f null -`. Kesim: son sözden ~0,5 sn sonra (A ~12,9, B ~12,6).
-6. Yeşil fon: `python3 tools/hava_studyo/anahtar.py /tmp/klip/A.mp4 /tmp/klip/Ak 12.9` (B için de). Bir kareyi kırmızı zeminde kontrol et.
-7. Ayar: `tools/hava_studyo/aksam_ayar_ornek.json`'ı `/tmp/studyo/ayar.json`'a kopyala, o günün değerleriyle doldur:
-   tarih, ik_gece, ik_yarin, ma_yarin, ma_gece, bant, uyari_bant, mgm_uyari (MGM uyarısı doğrulandıysa true), sahne metinleri,
-   klipler, sahneler (silencedetect'e göre: gece = A'da 2. cümle başı, malatya = A'da 3. cümle, yarin = A kesimi, uyari = A kesimi + B'de 3. cümle,
-   kapanis = B'de son sözün bitişi), malatya_vurgu.
-8. Önce kareler: `python3 tools/hava_studyo/aksam_sunuculu.py --ayar /tmp/studyo/ayar.json --cikti /tmp/studyo/govde.mp4 --kare 1 5 10 14 20 23 25`
-   → `/tmp/studyo/govde.mp4.d/0000N.jpg`; taşma, yanlış rakam, sahne/konuşma uyumsuzluğu olmamalı. Sonra `--kare` olmadan (~3 dk).
-9. Reklam kartı: `python3 -c "import sys; sys.path.insert(0,'tools'); import kapanis_ekle as K; K.KAPANIS='tools/kapanis_hava.mp4'; K.ekle('/tmp/studyo/govde.mp4','/tmp/studyo/video.mp4')"`
-   Kapak: `ffmpeg -ss 1 -i /tmp/studyo/govde.mp4 -frames:v 1 /tmp/studyo/kapak.png`.
-10. Yayın: yeni adla commit + `git -c push.negotiate=true push origin main` (reddedilirse `git fetch --depth=50 origin main && git rebase origin/main`).
-    GitHub Pages linkinde `content-type: video/mp4` ve boyut yereldekiyle aynı olana kadar 20 sn arayla bekle (en fazla 15 kez).
-11. Taslak + onay: GUNLUK.md 5–6 (Zapier Storage `ikizce_draft` = {"videoUrl","caption"}; Telegram chat_id `7446510743`, HTML, önizleme açık;
-    ilk satır `<a href="LINK">▶️ Videoyu izlemek için dokunun</a>`, `<b>🎬 ONAY BEKLİYOR — Instagram Reels (Akşam hava durumu)</b>`,
-    "🖼 Kapak görseli: <a href=...png>kapak.png</a>", aciklama.txt'nin tamamı, `<i>✅ Onay'a basarsanız …</i>`; ✅ Onay / ❌ İptal düğmeleri).
-12. Hata olursa Telegram'a düz metin: "Bu akşamki hava durumu bülteni hazırlanamadı: <kısa neden>" ve dur; yarım taslak bırakma.
-    (Canva klibi üretilemezse de aynı; sunucusuz eski biçime kendiliğinden dönme.)
+   Yalnızca MGM ya da MGM'ye dayandığını açıkça yazan kaynaklar. Bulduklarını `/tmp/duzelt.json` olarak yaz (biçim aşağıda).
+   MGM uyarısı bulunamazsa `uyari` anahtarını koyma (araç gece en düşük ≤2° ise kendiliğinden "buzlanma, don riski" der, Meteoroloji'ye atfetmez).
+   WebFetch'in "stored copy" notlu, eski tarihli sonucunu kullanma.
+3. Veri + cümleler + açıklama: `python3 tools/hava_sablon/veri.py --cikti /tmp/sablon [--duzelt /tmp/duzelt.json]`
+   → `veri.json`, `cumleler.json` (s01…s10), `aciklama.txt`. (Open-Meteo, olmazsa kendiliğinden MET Norway.) Cümleleri oku; tuhaf olan varsa düzelt.
+4. Ses: her cümle için Zapier `google_ai_studio_gemini_generate_audio` (prompt = cümle aynen, voiceName `Charon`, model yukarıda);
+   dakikada en fazla 3 istek → 3'erli gruplar, arada ~60 sn bekle. Dönen URL'yi `curl -o /tmp/sablon/ses/sNN.wav` ile indir (24 kHz WAV).
+   Sonra `python3 tools/hava_sablon/ses.py /tmp/sablon/ses /tmp/sablon` → `anlatim.wav`, `zaman.json`.
+5. Önce kareler: `python3 tools/hava_sablon/bulten.py /tmp/sablon/veri.json /tmp/sablon/zaman.json /tmp/sablon/anlatim.wav /tmp/sablon/govde.mp4 --kare 6 18 24 30 37 41 46`
+   → `/tmp/sablon/govde.mp4.d/0000N.jpg`; Read ile bak: taşma, yanlış rakam, ikon-durum ve sahne-konuşma uyumu. Sonra `--kare` olmadan (~1,5 dk).
+6. Reklam kartı: `python3 -c "import sys; sys.path.insert(0,'tools'); import kapanis_ekle as K; K.KAPANIS='tools/kapanis_hava.mp4'; K.ekle('/tmp/sablon/govde.mp4','/tmp/sablon/video.mp4')"`
+   Kapak: `ffmpeg -ss 12 -i /tmp/sablon/govde.mp4 -frames:v 1 /tmp/sablon/kapak.png`.
+7. Yayın: yeni adla commit + `git -c push.negotiate=true push origin main` (reddedilirse `git fetch --depth=50 origin main && git rebase origin/main`).
+   GitHub Pages linkinde `content-type: video/mp4` ve boyut yereldekiyle aynı olana kadar 20 sn arayla bekle (en fazla 15 kez).
+8. Taslak + onay: GUNLUK.md 5–6 (Zapier Storage `ikizce_draft` = {"videoUrl","caption"}; Telegram chat_id `7446510743`, HTML, önizleme açık;
+   ilk satır `<a href="LINK">▶️ Videoyu izlemek için dokunun</a>`, `<b>🎬 ONAY BEKLİYOR — Instagram Reels (Akşam hava durumu)</b>`,
+   "🖼 Kapak görseli: <a href=...png>kapak.png</a>", aciklama.txt'nin tamamı, `<i>✅ Onay'a basarsanız …</i>`; ✅ Onay / ❌ İptal düğmeleri).
+9. Hata olursa Telegram'a düz metin: "Bu akşamki hava durumu bülteni hazırlanamadı: <kısa neden>" ve dur; yarım taslak bırakma.
+   (Ses üretilemezse — iki model de 429 — de aynı; sessiz video ya da eski biçime kendiliğinden dönme.)
 
 ## duzelt.json biçimi
 ```json
@@ -60,6 +51,10 @@ Referans video: `videolar/2026-12-24-aksam-hava-durumu-sunuculu.mp4`. Her akşam
  "uyari": {"b1": "BUZLANMA  •  DON", "b2": "PUS VE YER YER SİS", "tur": "buz",
            "ses": "Meteoroloji, gece ve sabah saatleri için buzlanma, don, pus ve yer yer sis uyarısında bulundu.",
            "kaynak": "Meteoroloji 13. Bölge Müdürlüğü"},
- "kaynak": "Meteoroloji 13. Bölge Müdürlüğü (MGM), ECMWF"}
+ "kaynak": "Meteoroloji 13. Bölge Müdürlüğü (MGM), Open-Meteo hava modeli"}
 ```
-`tur`: buz | kar | yagmur | ruzgar | sicak. MGM uyarısı yoksa `uyari` anahtarını koyma. İkizce için MGM ayrı değer vermez; İkizce model verisinden gelir.
+MGM uyarısı yoksa `uyari` anahtarını koyma. İkizce için MGM ayrı değer vermez; İkizce model verisinden gelir.
+
+---
+## ESKİ BİÇİM (24–25 Aralık, artık kullanılmıyor) — konuşan sunuculu stüdyo
+Kaynak dosyalar `tools/hava_studyo/` altında duruyor; yalnızca kullanıcı açıkça isterse kullanılır.
